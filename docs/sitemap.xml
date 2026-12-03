@@ -1,12 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/material/block2-marburg/muehlkanal.html</loc>
+    <lastmod>2026-12-03T00:15:58.250Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/material/block2-marburg/itzi-workflow.html</loc>
+    <lastmod>2026-12-03T00:25:30.304Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/material/block2-marburg/ABNAHME.html</loc>
+    <lastmod>2026-12-02T22:57:12.522Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/material/block2-marburg/FALLBLATT.html</loc>
+    <lastmod>2026-12-02T22:57:12.616Z</lastmod>
+  </url>
+  <url>
     <loc>https://gisma-courses.github.io/geo-mar-mod-2026/pages/itzi-setup.html</loc>
-    <lastmod>2026-11-19T00:22:53.039Z</lastmod>
+    <lastmod>2026-12-02T23:42:19.879Z</lastmod>
   </url>
   <url>
     <loc>https://gisma-courses.github.io/geo-mar-mod-2026/pages/starkregen-reader.html</loc>
-    <lastmod>2026-11-19T00:17:28.118Z</lastmod>
+    <lastmod>2026-12-03T00:22:40.839Z</lastmod>
   </url>
   <url>
     <loc>https://gisma-courses.github.io/geo-mar-mod-2026/pages/ws/ws-02.html</loc>
@@ -42,10 +58,26 @@
   </url>
   <url>
     <loc>https://gisma-courses.github.io/geo-mar-mod-2026/pages/starkregen-einstieg.html</loc>
-    <lastmod>2026-11-18T23:53:37.604Z</lastmod>
+    <lastmod>2026-12-02T22:56:10.350Z</lastmod>
   </url>
   <url>
     <loc>https://gisma-courses.github.io/geo-mar-mod-2026/pages/starkregen-daten.html</loc>
-    <lastmod>2026-11-19T00:17:28.445Z</lastmod>
+    <lastmod>2026-12-02T22:48:53.543Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/material/block2-marburg/START.html</loc>
+    <lastmod>2026-12-03T00:14:29.495Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/material/block2-marburg/herstellung.html</loc>
+    <lastmod>2026-12-02T22:57:12.662Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/material/block2-marburg/itzi-start.html</loc>
+    <lastmod>2026-12-03T00:14:29.446Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/material/block2-marburg/suedviertel-1m.html</loc>
+    <lastmod>2026-12-03T00:14:29.539Z</lastmod>
   </url>
 </urlset>

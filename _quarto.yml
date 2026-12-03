@@ -5,6 +5,7 @@ project:
     - "scripts/*.R"
     - "scripts/*.py"
     - "scripts/requirements-thermik.txt"
+    - "data-local/marburg-*.zip"
   render:
     - "index.qmd"
     - "pages/stadtwaerme-einstieg.qmd"
@@ -18,6 +19,14 @@ project:
     - "pages/starkregen-reader.qmd"
     - "pages/starkregen-daten.qmd"
     - "pages/itzi-setup.qmd"
+    - "material/block2-marburg/START.qmd"
+    - "material/block2-marburg/FALLBLATT.qmd"
+    - "material/block2-marburg/herstellung.qmd"
+    - "material/block2-marburg/ABNAHME.qmd"
+    - "material/block2-marburg/itzi-start.qmd"
+    - "material/block2-marburg/itzi-workflow.qmd"
+    - "material/block2-marburg/suedviertel-1m.qmd"
+    - "material/block2-marburg/muehlkanal.qmd"
 
 lang: de
 
@@ -69,14 +78,24 @@ website:
                   text: "R: Zeitreihen und Regionen"
         - section: "2. Starkniederschlag (Itzï)"
           contents:
+            - href: material/block2-marburg/itzi-start.qmd
+              text: "Itzï installieren und starten"
+            - href: material/block2-marburg/START.qmd
+              text: "Ergebnisse: Südviertel auswerten"
+            - href: material/block2-marburg/itzi-workflow.qmd
+              text: "Was Itzï rechnet · vom Gebiet zur Engstelle"
+            - href: material/block2-marburg/suedviertel-1m.qmd
+              text: "Südviertel: 1 m und 5 m vergleichen"
+            - href: material/block2-marburg/muehlkanal.qmd
+              text: "Mühlkanal: Gewässer und Durchlässe"
             - href: pages/starkregen-einstieg.qmd
-              text: "Einstieg und Arbeitsauftrag"
+              text: "Arbeitsauftrag"
             - href: pages/starkregen-reader.qmd
               text: "Reader: Wasser im Stadtraum"
             - href: pages/starkregen-daten.qmd
               text: "Daten beschaffen und vorbereiten"
             - href: pages/itzi-setup.qmd
-              text: "Itzï beschaffen und einrichten"
+              text: "Referenz: Itzï und GRASS"
         - href: index.qmd#verkehr
           text: "3. Verkehr (NetLogo)"
 

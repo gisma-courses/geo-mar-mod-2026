@@ -1,0 +1,37 @@
+{
+  "id": "marburg_suedviertel_lehre_v1",
+  "status": "idealisiertes Oberflaechenexperiment; keine validierte Gefahrenkarte",
+  "epsg": 25832,
+  "centre_lonlat": [
+    8.765,
+    50.8005
+  ],
+  "model_width_m": 500,
+  "acquisition_width_m": 1000,
+  "resolution_m": 5,
+  "rain_mm_h": 40,
+  "rain_minutes": 60,
+  "dry_minutes": 60,
+  "manning_n": 0.035,
+  "building_barrier_height_m": 3,
+  "initial_depth_m": 0,
+  "infiltration_a_mm_h": 0,
+  "infiltration_b_measure_mm_h": 20,
+  "measure_relative_bounds": [
+    0.2,
+    0.25,
+    0.8,
+    0.75
+  ],
+  "measure_excludes_buildings": true,
+  "boundary": "type 4, zero water depth on perimeter cells; idealised free drainage; no prescribed external inflow; no Lahn stage forcing",
+  "record_minutes": 5,
+  "dtmax_seconds": 0.5,
+  "cfl": 0.4,
+  "grass_version": "8.5.0",
+  "itzi_version": "26.6",
+  "budget_relative_tolerance": 0.001,
+  "budget_absolute_tolerance_m3": 0.001,
+  "boundary_type": 4,
+  "dtinf_seconds": 1
+}

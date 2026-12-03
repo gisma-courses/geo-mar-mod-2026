@@ -1,0 +1,12 @@
+{
+  "project": "/media/creu/54D84A9D5B30CD28/proj/burgwaldhydro-rebuild",
+  "base_commit": "28df906a73f039744262abd84a1e588acf940b16",
+  "actual_reviewed_files_sha256": {
+    "analysis/data_acquisition/geodata/extend_terrain.R": "dd68a7e169a91367a74de9b37d755db7d833ee8753550530a6ec7c439aad8b92",
+    "analysis/data_acquisition/geodata/elevation.R": "ac23c94689daaa4a755d03fc05db05a740ea837a0107667829b028241aa7e000",
+    "analysis/data_acquisition/geodata/land_use.R": "b0c0594d41156cd702883893e3121006d49abb22deac6a17ee823d5c7744b649",
+    "analysis/modelling/dynamic/itzi/run_pilot.py": "ab5ff04790cc5ef90c8c100fdb288cefd2e43de5c9717aeed3094275a95dbf08",
+    "analysis/modelling/dynamic/itzi/run_grass.sh": "150e9c85499532c42b0cd2fa65e6e953c53e40b3f407a8aaa3a24d07bdffdc7e"
+  },
+  "use": "workflow reference; independent course adapter, no station registry imported"
+}

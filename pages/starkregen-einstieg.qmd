@@ -42,6 +42,8 @@ Entscheidend ist die Verbindung von **Maßnahme, Wasserweg, Zielgröße und Prü
 
 ## Daten und Software vorbereiten
 
+Das [Marburg-Lehrpaket](../material/block2-marburg/START.qmd) unterstützt diese Schritte mit einem vorbereiteten QGIS-Projekt, Originaldaten und einem gerechneten A/B-Beispiel für einen 500-m-Ausschnitt im Südviertel. Die Ergebnisse bleiben für die anfängliche Erwartung zunächst ausgeblendet. Das [Fallblatt](../material/block2-marburg/FALLBLATT.qmd) nennt die gesetzten Gebäude-, Regen- und Randannahmen; das [Herstellungsprotokoll](../material/block2-marburg/herstellung.qmd) zeigt, wie die Eingaben aus Quellen und Entscheidungen entstehen. Dieser erste Oberflächenfall enthält keine Kanalnetzrechnung und keinen vorgegebenen Lahnwasserstand.
+
 Die Seite [Daten beschaffen und vorbereiten](starkregen-daten.qmd) führt durch den Bezug der hessischen Geländedaten, die QGIS-Aufbereitung und den Aufbau des Datenprotokolls. Das dort verlinkte Rasterwerkzeug wird aus dem Kursrepo `geo-mod-2026` bezogen.
 
 Richten Sie parallel die Software nach [Itzï beschaffen und einrichten](itzi-setup.qmd) ein. Die Anleitung behandelt den Softwarebezug und das GRASS-Projekt. Die fachliche Planung kann schon vor abgeschlossener Installation bearbeitet werden.

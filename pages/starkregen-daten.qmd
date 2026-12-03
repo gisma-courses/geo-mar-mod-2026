@@ -138,7 +138,7 @@ Für Gebäudegrundrisse nutzen Sie das Angebot **ALKIS vereinfacht** im [hessisc
 https://www.gds.hessen.de/wfs2/aaa-suite/cgi-bin/alkis/vereinf/wfs?
 ```
 
-Wählen Sie den angebotenen Gebäude-/Bauwerkslayer, begrenzen Sie den Abruf auf das Modellgebiet und speichern Sie die Geometrien als Layer `gebaeude` in `daten/referenz.gpkg`. Kontrollieren Sie sie gegen das Luftbild. Grundrisse liefern noch keine vollständige hydraulische Darstellung von Hofdurchfahrten, Einfahrten und Dachentwässerung. [Metadaten: ALKIS vereinfacht](https://www.geoportal.hessen.de/spatial-objects/637).
+Wählen Sie den angebotenen Gebäude-/Bauwerkslayer, begrenzen Sie den Abruf auf das Modellgebiet und speichern Sie die Geometrien als Layer `gebaeude` in `daten/referenz.gpkg`. Kontrollieren Sie sie gegen das Luftbild. Grundrisse liefern noch keine vollständige hydraulische Darstellung von Hofdurchfahrten, Einfahrten und Dachentwässerung. [HVBG: freie Geodaten und Dienste](https://hvbg.hessen.de/geoinformation/open-data).
 
 Für erste Bodenhypothesen eignen sich der [BodenViewer Hessen](https://www.hlnug.de/themen/boden/information/internetviewer/bodenviewer-hessen) und die dort beschriebenen Bodenflächendaten. Ihr Kartenmaßstab trägt keine zellgenauen Messwerte der Versickerung für 1-m-Stadtraster. Landnutzung und Bodenklassen müssen durch begründete Parameterbereiche ergänzt werden.
 

@@ -1,0 +1,64 @@
+---
+title: "Herstellung des Marburg-Lehrpakets"
+subtitle: "Originalantworten, Entscheidungen, Rechenoperationen und Softwarestand"
+title-block-banner: ../../images/banners/starkregen.png
+title-block-banner-color: black
+lang: de
+format:
+  html:
+    toc: true
+execute:
+  eval: false
+  echo: true
+---
+
+## Die Herstellungskette
+
+| Produkt | Original oder Entscheidung | Tatsächliche Operation | Beleg im Paket |
+|---|---|---|---|
+| Gemeinde Marburg | HVBG ALKIS vereinfacht: VerwaltungsEinheit | räumlicher Abruf; Auswahl `name=Marburg`, `art=Gemeinde` aus der gespeicherten Antwort | `raw/admin.gml`, Quellenantwort, `acquisition.json`, Layer `stadtgebiet` |
+| Fokus-DGM1 | HVBG-WCS `he_dgm1`, 1-m-Anforderung | GetCoverage auf der festgelegten Fokusausdehnung; KBS, Gitter und Dimension prüfen | `raw/terrain/focus_dgm1.tif` und `.source.json` |
+| Stadtüberblick | derselbe WCS mit 5-m-Ausgaberaster auf dem Gemeinde-Envelope | serverseitige Ausgabe auf 5 m | `raw/terrain/city_overview_wcs5m.tif`; **nicht als lokal gemitteltes DGM1 bezeichnet** |
+| Arbeits-DGM | Fokus-DGM1 | GDAL Warp: Average, 5 m, EPSG:25832, festgelegte Ausdehnung und Rasterausrichtung | `inputs/dgm_5m.tif`, `preparation.json` |
+| Gebäude und Nutzung | HVBG ALKIS vereinfacht | paginierter Abruf; Zahl und eindeutige Objektkennungen mit `numberMatched` abgleichen; Import nach GeoPackage | `raw/GebaeudeBauwerk/`, `raw/Nutzung/`, `referenz.gpkg` |
+| Gebäudebarrieren | Grundrisse und angenommene relative Höhe 3 m | Rasterisierung über Zellmittelpunkt; DGM + 3 m × Gebäudemaske | `inputs/gebaeude_zellen.tif`, `dem_hydraulic.tif`, `parameter.csv` |
+| Rauheit und Startzustand | explizite Lehrannahmen | Raster mit n = 0,035 und h = 0 auf demselben Gitter | `manning.tif`, `initial_depth.tif`, `fall.json` |
+| Randbedingungen | idealisierte freie Drainage | Typ 4 auf den Randzellen; Randwassertiefe 0; keine Gleichsetzung mit Lahnpegel | `boundary_type.tif`, `boundary_value.tif`, Fallblatt |
+| Maßnahme B | fiktive Fläche oder eigenes Polygon und angenommene Rate | Zellmittelpunkte auswählen; Gebäude ausschließen; nur dort Versickerung ändern | `massnahme_zellen.tif`, `infiltration_B.tif`, Variantenprotokoll |
+| Luftbild | HVBG DOP-WMS, `he_dop20_rgb` | GetMap für den Fokus mit 1000 × 1000 Bildpunkten; auf 1-m-Ausgaberaster georeferenzieren | `raw/focus_dop.jpg`, `luftbild.tif`; kein nativer 20-cm-Download |
+| Niederschlag | synthetischer Lehrregen | Double-Raster und explizite Zeitintervalle erzeugen; tatsächliches Rasterintegral gegen Vorgabe prüfen | `runs/*/rain_wet.tif`, `rain_dry.tif`, `register.txt`, `forcing_used.txt` |
+| Ergebnisse | Itzï 26.6 mit GRASS 8.5.0 | Solver in eigener temporärer GRASS-Umgebung ausführen; Raster und Zeitreihen exportieren | `itzi.ini`, `itzi.log`, `water_balance.csv`, `point_depths.csv`, `summary.json` |
+
+`preparation.json` nennt die ausgeführten Aufbereitungsoperationen mit Parametern, Eingabe- und Ausgabeprüfsummen. `sources.json` sammelt die tatsächlichen Downloadadressen. Die einzelnen `.source.json`-Dateien an den Originalantworten enthalten URL, Bezugszeit und SHA-256. Der Quellenstand der Gemeindegeometrie steht in der Originalantwort; Erfassungsjahr der Höhendaten und Aufnahmejahr des Orthofotos werden durch das Bezugsdatum nicht ersetzt.
+
+Für diesen ersten Paketstand wurde die Aufbereitung aus kopierten Originalantworten separat wiederholt. Alle elf erzeugten Eingaberaster stimmen byteweise mit den Eingaben der ausgelieferten A/B-Läufe überein. Das Protokoll benennt diese Wiederholung ausdrücklich; `preparation_source/werkzeug.py` bewahrt ihren ausgeführten Quellstand. `reproduction.json` dokumentiert den Vergleich.
+
+## Entscheidungen sind nicht aus Daten abgeleitete Messwerte
+
+Gebäudehöhe, Rauheit, Versickerung und Modellrand sind in diesem Lehrfall gesetzte Annahmen. Die zugehörigen Zahlen stehen offen in `fall.json` und `parameter.csv`. Die tatsächlichen Nutzungsgeometrien werden mitgeliefert, aber nicht unbemerkt in zellgenaue Bodenparameter übersetzt. Das DGM wird nicht pauschal senkengefüllt. Für Dächer wird kein Wasser aus der Bilanz entfernt; Entwässerungswege von Dachrinnen bleiben unberücksichtigt.
+
+Die Wahl des 500-m-Ausschnitts dient dem ersten kurzen und bearbeitbaren Lauf. Die Hypothese, dass dieser Ausschnitt einen hydrologisch vollständigen realen Fall abbildet, wird ausdrücklich nicht behauptet. Seine Grenzen sind anhand der größeren Datenabdeckung und des Stadtüberblicks zu diskutieren.
+
+## Warum die Randannahme geändert wurde
+
+Der erste Versuch verwendete an allen Außengrenzen Typ 2. Dabei lieferte der offene Rand im Lauf A rund 294.288 m³ zusätzliches Wasser ins Gebiet. Die Gesamtbilanz konnte trotzdem aufgehen. Diese Randannahme passte daher nicht zum beabsichtigten isolierten Regenexperiment. Lauf B stoppte außerdem an der internen Bilanzkontrolle des Solvers.
+
+Eingaben, Quellstand und Protokolle dieses verworfenen Versuchs liegen unter `diagnostics/initial_open_boundary/`. Der ausgelieferte Vergleich verwendet ausdrücklich h = 0 an den Randzellen als idealisierte freie Drainage. Die Infiltrations-Zeitschrittweite beträgt für den neuen Vergleich 1 s. Die Fehlertoleranz des Solvers wurde nicht erhöht. Die Abnahme verlangt zusätzlich, dass die zeitlich berichteten Randvolumina keinen relevanten unvorgegebenen Zufluss zeigen.
+
+## Programme und Wiederherstellung ohne KI
+
+Die Herstellung und Rechnung laufen ausschließlich mit den mitgelieferten Programmen, GDAL/OGR, NumPy, QGIS, GRASS und Itzï. Die Entwicklung des Kursadapters wurde mit KI-Unterstützung durchgeführt; der Herstellungsweg selbst ruft keinen KI-Dienst auf und benötigt keinen Chatverlauf.
+
+`werkzeug.py` führt jeweils nur den aufgerufenen Schritt aus. `run_grass.sh` zeigt den Import, die Regenregistrierung, den konkreten Solveraufruf und den Export. Die Quelldateien des tatsächlich ausgeführten Laufs liegen zusätzlich unter `runs/*/source/`. `runtime/` enthält den Conda-Solverstand, Pip-Pins und die Systempaketversionen für die getrennte Datenaufbereitung. Der Burgwald-Workflow ist mit den Prüfsummen der betrachteten Adapter dokumentiert; dessen Stationsregister, Dienste und Warteschlangen werden nicht übernommen.
+
+Die mitgelieferten Rohantworten ermöglichen eine Wiederholung der Aufbereitung ohne erneuten Download. `manifest.json` identifiziert die ausgelieferten Dateien. Ein neues Datenpaket bekommt einen neuen Ordner; Eingaben und abgeschlossene Läufe werden nicht still überschrieben. Ein numerischer Vergleich kann begründete Toleranzen verwenden, während ein identischer gespeicherter Eingabestand über Dateiprüfsummen bestimmt wird.
+
+Die technische Abnahme und der konkrete Ergebnisstand sind in [ABNAHME.qmd](ABNAHME.qmd) kurz zusammengefasst. Sie sind von einer fachlichen Validierung gegen beobachtete Marburger Überflutungen zu unterscheiden.
+
+## Primäre Produktinformationen
+
+- [HVBG: DGM, Bezugssystem und Qualitätsangaben](https://hvbg.hessen.de/landesvermessung/geotopographie/3d-daten/digitale-gelaendemodelle)
+- [HVBG: freie Geodaten und Dienste](https://hvbg.hessen.de/geoinformation/open-data)
+- [Itzï 26.6: Konfiguration, Einheiten und Randbedingungen](https://itzi.readthedocs.io/en/stable/conf_file.html)
+
+Die Links erläutern die Produkte. Für die tatsächlich verwendeten Antworten sind die gespeicherten URLs und Dateien im Paket maßgeblich. Bei Veröffentlichung bleiben Produktlizenzen und Quellenvermerke zu beachten; sämtliche Rohdaten dieses Pakets stammen aus den benannten öffentlichen Diensten.

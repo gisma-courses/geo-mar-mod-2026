@@ -1,0 +1,20 @@
+digraph Massstaebe {
+  graph [rankdir=TB, bgcolor="white", pad=.18, nodesep=.30, ranksep=.37, dpi=150, fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, margin=".17,.11", color="#a6babb", fontcolor="#203844", fillcolor="#f0f5f3", penwidth=1.1];
+  edge [color="#66878b", arrowsize=.7, fontname="DejaVu Sans", fontsize=10, fontcolor="#47646b"];
+  q [label="Frage stellen: Woher kommt das Wasser,\nwelcher Weg oder welche Maßnahme interessiert uns?", fillcolor="#dbeaec"];
+  city [label="Stadt und Zuflussgebiet\nHangzuflüsse, Lahn und Modellrand einordnen"];
+  area [label="Quartier im 5-m-Raster\nReferenzlauf A, Senken und Hauptwege finden"];
+  detail [label="Engstelle im 1-m-Raster\nGleichen Ausschnitt und Regen beibehalten\nFließt Wasser an der Stelle anders?"];
+  decide [label="Welche Erklärung\nmüssen wir prüfen?", shape=diamond, style=filled, fillcolor="#f5ebdb", color="#ad9372"];
+  floor [label="Gelände, Graben oder Durchlass\nProfile prüfen, Bauwerk ggf. separat modellieren"];
+  rain [label="Maßnahme oder Randbedingung\nEine Annahme ändern, Kontrollfall behalten"];
+  compare [label="Zeitreihen, Querschnitte und Bilanz vergleichen\nWelche Änderung macht den Unterschied?", fillcolor="#dbeaec"];
+  q -> city -> area -> detail -> decide;
+  {rank=same; floor; rain;}
+  decide -> floor;
+  decide -> rain;
+  floor -> compare;
+  rain -> compare;
+  compare:e -> q:e [label="Frage oder Annahme\nnachschärfen", minlen=2, constraint=false, color="#ad744e", fontcolor="#875f46"];
+}

@@ -1,0 +1,13 @@
+{
+  "solver_prefix": "/media/creu/54D84A9D5B30CD28/proj/tools/itzi-env",
+  "solver_versions": {
+    "grass": "8.5.0",
+    "itzi": "26.6"
+  },
+  "preparation_python": "/usr/bin/python3",
+  "preparation_python_version": "3.12.3",
+  "gdal": "GDAL 3.8.4, released 2024/02/08",
+  "qgis": "3.34.4-Prizren",
+  "platform": "Linux-7.0.0-113043-tuxedo-x86_64-with-glibc2.39",
+  "environment_rebuild_status": "Explicit solver package list supplied; rebuild on a blank second host not performed."
+}

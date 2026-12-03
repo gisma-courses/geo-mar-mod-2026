@@ -1,0 +1,94 @@
+---
+title: "Block 2: Marburg-Lehrpaket öffnen und benutzen"
+subtitle: "Ein nachvollziehbarer Einstieg mit Originaldaten und gerechnetem A/B-Beispiel"
+title-block-banner: ../../images/banners/starkregen.png
+title-block-banner-color: black
+lang: de
+format:
+  html:
+    toc: true
+    toc-depth: 2
+execute:
+  eval: false
+  echo: true
+---
+
+## In vier Schritten zur Untersuchung
+
+**Starten Sie den vorbereiteten Fall A mit Itzï.** Die Eingaben liegen im Paket bereit. Während der Lauf rechnet, können Sie den Ausschnitt in QGIS ansehen und Ihre Erwartung einzeichnen. [Schritt 1: Itzï installieren und starten](itzi-start.qmd)
+
+Entpacken Sie das Archiv mit seiner Ordnerstruktur und öffnen Sie `marburg.qgz` in QGIS. [Marburg-Lehrpaket herunterladen (ZIP)](../../data-local/marburg-lehrpaket-v1.zip)
+
+| Schritt | Was Sie öffnen oder tun | Was daraus entstehen soll |
+|---|---|---|
+| **1 · Itzï starten und Erwartung einzeichnen** | Fall A mit den vorbereiteten Eingaben starten. In QGIS **01 Orientierung** betrachten. | Eigenen Lauf erzeugen und vor der Auswertung vermutete Wasserwege einzeichnen. |
+| **2 · Modell verstehen** | [Fallblatt](FALLBLATT.qmd) lesen; in **03 Modelleingaben** Gelände, Gebäudebarrieren und Versickerung ansehen. | Drei maßgebliche Annahmen benennen und ihre mögliche Wirkung erklären. |
+| **3 · A/B vergleichen** | Gruppe **04 Ergebnisse** einschalten. A, B und anschließend **B − A** einzeln betrachten. | Feststellen, wo die Maßnahme wirkt und wo nicht. Farben zwischen A und B gleich interpretieren. |
+| **4 · Begründen** | `runs/comparison.json`, die `summary.json`-Dateien und `point_depths.csv` der beiden Läufe hinzunehmen. | Beobachtung, Modellannahme und Schlussfolgerung getrennt dokumentieren. |
+
+**Arbeitsfrage:** Verringert die angenommene Versickerung auf einer bestimmten Fläche die Wasseransammlung im Ausschnitt? Formulieren Sie vor dem Einblenden der Resultate einen möglichen Gegenbefund.
+
+## Was dieses erste Paket umfasst
+
+- Ein amtliches Gemeindegebiet und einen Geländeüberblick für Marburg.
+- Originales DGM1, amtliche Gebäude- und Nutzungsgeometrien sowie ein Orthofoto für einen **1 km × 1 km großen Fokusbereich**.
+- Einen **500 m × 500 m großen Lehrfall im Südviertel** auf einem 5-m-Gitter.
+- Gerechnete Fälle **A** und **B**, ihre Eingaben, Konfigurationen, Zeitreihen und Bilanzen.
+- Quellen mit Downloadadressen und Prüfsummen sowie die Programme zum erneuten Herstellen.
+
+Das Modell ist ein **idealisiertes Oberflächenexperiment**. Die Lage allein macht es nicht zu einer validierten Überflutungskarte. Externe Hangzuflüsse, Kanalnetz und Lahnwasserstand sind nicht abgebildet. Die Grenze ist eine gesetzte Drainagebedingung. Die erste Maßnahme ist eine fiktive Experimentierfläche und kein Bauvorschlag. Die konkreten Festlegungen stehen auf einer Seite im [Fallblatt](FALLBLATT.qmd).
+
+**Fließwege:** Itzï berechnet den Oberflächenfluss im Raster um die vereinfachten Gebäudebarrieren. `v_at_rain_end.tif` und `vdir_at_rain_end.tif` enthalten Geschwindigkeit und Richtung am Regenende; `qx_at_rain_end.tif` und `qy_at_rain_end.tif` die gerichteten Zellkantenflüsse. Gräben und offene Kanäle wirken bislang nur über die Auflösung des DGM; eine gesonderte Gerinne- oder Durchlassaufbereitung und ein unterirdisches Kanalnetz gehören nicht zu diesem ersten Fall.
+
+## Oberflächenfluss im Projekt lesen
+
+Sehen Sie sich im eigenen Lauf zuerst die Wassertiefen aus Minute 15, 60 und 120 an. Dieselben Zeitpunkte sind hier für den vorbereiteten Referenzlauf dargestellt. Die 25 Zeitschritte stehen auch im Paket unter `runs/A/depth_series/`.
+
+![Entwicklung der Wassertiefe im Referenzlauf A. Der Regen endet nach 60 Minuten.](abbildungen/suedviertel-zeitverlauf.png)
+
+Zwei Vertiefungspakete erweitern den Lehrfall. Im [Vergleich 1 m und 5 m](suedviertel-1m.qmd) untersuchen Sie die Wirkung der Rasterweite auf Straßen und Gebäudelücken. Am [Mühlkanal](muehlkanal.qmd) prüfen Sie Gewässerachsen, Querprofile und kartierte Durchlässe anhand von Originaldaten. Die Seiten nennen jeweils das lokale Archiv und die Befehle zur Datenbeschaffung.
+
+Schalten Sie in **04 Ergebnisse** zunächst nur **A: berechnete Fließrichtung am Regenende** und die Wassertiefe von A ein. Legen Sie die amtlichen Gebäudegrundrisse darüber. Die Pfeile zeigen die Richtung im berechneten Geschwindigkeitsfeld nach 60 Minuten, ausgedünnt auf jede zweite Rasterzelle. Sie sind keine über die Zeit verfolgten Wasserteilchen. Die Karte der maximalen Wassertiefe allein zeigt keine Fließrichtung.
+
+Prüfen Sie an einem Gebäude: Welche Grundrisszellen sind im hydraulischen Gelände erhöht? Bleibt der vermutete Durchgang im 5-m-Raster offen? Vergleichen Sie an einem vermuteten Graben das originale DGM1 mit dem gemittelten Arbeits-DGM. **Der vorhandene Lauf belegt noch nicht, dass ein bestimmter realer Graben oder Durchlass hydraulisch richtig getroffen wird.** Verzeichnen Sie eine fehlende Verbindung als notwendigen Aufbereitungsschritt, bevor Sie ihre Wirkung interpretieren.
+
+Entscheiden Sie anhand Ihrer Frage, ob Sie das Raster verfeinern, ein Bauwerk untersuchen oder eine Randbedingung ändern. Der [Ablauf vom Stadtgebiet zur Engstelle](itzi-workflow.qmd) zeigt, wie daraus ein nachvollziehbarer Vergleich wird.
+
+## Woher kommen die Eingaben?
+
+Im [Herstellungsprotokoll](herstellung.qmd) ist jede Modelleingabe auf **Quelle → Entscheidung → Operation → Datei** zurückgeführt. Die tatsächlichen Downloadadressen und Prüfsummen stehen in `sources.json` und an den Dateien unter `raw/`. `preparation.json` nennt die Rasteroperationen und Parameter; `parameter.csv` unterscheidet Arbeitsannahmen von Geodaten. `runs/A/source/` und `runs/B/source/` enthalten den jeweiligen Ausführungscode.
+
+## Einen eigenen Maßnahmenumriss verwenden
+
+Erstellen Sie in QGIS eine neue Polygondatei `eigene_massnahme.gpkg`, KBS **EPSG:25832**, Layername `massnahme`. Zeichnen Sie eine begründete Fläche innerhalb des roten Modellrands. Speichern Sie die Datei im entpackten Paketordner. Die Eingaben von A/B bleiben erhalten.
+
+Nach Einrichtung des dokumentierten Linux-Laufstands öffnen Sie ein Terminal im Paketordner:
+
+```bash
+bash schritt.sh massnahme --data . --geopackage eigene_massnahme.gpkg --variant B_eigen
+bash schritt.sh lauf --data . --scenario B --variant B_eigen
+```
+
+Die Rasterisierung zählt Zellmittelpunkte innerhalb der Polygone. Gebäudezellen werden ausgeschlossen. Die Variante verändert nur die Versickerung auf diesen Zellen auf den im Fallblatt genannten Wert. Unter `variants/B_eigen/` stehen die tatsächliche Fläche und die abgeleiteten Raster; unter `runs/B_eigen/` das Ergebnis. Laden Sie dessen `maximum_water_depth_m.tif` in QGIS und vergleichen Sie mit A. Begründen Sie die angenommene Rate; die Flächenzeichnung ist keine Messung der Versickerungsleistung.
+
+## Das Paket neu herstellen
+
+Vom Repository-Hauptordner aus werden die Schritte einzeln gestartet:
+
+```bash
+bash material/block2-marburg/schritt.sh bezug --overview --data data-local/mein-marburg
+bash material/block2-marburg/schritt.sh vorbereiten --data data-local/mein-marburg
+bash material/block2-marburg/schritt.sh abnahme --data data-local/mein-marburg
+bash material/block2-marburg/schritt.sh lauf --scenario A --data data-local/mein-marburg
+bash material/block2-marburg/schritt.sh lauf --scenario B --data data-local/mein-marburg
+bash material/block2-marburg/schritt.sh vergleich --data data-local/mein-marburg
+bash material/block2-marburg/schritt.sh qgis --data data-local/mein-marburg
+```
+
+Für die Herstellung ohne erneuten Internetbezug legen Sie einen neuen Ordner an und kopieren nur `raw/` aus dem Paket dorthin. `bezug --overview` prüft die gespeicherten URLs und Prüfsummen und verwendet die passenden Originalantworten erneut. Ein vorhandener Eingabestand oder Laufordner wird nicht überschrieben.
+
+Die Aufbereitung benötigt den dokumentierten System-Python mit GDAL und NumPy; das Projekt zusätzlich QGIS. Der Solver ist ein eigener, festgehaltener Linux-64-Stand. Sein tatsächlich verwendeter Pfad steht in `runtime/benutzter-laufstand.json`. Auf einem anderen Rechner wird `MARBURG_SOLVER_PREFIX` auf den eigenen passenden Laufstand gesetzt. Die Softwarelisten und `runtime-einrichten.sh` liefern den Wiederherstellungsweg. Die Abnahme dieses Rechners steht in [ABNAHME.qmd](ABNAHME.qmd); sie ist keine Zusicherung für ein ungeprüftes anderes Betriebssystem.
+
+## Ergebnis des Arbeitsauftrags
+
+Geben Sie eine kommentierte Karte und eine kurze Argumentation ab: Erwartung, geprüfte Annahme, räumlicher Befund, Bilanz und mindestens eine Grenze der Übertragung auf die wirkliche Stadt. Eine geringere gespeicherte Gesamtmenge muss nicht zugleich die größte lokale Wassertiefe verringern.

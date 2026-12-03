@@ -74,6 +74,8 @@ Bei Itzï sind Randbedingungen ausdrücklich zu konfigurieren; in der Dokumentat
 
 Itzï verbindet Niederschlag und Versickerung mit einer zeitabhängigen Berechnung des zweidimensionalen Oberflächenabflusses auf einem regelmäßigen Raster in GRASS GIS. Eine Kopplung an ein eindimensionales Kanalnetz über SWMM ist möglich. Für die Auflösung des Oberflächenrasters ist die GRASS-Rechenregion maßgeblich. [Itzï: Modellbeschreibung](https://www.itzi.org/about/).
 
+Wer vom Einzugsgebiet kommt, kennt vielleicht HBV-light oder HEC-HMS. Der aufklappbare [Modellvergleich im Itzï-Workflow](../material/block2-marburg/itzi-workflow.qmd#modellwahl) zeigt, welche Fragen diese Programme beantworten und wie HEC-RAS den Marburger Fall nachbilden könnte.
+
 Wir unterscheiden **Geländehöhe** $z$, **Wassertiefe** $h$ und **Wasserspiegelhöhe** $\eta$:
 
 $$

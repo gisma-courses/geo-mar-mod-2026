@@ -1,0 +1,98 @@
+---
+title: "Block 2: Wie entsteht das Marburg-Paket ohne KI?"
+subtitle: "Originaldaten, fachliche Entscheidungen und reproduzierbare Herstellung"
+lang: de
+format:
+  html:
+    toc: true
+    toc-depth: 2
+execute:
+  eval: false
+  echo: true
+---
+
+## Die entscheidende Anforderung
+
+Eine andere Person muss das Paket aus benannten Originaldaten und festgelegten Entscheidungen mit gewöhnlichen GIS- und Modellwerkzeugen neu herstellen können. Dafür benötigt sie keinen Chatverlauf und keinen KI-Dienst. Quellen, Parameter, Verarbeitung und Solveraufruf müssen vollständig vorliegen.
+
+**Umsetzungsstand, 2. Dezember 2026:** Ein erster Südviertel-Lehrfall mit Originaldaten, QGIS-Projekt, ausgeführten A/B-Läufen und technischer Abnahme liegt vor. Der konkrete Zugang ist die [Einstiegsseite des Lehrpakets](../material/block2-marburg/START.qmd); die ausgeführten Schritte stehen im [Herstellungsprotokoll](../material/block2-marburg/herstellung.qmd). Diese Planungsseite dokumentiert die Anforderungen. Der Erstfall verwendet ein 5-m-Gitter und gesetzte Drainageränder; er enthält noch keine geprüfte Gerinne-, Durchlass- oder Kanalnetzabbildung.
+
+## Jede Modelleingabe bekommt eine Herkunft
+
+Die Herkunftskette lautet immer:
+
+**Quelle → fachliche Entscheidung → festgelegte Operation → konkrete Datei → Verwendung in Itzï.**
+
+| Modelleingabe | Woher sie kommt | Wie sie zustande kommt | Was dabei ausdrücklich entschieden werden muss |
+|---|---|---|---|
+| Rechengebiet und aktive Maske | amtliche Referenzgeometrien, Gelände und begründete Zuflussanalyse | Modellpolygon auf das gemeinsame Raster übertragen; benutzte Rasterisierungsregel festhalten | Welche Zuflüsse gehören dazu? Wo kann Wasser hinein- oder herausfließen? Die Stadtgrenze wird nicht automatisch Modellrand. |
+| Geländehöhe | originale HVBG-DGM1-Kacheln mit Bezugsnachweis | mosaikieren und auf das festgelegte Gitter mitteln | Rasterweite, Ausdehnung, Ursprung, NoData-Behandlung und mögliche Detailverluste |
+| Hydraulisches Gelände | aufbereitetes DGM und einzeln belegte Bauwerksinformationen | dokumentierte Ergänzungen aus einem Änderungslayer anwenden | Welche Gebäude oder Barrieren werden wie abgebildet? Welche Durchlässe bleiben offen? Wie wird Dachwasser behandelt? |
+| Manning-Rauheit | Oberflächenklassen und eine begründete Parametertabelle | Klassen mit den festgelegten Werten verknüpfen und auf das Modellgitter übertragen | Herkunft und Bereich der Arbeitswerte; Behandlung von Mischzellen; Rauheit ist keine Versickerung. |
+| Versickerung | Boden-/Oberflächeninformationen und ausdrücklich gesetzte Szenarioannahmen | Klassen beziehungsweise Maßnahmenflächen nach einer dokumentierten Regel in Raten übersetzen | Welche Rate gilt wo und warum? Ein angenommener Wert wird nicht als Messung bezeichnet. |
+| Niederschlag | zunächst der Lehrregen aus Block 2 | 40 mm/h über 60 Minuten, anschließend Nullregen; Intervalle und Einheit eindeutig registrieren | Nachlaufzeit und Zeitbezug; keine Wiederkehrzeit und kein beobachtetes Ereignis behaupten |
+| Anfangszustand | Festlegung des Lehrfalls | Startwassertiefe erzeugen | Eine trockene Oberfläche legt die Bodenfeuchte nicht fest. Für Wasserflächen ist die Anfangsbelegung separat zu bestimmen. |
+| Randbedingungen | gewählte Systemgrenze, Geländeanbindung und gegebenenfalls Wasserstandsdaten | Randtypen und Werte auf dafür bestimmten Zellen erzeugen | Randzuflüsse, Höhenbezug, Fließverbindungen und äußere Wasserstände; keine ungeprüfte Übernahme des Burgwald-Auslasses |
+| Maßnahme B | von der Gruppe gezeichnete und begründete Fläche | exakt benannte Eingabe gegenüber A verändern | Entsiegelung, zusätzliche Speicherung und veränderte Rauheit sind unterschiedliche Eingriffe. |
+
+Die Tabelle muss im fertigen Paket auf **tatsächlich verwendete Quellen, Werte und Dateien** verweisen. Allgemeine Angaben wie „Hessen-Daten“ oder „Standardparameter“ reichen nicht.
+
+## Beispiel einer nachvollziehbaren Ableitung
+
+Für das 5-m-Gelände ist die Operation überschaubar: Ein Meter große Originalzellen werden auf einem festgelegten Zielgitter mit *Average* zusammengefasst. Bei vollständiger und passend ausgerichteter Abdeckung umfasst eine Zielzelle 25 Originalzellen. Fehlende Werte und Randzellen benötigen eine ausdrücklich dokumentierte Behandlung.
+
+Die manuell nachvollziehbare GDAL-Folge könnte so aussehen; Pfade und Zielausdehnung sind hier **Platzhalter**, keine bereits ausgeführte Herstellung:
+
+```bash
+gdalbuildvrt dgm_mosaik.vrt QUELLKACHEL_1.tif QUELLKACHEL_2.tif
+gdalwarp -t_srs EPSG:25832 -tr 5 5 -tap -r average \
+  -te XMIN YMIN XMAX YMAX -ot Float32 -dstnodata -9999 \
+  dgm_mosaik.vrt dgm_5m.tif
+```
+
+Der Herstellungsnachweis nennt anschließend die echten Kacheln, deren Quellen, die eingesetzte GDAL-Version und den tatsächlich ausgeführten Aufruf. Er beschreibt außerdem die entstandene Ausdehnung und vorhandene Datenlücken. Eine Senkenfüllung gehört nicht stillschweigend zu dieser Operation.
+
+Dasselbe Prinzip gilt für die Rauheit: **Objektklasse → dokumentierter Arbeitswert → Rasterzelle**. Wo eine Zuordnung nicht aus Daten folgt, wird sie als Annahme mit einer fachlichen Begründung und einem zu untersuchenden Wertebereich geführt.
+
+## Randbedingungen brauchen ein eigenes Fallblatt
+
+Die Herstellung einer Randwertdatei kann technisch korrekt sein, obwohl die fachliche Randbedingung ungeeignet ist. Deshalb wird vor dem Rechnen auf einer Karte festgelegt:
+
+- die Systemgrenze und ihre offenen oder geschlossenen Abschnitte;
+- berücksichtigte Zuflüsse und ihre Zeitverläufe;
+- die Behandlung der Lahn einschließlich ihrer Anbindung an das Gebiet;
+- gegebenenfalls Wasserstandsdaten mit Höhenbezug und räumlicher Übertragung;
+- die Anfangsbelegung mit Wasser und die begründete Simulationsdauer.
+
+Insbesondere gilt: **Eine vorgegebene Wassertiefe ist keine vorgegebene absolute Wasserspiegelhöhe.** Beide hängen über Geländehöhe plus Wassertiefe zusammen. Ein Pegelstand lässt sich deshalb nicht ohne Höhenbezug und hydraulischen Zusammenhang auf beliebige Modellzellen schreiben.
+
+Für den ersten A/B-Vergleich bleiben diese Randbedingungen gleich. Die beiden höheren/niedrigeren Wasserstandsbedingungen für C/D sind noch fachlich festzulegen. Sie werden nicht durch unbegründete Standardzahlen ergänzt.
+
+## Was im fertigen Paket sichtbar vorliegen muss
+
+Eine kurze Einstiegsseite soll diese sechs Nachweise direkt öffnen können:
+
+| Nachweis | Beantwortet die Frage |
+|---|---|
+| **Quellenverzeichnis** mit tatsächlichen Downloadadressen, Datenständen und Nutzungsbedingungen | Welche Originaldaten wurden verwendet? |
+| **Fallblatt mit Karte und Parametertabelle** | Welche fachlichen Entscheidungen und Annahmen wurden getroffen? |
+| **Herstellungsprotokoll** mit ausgeführten Operationen und Ein-/Ausgabedateien | Wie wurden daraus die Modelleingaben? |
+| **Unveränderter Eingabestand und Itzï-Konfiguration** | Was ist tatsächlich in diesen Lauf eingegangen? |
+| **Softwarestand und Laufprotokoll** | Mit welchen Programmen und Einstellungen wurde gerechnet? |
+| **Ergebnis- und Bilanzbericht** | Welche Ausgaben entstanden, und stimmen die vorgesehenen technischen Kontrollen? |
+
+Die Herkunft soll zusätzlich im QGIS-Projekt an den Layern erkennbar sein: Quelldatensatz, Ableitung, Szenarioannahme oder Simulationsergebnis. Diese Angaben gehören an die Daten und die konkrete Rechnung; sie dürfen nicht nur in einer entfernten Entwicklerdokumentation stehen.
+
+## Was aus Burgwald übernommen werden kann
+
+Das Referenzprojekt besitzt konkrete Bausteine für WCS-Downloads und Rasterprüfung (`elevation.R`, `extend_terrain.R`), für paginierten ALKIS-Bezug (`land_use.R`) sowie für den Solveraufruf und die Bilanzierung (`run_pilot.py`, `run_grass.sh`). Diese Verfahren lassen sich auf den Marburger Fall anpassen und als einzelne, ausdrücklich gestartete Schritte bereitstellen.
+
+Die Verantwortung für Auswahl und fachliche Begründung liegt beim festgelegten Fall. Der vorhandene Stationsauslass, CORINE-Arbeitswerte oder ein technischer Startzustand werden nicht durch bloßes Kopieren zu geeigneten Marburger Bedingungen. Außerdem muss die übernommene Dateiversion dokumentiert werden, weil der untersuchte Burgwald-Arbeitsbaum Änderungen gegenüber seinem Commit enthält.
+
+## Woran die Umsetzung erkennbar fertig ist
+
+Eine zweite Person erhält Quellen, Fallblatt, Programme und Verarbeitungsschritte. Sie stellt daraus die Eingaben neu her und führt den dokumentierten Fall ohne KI-Dienst aus. Die Ergebnisse werden anhand vorher festgelegter Kriterien verglichen. Identische Eingaben werden eindeutig identifiziert; numerische Abweichungen zwischen unterschiedlichen Laufplattformen werden mit begründeten Toleranzen behandelt.
+
+Die technische Abnahme und die fachliche Validierung bleiben getrennt: Ein reproduzierbarer Lauf belegt die Herstellung und Ausführung. Die Eignung für reale Marburger Überflutungen benötigt zusätzlich Beobachtungen und die Prüfung der Modellannahmen.
+
+Der ausführlichere [Umsetzungsvorschlag](block2-marburg-minimalklon.qmd) ist die Hintergrundanalyse. Für die spätere Kursnutzung ist die konkrete Herstellungskette am Fall der zentrale Zugang.

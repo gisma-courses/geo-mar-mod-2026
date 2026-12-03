@@ -1,0 +1,52 @@
+---
+title: "Marburg-Lehrpaket: ausgeführter Stand"
+subtitle: "Technische Abnahme am 2. Dezember 2026"
+title-block-banner: ../../images/banners/starkregen.png
+title-block-banner-color: black
+lang: de
+format:
+  html:
+    toc: true
+    toc-depth: 2
+execute:
+  eval: false
+---
+
+## Was tatsächlich ausgeführt wurde
+
+Die Originaldaten wurden bezogen, die Modelleingaben erzeugt und die Fälle A und B vollständig über 120 Minuten gerechnet. Verwendet wurden **Itzï 26.6 / GRASS 8.5.0**, für die getrennte Aufbereitung **Python 3.12.3 / GDAL 3.8.4** und für das Projekt **QGIS 3.34.4**. Die Dateinamen unten beziehen sich auf das entpackte Datenpaket.
+
+| Kontrolle | Tatsächlicher Befund | Kriterium und Beleg |
+|---|---|---|
+| Geschlossene ebene Referenz, 1 ha | 400 m³ vorgegeben; mittlere Endtiefe weicht um 0,000000916 m von 0,04 m ab | höchstens 0,00004 m Tiefenfehler; `acceptance/report.json` |
+| Geneigte Referenz, 1 ha | 33,526 m³ Randabfluss; Bilanzrest −0,004747 m³ | Abfluss positiv nach außen; Bilanzrest höchstens 0,4 m³; derselbe Bericht |
+| Zeit und Regen | A/B vollständig von 0 bis 120 Minuten, Ausgaben alle 5 Minuten; tatsächlich exportierte Regenraster ergeben je 10.000 m³ | exakte Zeitfolge und unabhängig berechnetes Rasterintegral; `water_balance.csv`, `rain_wet.tif`, `rain_dry.tif` |
+| Wiederholung der Aufbereitung | 11 von 11 Eingaberastern aus kopierten Originalantworten **byteidentisch** | SHA-256 sowie Rasterwerte und Gitter verglichen; `reproduction.json` |
+| Fließausgaben | Geschwindigkeit, Richtung und qx/qy am Regenende für A/B exportiert; Richtungspfeile im QGIS-Projekt | `runs/A/`, `runs/B/`, `flow_vectors.gpkg` |
+
+`preparation.json` dokumentiert die tatsächlich ausgeführte **Wiederholung** der Aufbereitung. Seine Zeitstempel sind keine nachträglich erfundenen Zeitstempel des früheren ersten Durchgangs. Die Ausgabeprüfsummen entsprechen exakt den in A/B verwendeten Eingaben. Der zugehörige ausgeführte Code liegt unter `preparation_source/`; jeder Modelllauf enthält zusätzlich seinen eigenen Quellstand unter `source/`.
+
+## Ergebnis des dokumentierten A/B-Falls
+
+| Größe | A | B |
+|---|---:|---:|
+| Vorgegebener Regen [m³] | 10.000,000 | 10.000,000 |
+| Speicherzunahme laut Solverstatistik [m³] | 6.134,198 | 4.811,139 |
+| Randabfluss [m³] | 3.865,421 | 3.557,898 |
+| Versickerung [m³] | 0,000 | 1.630,762 |
+| Bilanzrest gegen die Regenvorgabe [m³] | 0,381 | 0,201 |
+| Größte berechnete Wassertiefe [m] | 1,013574 | 1,013575 |
+
+Die technische Bilanzgrenze beträgt **0,1 % des vorgegebenen Regenvolumens**, hier 10 m³. Zusätzlich geprüft wurden endliche, nicht negative Wassertiefen, die Übereinstimmung von Endrastervolumen und Speicherstatistik innerhalb dieser Grenze sowie das Ausbleiben relevanter unvorgegebener Randzuflüsse. Alle genannten Kriterien wurden erfüllt.
+
+Die summierte Regenstatistik von Itzï meldet in beiden Läufen **10.001,021 m³**, während die tatsächlichen Regenraster exakt 10.000 m³ vorgeben. Die Abweichung von 1,021 m³ bleibt im Bericht sichtbar; die unabhängige Bilanz benutzt die Vorgabe. Auch die gespeicherte Menge aus dem exportierten Endraster und die Solverstatistik werden getrennt geführt.
+
+B verändert eine fiktive Fläche von **57.100 m²**. Dort beträgt die angenommene Versickerung 20 mm/h. Die maximale Wassertiefe nimmt lokal um bis zu 0,293 m ab; das größte Maximum im gesamten Ausschnitt bleibt praktisch gleich. Die Differenzkarte vergleicht örtliche Maxima, die zu unterschiedlichen Zeitpunkten auftreten können. Diese Zahlen sind Ergebnisse der festgelegten Lehrannahmen.
+
+## Was damit noch nicht validiert ist
+
+Die Abnahme belegt ausführbare Verarbeitung und kontrollierte technische Ergebnisse auf **diesem Linux-Laufstand**. Ein Neuaufbau auf einem zweiten Rechner ist noch nicht ausgeführt; Paketlisten und Einrichtungsweg liegen unter `runtime/` und in `runtime-einrichten.sh` vor.
+
+Beobachtete Überflutungen, das Umströmen einzelner realer Gebäude und die Durchgängigkeit bestimmter Gräben sind nicht validiert. Durchlässe, unterirdische Kanalisation, externe Zuflüsse und Lahnwasserstände sind nicht Bestandteil dieses Falls. Die Grenze zwischen Modellannahme und örtlicher Aussage steht im [Fallblatt](FALLBLATT.qmd).
+
+Zum [Einstieg](START.qmd) oder zum [Herstellungsprotokoll](herstellung.qmd).

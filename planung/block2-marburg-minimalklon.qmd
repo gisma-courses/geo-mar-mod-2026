@@ -1,0 +1,181 @@
+---
+title: "Block 2: Vorschlag für einen minimalen Marburg-Klon"
+subtitle: "Aufgabenstellung, Datenpaket und technisch abgenommene Itzï-Umgebung"
+lang: de
+format:
+  html:
+    toc: true
+    toc-depth: 2
+execute:
+  eval: false
+---
+
+## Ziel und Stand dieses Vorschlags
+
+**Zuerst lesen:** [Wie das Paket ohne KI hergestellt und fachlich hergeleitet wird](block2-herstellung-ohne-ki.qmd). Dort stehen die Herkunft jeder Modelleingabe, die nötigen Entscheidungen und der verlangte Herstellungsnachweis.
+
+**Empfehlung:** Ein vorbereitetes, in QGIS bearbeitbares Marburg-Datenpaket und ein kleiner, manuell gestarteter Itzï-Laufweg unterstützen die vorhandene Aufgabenstellung von Block 2. Die Studierenden begründen Wasserwege, Modellgebiet, Zielgrößen und Maßnahmen. Wiederkehrende technische Arbeit wird vorbereitet, fachliche Entscheidungen bleiben sichtbar.
+
+Diese Seite dokumentiert die Bestandsaufnahme vom **2. Dezember 2026** und den damaligen Umsetzungsvorschlag. **Inzwischen hergestellt:** [Südviertel-Lehrpaket](../material/block2-marburg/START.qmd) mit Originaldaten, QGIS-Projekt und tatsächlich gerechneten A/B-Läufen auf 5 m. Die [Abnahme](../material/block2-marburg/ABNAHME.qmd) gilt für den vorhandenen Linux-Laufstand; ein Neuaufbau auf einem weiteren Rechner wurde nicht ausgeführt. Der vorgeschlagene 2-m-Vertiefungsfall, geprüfte Bauwerksverbindungen und Lahnrandvarianten gehören noch nicht zum bereitgestellten Umfang. Das Burgwald-Projekt bleibt unverändert.
+
+Analysierte Kursseiten: [Einstieg](../pages/starkregen-einstieg.qmd), [Reader](../pages/starkregen-reader.qmd), [Datenbeschaffung](../pages/starkregen-daten.qmd) und [Installation](../pages/itzi-setup.qmd).
+
+Referenzprojekt: `/media/creu/54D84A9D5B30CD28/proj/burgwaldhydro-rebuild`. Der gelesene Arbeitsbaum basiert auf Commit `28df906a73f039744262abd84a1e588acf940b16` und hatte bei der Bestandsaufnahme **65 geänderte beziehungsweise nicht versionierte Pfade**. Eine spätere Übernahme muss deshalb die tatsächlich verwendeten Dateien erfassen; die Commit-ID allein beschreibt diesen Stand nicht vollständig.
+
+## Was Block 2 bereits leistet
+
+Die Leitfrage ist vorhanden: Unter welchen Bedingungen verringern Versickerung und Rückhalt Überflutungen in Weidenhausen und im Südviertel? Der Einstieg verlangt zunächst eine kommentierte Karte und ein Modellkonzept. Er setzt keinen bereits ausgeführten Itzï-Lauf voraus. Der Reader unterscheidet Untersuchungsraum, Modellgebiet und Auswertungsgebiete und entwickelt einen kontrollierten Maßnahmenvergleich.
+
+Die technische Lücke liegt zwischen dieser Planung und einer ausführbaren Untersuchung:
+
+| Vorhandener Arbeitsschritt | Fehlende Unterstützung | Beitrag des Minimalklons |
+|---|---|---|
+| Wasserwege im Luftbild vermuten | gemeinsamer, lokal verfügbarer Datenstand | QGIS-Projekt mit Gelände, Orthofoto, Gewässern, Gebäuden und zunächst ausgeblendeten Modellresultaten |
+| Modellgebiet begründen | unmittelbar sichtbare Daten- und Modellgrenzen | getrennte Layer für Stadtgebiet, Datenabdeckung, Rechengebiet und Auswertungsflächen |
+| Zielgröße und Vergleich festlegen | reproduzierbare Eingaben und Auswertungspunkte | Szenarioblatt, Maßnahmenlayer und gemeinsame Auswertungsorte |
+| Daten vorbereiten | bereits geprüfte, konsistente Raster und ein klarer Übergang vom Ausgangs-DGM zum hydraulischen Gelände | Originalnachweise, Arbeitsraster und protokollierte hydraulische Ergänzungen |
+| Itzï einrichten | ein dokumentierter Installationsweg ist noch kein Nachweis einer vollständigen Laufumgebung | fixierter Softwarestand mit technischen Referenzläufen und Abnahmebericht |
+| Szenarien rechnen und beurteilen | fertige Fallstruktur, bewusster Laufstart und auswertbare Ergebnisse | kleiner Falladapter, separate Laufordner, GeoTIFFs, Zeitreihen und Wasserbilanz |
+
+Die Unterstützung soll diese Arbeitsschritte verbinden. Eine Karte mit fertigen Überflutungsflächen darf die anfängliche Hypothesenbildung nicht vorwegnehmen.
+
+## Welche Burgwald-Bausteine geeignet sind
+
+Die Einschätzung beruht auf `STATE.md`, `docs/source_code_audit_2026-12-02.md` und den genannten Implementierungen des Referenzprojekts.
+
+| Baustein | Geeignete Übernahme | Erforderliche Anpassung für Marburg |
+|---|---|---|
+| `analysis/data_acquisition/geodata/extend_terrain.R` und `elevation.R` | gekachelter HVBG-WCS-Bezug, Rasterprüfung, Rohdaten und Herkunftstabellen | explizites Marburger Bezugsgebiet; DGM1 gezielt beziehen, DOM1 nur bei begründetem Zusatznutzen |
+| `geodata/land_use.R` | ALKIS-Bezug mit Pagination, Objektzählung und lokalen Quelldateien | Stadtgebiet und Modellkontext; gesonderter Gebäudeabruf; Nutzungsklassen als Grundlage offengelegter Parameterannahmen |
+| `geodata/structures.py` | Inventar von Brücken, Durchlässen, Dämmen und weiteren Bauwerken | Unterrichtsrelevante Objekte auswählen und ihre hydraulische Darstellung einzeln festlegen |
+| `analysis/modelling/dynamic/itzi/run_pilot.py` und `run_grass.sh` | expliziter Solveraufruf, temporäres GRASS-Projekt, UTC, dokumentierte Einstellungen und Export | eigenständiger Marburg-Fall ohne Stationsregister, Viewer-Pflicht oder Jobwarteschlange; Vorbereitung und Solverumgebung vollständig bestimmen |
+| Bilanzfunktion in `run_pilot.py` | erwartetes Regenvolumen, gespeicherte Menge, Randflüsse, numerischer Rest und Vollständigkeit des Zeitverlaufs getrennt ausweisen | Anfangsspeicher, Versickerung und gegebenenfalls zusätzliche Randzuflüsse korrekt berücksichtigen; Toleranzen passend zu den technischen Referenzfällen festlegen |
+| `spec/itzi_reference_101.json` und `analysis/run_control/verify_itzi_reference.py` | unveränderliche Referenzeingaben, feste Versionen und klare Ergebnisartefakte | eigene kleine Kursreferenzen; numerische Abweichungen mit expliziten Annahmekriterien bewerten |
+
+Der aktive Burgwald-Fallaufbau ist stark an Stationen und einen 10-m-Rechenweg gebunden. Die gesonderten 1-/2-/5-m-Domänenprodukte werden nicht automatisch vom aktiven hydraulischen Laufweg genutzt. Ein Austausch des Gebietsnamens würde deshalb noch keinen 5-m-Marburg-Fall erzeugen.
+
+Die aktive Rauheit stammt dort aus CORINE-Arbeitswerten. Erfasste ALKIS-Objekte, Böden und Bauwerke sind teilweise Referenzdaten, ohne in die Solver-Eingaben einzugehen. Insbesondere das Vorhandensein eines Bauwerkslayers belegt keine hydraulische Wirkung. Für die Quartiersfrage ist diese Trennung zentral.
+
+Der Erstumfang benötigt weder Stationsfreigaben und Monitoring noch laufende Wetterarchive, Prognosen, Dauerbetrieb, Dienste oder eine automatische Gebietsentscheidung. Diese Teile der Burgwald-Anwendung erhöhen für die konkrete Kursaufgabe zunächst den Einrichtungsaufwand.
+
+## Vorschlag für die räumliche Unterstützung
+
+Das **Stadtgebiet Marburg** bildet den Bezugs- und Auswahlraum des Datenpakets. Eine kommunale Grenze wird als Referenz übernommen, nicht als undurchlässiger Modellrand. Das Bezugsgebiet der Höhendaten muss den für die ausgewählten Fälle erforderlichen hydrologischen Kontext einschließen.
+
+Ich schlage zwei Bearbeitungsebenen vor:
+
+1. **Städtischer Überblick mit 5 m:** größere Zuflusswege, Senken und die Lage möglicher Maßnahmen nachvollziehen. Laufzeit und geometrische Eignung werden vor der Bereitstellung bewertet. Der Rasterstand trägt keine ungeprüften Aussagen zu einzelnen Bordsteinen oder schmalen Durchfahrten.
+2. **Ein vorbereiteter Vertiefungsfall mit etwa 2 m:** eine begründete Teilfrage in Weidenhausen oder im Südviertel einschließlich ihrer relevanten Zuflüsse untersuchen. Die Ein-Meter-Originaldaten bleiben als Kontrollgrundlage verfügbar. Eine feinere Rechnung wird aus diesen Originalen abgeleitet.
+
+Der zweite Fall ist ein eigenständig begründetes Rechengebiet. Ein ausgeschnittenes Quartier erhält nicht automatisch richtige Zuflüsse. Eine automatische Verschachtelung von Grob- und Feinmodell gehört nicht zum Erstumfang. Falls Wasser über einen abgeschnittenen Rand zutritt, braucht der Fall eine dokumentierte Zuflussbedingung oder ein ausreichend großes Rechengebiet.
+
+Gebäude, Durchlässe und Brücken werden für den bereitgestellten Rechenfall ausdrücklich bearbeitet. Ein unverändertes DGM kann zusätzlich als Geländevariante mitlaufen; es wird nicht als vollständiges Stadtmodell bezeichnet. Dachwasser, Bauwerksbarrieren und künstliche Geländeanhebungen dürfen keine unerklärte Wasserquelle oder -senke erzeugen.
+
+## Das bereitzustellende Datenpaket
+
+Das Paket soll einen **sofort lesbaren QGIS-Arbeitsstand** und einen davon getrennten **ausführbaren Modellfall** enthalten. Große Rohdaten liegen außerhalb des Git-Repositories. Paketversion und Download werden im Kurs verlinkt; jede Version erhält ein Inhalts- und Herkunftsverzeichnis.
+
+| Bestandteil | Inhalt und Funktion | Verfügbarkeit im Erstpaket |
+|---|---|---|
+| `marburg.qgz` | relative Pfade, gemeinsame Darstellung, Eingaben und Ergebnisse in getrennten Gruppen | erforderlich |
+| `referenz.gpkg` | Stadtgebiet, Fokusgebiete, Gewässer, Gebäude, Nutzung, relevante Bauwerke und Auswertungsorte | erforderlich |
+| `gebiet.gpkg` | tatsächliche Datenabdeckung, Modellgebiet und gegebenenfalls Randsegmente | erforderlich |
+| `luftbild.tif` | räumlicher Bezug für Wasserwege und Maßnahmen; Aufnahme- und Quellenangaben | erforderlich |
+| `terrain/dgm_native.tif` und `terrain/dgm_5m.tif` | Höhenbasis und gemeinsame grobe Arbeitsauflösung | erforderlich; Rohdaten gegebenenfalls als separates Archiv |
+| `cases/<fall>/dem_hydraulic.tif` | für den ausgewählten Fall nachvollziehbar ergänztes Gelände | erforderlich für eine städtische Überflutungsaussage |
+| `cases/<fall>/mask.tif`, `manning.tif`, `infiltration.tif` | aktives Gebiet, Fließwiderstand und Wasseraufnahme auf demselben Gitter | erforderlich |
+| `cases/<fall>/boundary_type.tif`, `boundary_value.tif`, `initial_depth.tif` | explizite Anfangs- und Randbedingungen mit Höhen- und Einheitenbezug | erforderlich |
+| `rainfall/lehrregen.csv` und zugehörige Zeitregistrierung | 40 mm/h für 60 Minuten, danach Nullregen für eine begründete Nachlaufzeit | erforderlich |
+| `massnahmen.gpkg` | editierbare Entsiegelungs- oder Rückhaltefläche mit dokumentierten Parametern | erforderlich |
+| `runs/beispiel/` | vorberechneter Referenzfall mit GeoTIFF, Zeitreihe, Bilanz, Einstellungen und Laufprotokoll | erforderlich, damit die Analyse auch ohne eigenen Solverlauf möglich ist |
+| `manifest.json` und Herkunftstabellen | Produkt, Anbieter, Lizenz, Erfassung/Bezug, KBS, Höhenbezug, Rastergitter und Bearbeitung | erforderlich |
+| historischer Radarregen, DOM1, detaillierte Bodenparameter und Kanalnetz | zusätzliche Fragestellungen | spätere Erweiterung nach Bedarf |
+
+**DGM und hydraulisches Gelände bleiben unterscheidbar.** Der direkte Aufbau eines Geländerasterpakets aus den Landesdaten ist aus Burgwald übertragbar. Für das Stadtmodell sind zusätzlich dokumentierte Entscheidungen über Gebäude, Wasserwege und Bauwerke nötig. Das DOM wird nicht ungeprüft als Fließoberfläche verwendet.
+
+Für Rauheit und Versickerung enthält das Paket eine kleine Zuordnungstabelle: Oberflächenklasse, angesetzter Wert beziehungsweise Bereich, Einheit, Begründung und Status als Annahme. Der Erstumfang benötigt kein aus einer groben Bodenkarte scheinbar zellgenau abgeleitetes Green–Ampt-Modell.
+
+Rechenfertige Eingaben besitzen ein gemeinsames Gitter, gültige Werte auf der aktiven Maske und einen vollständig beschriebenen Zeitbezug. Fehlende Regenwerte werden nicht als Nullregen behandelt. Räumliche Datenabdeckung und hydraulisch begründete Grenzen werden getrennt dokumentiert.
+
+## Fragestellung und Szenarien klein halten
+
+Eine passende erste Teilfrage lautet:
+
+> Verringert eine festgelegte Entsiegelungsfläche bei demselben Lehrregen die maximale Wassertiefe und die Einstaudauer an vorab ausgewählten Orten im Quartier, und wo verändert sich der Abfluss zusätzlich?
+
+Die erste bearbeitbare Untersuchung besteht aus **A: Ausgangszustand** und **B: eine Maßnahme** bei derselben äußeren Wasserstandsbedingung. Die Klasse der Maßnahme wird nicht vermischt: Entsiegelung verändert zunächst die offengelegte Versickerung; eine Mulde verändert die Speicherkapazität über ihre Geometrie. Zusätzliche Änderungen werden separat begründet.
+
+Der im Reader festgelegte Lehrregen bleibt erhalten. Er hat keine zugewiesene Wiederkehrzeit und beschreibt kein beobachtetes Marburger Ereignis. Auch die Nachlaufzeit gehört zur dokumentierten Konfiguration. Die Lahn wird nicht beiläufig zu einem abgesenkten Auslass umdefiniert: Bezugsniveau, Anschluss an das Rechengebiet und die Behandlung des Wasseraustauschs werden für den vorbereiteten Fall festgelegt.
+
+Die bestehenden **C/D-Vergleiche mit höherem Lahnwasserstand** bleiben eine fachlich sinnvolle Erweiterung. Sie werden erst rechenfertig angeboten, wenn die beiden Wasserstandsbedingungen und ihre hydraulische Umsetzung begründet sind. Die in Burgwald verwendete Null-Wassertiefe an einer Typ-4-Auslasszelle wird nicht ungeprüft als Lahnrandbedingung übernommen. Wassertiefe und Wasserspiegelhöhe sind verschiedene Eingaben.
+
+Ergebnisse sind maximale Wassertiefen, Zeitreihen an denselben Auswertungsorten und eine Bilanz. Flächen mit zunehmender Überflutung werden ebenfalls untersucht. Eine Differenzkarte allein weist noch keine Wirkung auf Nutzung, Schäden oder Risiko nach.
+
+## Was unter einer validierten Umgebung zu verstehen ist
+
+Bei der Bestandsaufnahme meldeten die vorhandenen Programme in `../tools/itzi-env` **GRASS 8.5.0** und **Itzï 26.6**. Die Conda-Metadaten dokumentieren einen Linux-64-Stand mit Python 3.12.16. Der direkte Import von `osgeo` schlug sowohl im zunächst verwendeten Python als auch im Solver-Python fehl. Die konkrete Umgebung ist daher nicht ohne Ergänzung als gemeinsame Python-Umgebung für sämtliche Geodatenvorbereitung nachgewiesen. Installierte GDAL-Bibliotheken und GDAL-Python-Bindings sind zu unterscheiden.
+
+Für den Klon empfehle ich zunächst **einen betreuten Linux-Laufstand** mit festgehaltenen Paketständen und Solver-Versionen. QGIS bleibt die Arbeitsoberfläche für die Studierenden. Ein daraus abgeleiteter Container kann später eine portable Auslieferungsform werden; Windows- oder macOS-Unterstützung folgt nicht allein aus einer erfolgreichen Linux-Abnahme.
+
+Der bereitgestellte Laufweg benötigt:
+
+- die tatsächlich benötigten GIS- und Solver-Abhängigkeiten in einer dokumentierten Kombination;
+- einen reproduzierbaren Installationsstand einschließlich der über Pip installierten Pakete;
+- einen kleinen, eingefrorenen technischen Referenzfall und eine eindeutige Eingabeversion;
+- einen neuen Lauf mit protokollierter Umgebung und ausdrücklich vorgegebenen Annahmekriterien;
+- nachweislich vorhandene GeoTIFFs, Zeitreihen, Wasserbilanz und Laufprotokolle.
+
+### Vorhandener technischer Nachweis und seine Grenze
+
+Im Burgwald-Datenverzeichnis liegt ein gespeichertes `station_101/synthetic_result/summary.json` mit `passed: true`. Es nennt GRASS 8.5.0 und Itzï 26.6. Erwartetes Regenvolumen: 271829 m³; gespeicherte Änderung: 268678,21875 m³; berichteter Abfluss: 3162,379436 m³. Der unabhängig vom berichteten Regen berechnete Bilanzrest beträgt etwa −11,598 m³ bei 271,829 m³ Toleranz.
+
+Zugleich beträgt der berichtete Regen 272431,757814 m³ und weicht damit vom erwarteten Eingabevolumen ab. Der Runner kommentiert eine mögliche Verzerrung der Rasterreduktion in einfacher Genauigkeit. Diese Abweichung muss im Kursnachweis sichtbar bleiben: Ein günstiger Bilanzrest ersetzt keine unabhängige Prüfung der Regenmenge. Dieses gespeicherte Ergebnis wurde für die Bestandsaufnahme gelesen, nicht neu gerechnet.
+
+Die fixierte Referenz `spec/itzi_reference_101.json` verwendet den älteren offenen Südrand. Neu vorbereitete Fälle verwenden im aktuellen Code standardmäßig einen anderen Auslass. Ein frischer Fall ist deshalb kein identischer Replay-Eingang. `verify_itzi_reference.py` prüft Eingabehashes, Versionen, Zeitfenster und bestimmte Ausgaben, meldet jedoch Unterschiede zur Baseline ohne Grenzwertprüfung auf numerische Gleichwertigkeit.
+
+### Abnahme für den Kurs
+
+Die technische Abnahme sollte klein und gezielt bleiben:
+
+1. **Geschlossene Fläche mit bekanntem Regenvolumen:** Speicherung und vollständiger Zeitverlauf müssen zur analytisch erwarteten Wassermenge passen.
+2. **Einfaches Gefälle mit definiertem Auslass:** Wassertransport, Randfluss und Bilanz müssen plausibel sein; positiver Abfluss ist hier fallbezogen zu erwarten und kein allgemeines Gütekriterium für jede Senke.
+3. **Ausgelieferter Marburg-Referenzfall:** Rasterimport, Regenmenge, Ergebnisumfang und Wiederholung mit denselben Eingaben müssen die vorher festgelegten Anforderungen erfüllen.
+
+Für jeden technischen Fall werden Bezugsvolumen, Toleranzen, erwartete Artefakte und Status dokumentiert. Eine Solvermeldung oder eine Datei `summary.json` allein genügt nicht. Die Abnahme stellt technische Funktion und Reproduzierbarkeit fest. Eine **fachliche Validierung der Marburger Überflutung** benötigt davon unabhängig ereignisbezogene Beobachtungen und geeignete Vergleichsbedingungen.
+
+## Kleine Bedienung statt einer durchlaufenden Automatik
+
+Der Laufweg kann aus wenigen getrennten Schritten bestehen, deren konkrete Umsetzung erst nach diesem Vorschlag erfolgt:
+
+| Handlung | Entscheidung der Studierenden | Vorbereitung durch den Klon |
+|---|---|---|
+| QGIS-Paket öffnen und Wasserwege markieren | Erwartung, mögliche Gegenbefunde, Auswertungsorte | gemeinsame Eingabedaten und ausblendbare Resultate |
+| Gebiet und Eingaben beurteilen | Welche Zuflüsse oder Bauwerke sind entscheidend? | abgegrenzter Fall und dokumentierte Ergänzungen |
+| Maßnahmenpolygon bearbeiten | Lage, Fläche und Wirkungsannahme | leere oder vorbereitete Maßnahmenvorlage |
+| Fall vorbereiten | gesetzte Parameter und ihre Grenzen begründen | kleine Eingabekonvertierung auf das gemeinsame Raster |
+| A und B bewusst starten | Vergleich freigeben, Einstellungen festhalten | direkter Itzï-Aufruf mit getrennten Ergebnisordnern |
+| Ergebnisse in QGIS vergleichen | Hypothese beibehalten, einschränken oder verwerfen | Differenzen, Zeitreihen und Wasserbilanz |
+
+Eine eigene Weboberfläche ist dafür nicht erforderlich. Falls sie später einen klaren didaktischen Vorteil bietet, genügt eine kleine Fallansicht mit Datensicht, manuellem Laufstart und Ergebnisvergleich. Datenbezug, Fachrechnung und Darstellung behalten getrennte Verantwortlichkeiten.
+
+## Sinnvolle Reihenfolge der Umsetzung
+
+1. **Ein Fallblatt festlegen:** erste Teilfrage, Gebiet, Maßnahmentyp und Auswertungsorte. Die Gesamtstadt bleibt der räumliche Bezug; der erste rechenfertige Fall wird konkret abgegrenzt.
+2. **Gebiet und Daten paketieren:** offizielle Daten neu für Marburg beziehen, Aufbereitung dokumentieren und hydraulische Entscheidungen für den Fall fachlich prüfen. Die vorhandenen Burgwald-Geländedaten sind kein nachgewiesenes Marburg-Paket.
+3. **Laufzeit abnehmen:** den vorhandenen Linux-Stand gezielt vervollständigen und fixieren; kleine technische Referenzen und anschließend den Marburg-Fall abnehmen.
+4. **Eine A/B-Untersuchung bereitstellen:** identischer Regen und gleiche Randbedingung, ein Maßnahmenpolygon, vollständige Ergebnisdateien und eine vorberechnete Variante.
+5. **Kursseiten damit verbinden:** konkrete Dateinamen, Download, Arbeitsschritte und Abgabe benennen. C/D und der Auflösungsvergleich werden anschließend als ausgewiesene Erweiterungen eingebunden.
+
+Das erste fertige Produkt wäre somit ein **Marburger Lehrfall mit Datenpaket, dokumentierter Umgebung und einer begründeten A/B-Untersuchung**. Sein Erfolg bemisst sich daran, ob die Studierenden die im Einstieg geforderte Argumentation ausarbeiten und anhand eines nachvollziehbaren Modellvergleichs überarbeiten können.
+
+## Quellen innerhalb des Referenzprojekts
+
+Die folgenden Pfade sind relativ zu `burgwaldhydro-rebuild` und wurden für diese Bestandsaufnahme gelesen:
+
+- `STATE.md` und `docs/source_code_audit_2026-12-02.md`: tatsächlicher Implementierungsumfang und bekannte Grenzen.
+- `analysis/data_acquisition/README.md`: Bezugsgebiet, direkte Datenadapter und Abhängigkeit älterer Wege von Kursdateien.
+- `analysis/data_acquisition/geodata/elevation.R`, `extend_terrain.R`, `land_use.R` und `structures.py`: Gelände, Nutzung und Bauwerksinventar.
+- `analysis/modelling/dynamic/itzi/README.md`, `prepare.py`, `run_pilot.py` und `run_grass.sh`: Fallaufbau, Randbedingungen, Laufzeit und Ergebnisse.
+- `spec/itzi_reference_101.json` und `analysis/run_control/verify_itzi_reference.py`: eingefrorene Referenz und Umfang ihrer Prüfung.
+
+Zusätzlich wurden ausschließlich lesend die vorhandenen Solver-Versionen, ausgewählte Conda-Metadaten, das Fallmanifest und das gespeicherte Bilanzprotokoll des technischen 101-Laufs erfasst. Dienstzustände, aktuelle Verfügbarkeit aller Datenanbieter und neue numerische Resultate wurden nicht daraus abgeleitet.

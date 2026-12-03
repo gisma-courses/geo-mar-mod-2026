@@ -1,0 +1,19 @@
+digraph Itzi {
+  graph [rankdir=TB, bgcolor="white", pad=.16, nodesep=.28, ranksep=.38, dpi=150, fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, margin=".16,.11", color="#a6babb", fontcolor="#203844", fillcolor="#f0f5f3", penwidth=1.1];
+  edge [color="#66878b", arrowsize=.7, fontname="DejaVu Sans", fontsize=10];
+  terrain [label="Gelände und Gebäude\nzu Höhen auf einem Raster aufbereiten"];
+  rain [label="Regen, Rauheit, Versickerung\nund Anfangs- und Randbedingungen"];
+  grass [label="GRASS stellt Karten und Rechenraster bereit\nitzi.ini verbindet Namen, Zeiten und Ausgaben", fillcolor="#e2eef0"];
+  itzi [label="Itzï rechnet den 2D-Oberflächenabfluss\nWassertiefe und Flüsse ändern sich mit der Zeit", fillcolor="#cfe6ea", color="#629ca9", penwidth=1.6];
+  pipe [label="Optional: SWMM für Rohrströmung\nund Austausch mit der Oberfläche", color="#ad9372", fillcolor="#f5ebdb"];
+  out [label="Wassertiefe, Geschwindigkeit, Richtung\nZellkantenflüsse und Wasserbilanz"];
+  qgis [label="In QGIS ansehen und Fälle vergleichen"];
+  {rank=same; terrain; rain;}
+  terrain -> grass;
+  rain -> grass;
+  grass -> itzi;
+  {rank=same; itzi; pipe;}
+  itzi -> pipe [dir=both, style=dashed, color="#9b7049", constraint=false];
+  itzi -> out -> qgis;
+}

@@ -15,6 +15,8 @@ execute:
 
 Für die [Marburg-Untersuchung](starkregen-einstieg.qmd) verwenden wir **QGIS** zur Datenkontrolle und Rasteraufbereitung, **GRASS GIS** als räumliche Rechenumgebung und **Itzï** für die Überflutungssimulation. Die [Datenbeschaffung](starkregen-daten.qmd) kann parallel zur Installation bearbeitet werden.
 
+Für den **ersten eigenen Modelllauf mit fertigen Marburger Eingaben** beginnen Sie im Kursstarter. Dort steht der Paketweg für Linux und Windows mit WSL. Die übrige Seite erläutert die allgemeine Einrichtung von Itzï und GRASS. [Schritt 1: Itzï selbst starten](../material/block2-marburg/itzi-start.qmd)
+
 
 ## Versionen und Werkzeuge
 
