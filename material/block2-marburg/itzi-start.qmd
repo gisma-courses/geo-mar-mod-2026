@@ -1,5 +1,5 @@
 ---
-title: "Itzï installieren und starten"
+title: "Itzï oder HEC-RAS starten"
 subtitle: "Den ersten Starkregen im Südviertel selbst rechnen"
 title-block-banner: ../../images/banners/starkregen.png
 title-block-banner-color: black
@@ -12,13 +12,13 @@ execute:
   eval: false
 ---
 
-Laden Sie das [Marburg-Lehrpaket (ZIP)](../../data-local/marburg-lehrpaket-v1.zip) in Ihren Downloads-Ordner. Darin steckt der fertige Modellfall mit Gelände, Gebäuden und Regenvorgabe. Auf Ihrem Rechner richten Sie einmal GRASS und Itzï ein. Danach können Sie Fall A rechnen und Ihre Wassertiefen in QGIS ansehen.
+Wählen Sie Ihren Einstieg im passenden Tab. Das [Itzï-Lehrpaket (ZIP)](../../data-local/marburg-lehrpaket-v1.zip) enthält einen direkt startbaren Modellfall. Für HEC-RAS gibt es einen offiziellen Starttest und ein eigenes Paket mit Marburger Eingaben für RAS Mapper.
 
 ## Einrichtung und erster Lauf
 
 ::: {.panel-tabset}
 
-### Windows (WSL 2)
+### Itzï · Windows (WSL 2)
 
 **1. Ubuntu einrichten.** Wenn auf Ihrem Rechner noch kein Ubuntu in WSL 2 läuft, öffnen Sie PowerShell als Administrator und führen Sie diesen Befehl aus. Starten Sie Windows anschließend neu und öffnen Sie Ubuntu einmal, um Ihren Linux-Benutzer anzulegen. Für diesen Kursstarter braucht der Rechner einen x86‑64-Prozessor. [Microsoft: WSL installieren](https://learn.microsoft.com/de-de/windows/wsl/install)
 
@@ -49,7 +49,7 @@ bash modell-starten.sh 5m A
 
 **4. Ergebnisse öffnen.** Geben Sie im Ubuntu-Terminal `explorer.exe ..` ein. Im Explorer sehen Sie den neuen Ordner `itzi-5m-A-…` neben dem Paket. Öffnen Sie `marburg.qgz` im Paket mit Ihrer normalen Windows-Installation von QGIS und ziehen Sie die neuen Raster aus `itzi-5m-A-…/runs/A/depth_series/` in die Karte.
 
-### Linux (Ubuntu / Debian)
+### Itzï · Linux
 
 **1. Paket entpacken.** Öffnen Sie das Terminal. Diese Befehle gehen davon aus, dass die ZIP-Datei in `~/Downloads` liegt. Wenn Sie sie woanders gespeichert haben, verwenden Sie den tatsächlichen Pfad.
 
@@ -75,11 +75,17 @@ bash modell-starten.sh 5m A
 
 **4. Ergebnisse öffnen.** Öffnen Sie `marburg.qgz` im Paket mit QGIS. Ziehen Sie die neuen Raster aus `itzi-5m-A-…/runs/A/depth_series/` in die Karte.
 
+### HEC-RAS · Windows
+
+Für den Marburger Aufbau laden Sie das [HEC-RAS-Importpaket Südviertel (ZIP)](../../data-local/marburg-hec-ras-v1.zip) herunter. Der Ablauf führt vom ersten offiziellen Beispiel bis zum eigenen Projekt.
+
+{{< include _hec-ras-start.qmd >}}
+
 :::
 
-Die Einrichtung benötigt Internetzugang. Das Skript verwendet das mitgelieferte Micromamba und installiert die festgelegten Paketversionen einmal unter `~/.local/share/marburg/itzi-26.6`. Der Pfad ist relativ zum eigenen Linux-Benutzerordner. Die Installations- und Rechenskripte sind für Linux x86‑64 ausgelegt. Der Windows-Weg nutzt WSL 2 und wurde auf einem Windows-Rechner noch nicht ausgeführt. Eine allgemeine Anleitung für eine native Itzï-Installation unter Windows bietet das Itzï-Projekt. [Itzï: Installation unter Windows](https://itzi.readthedocs.io/en/stable/installation.html#installation-on-windows)
+Die **Itzï-Einrichtung** benötigt Internetzugang. Das Skript verwendet das mitgelieferte Micromamba und installiert die festgelegten Paketversionen einmal unter `~/.local/share/marburg/itzi-26.6`. Die Installations- und Rechenskripte sind für Linux x86‑64 ausgelegt. Der Itzï-Weg unter Windows nutzt WSL 2 und wurde auf einem Windows-Rechner noch nicht ausgeführt. [Itzï: native Installation unter Windows](https://itzi.readthedocs.io/en/stable/installation.html#installation-on-windows)
 
-## Was nach dem Start passiert
+## Itzï: Was nach dem Start passiert
 
 Der Starter öffnet ein temporäres GRASS-Projekt, importiert die Raster aus `inputs/`, trägt den Regen in den Zeitplan ein und ruft dort `itzi run -q itzi.ini` auf. Die Konfiguration und das Protokoll landen im neuen Laufordner. Schlägt die Rechnung fehl, zeigt der Starter den Pfad zu `itzi.log` an.
 
@@ -91,7 +97,7 @@ In `depth_series/` finden Sie 25 Wassertiefenraster, eines alle fünf Minuten. `
 
 ![Wassertiefe im selben Ausschnitt nach 15, 60 und 120 Minuten. Die Farben haben in allen drei Karten dieselbe Skala.](abbildungen/suedviertel-zeitverlauf.png){#fig-itzi-zeitverlauf}
 
-## Einen zweiten Fall rechnen
+## Itzï: Einen zweiten Fall rechnen
 
 Für den Vergleich mit mehr Versickerung starten Sie aus demselben Paketordner `bash modell-starten.sh 5m B`. Für den Auflösungsvergleich laden Sie das [Südviertel-Paket mit 1‑m-Eingaben (ZIP)](../../data-local/marburg-suedviertel-1m-v1.zip) und entpacken es im selben Kursordner. Wechseln Sie in den entpackten Ordner `suedviertel-1m`. Dort rechnet `bash modell-starten.sh 1m A` den feineren Fall. Die installierte Umgebung wird weiterverwendet. Der 1‑m-Lauf dauert merklich länger.
 

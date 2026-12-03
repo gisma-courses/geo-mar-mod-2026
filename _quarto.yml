@@ -79,7 +79,7 @@ website:
         - section: "2. Starkniederschlag (Itzï)"
           contents:
             - href: material/block2-marburg/itzi-start.qmd
-              text: "Itzï installieren und starten"
+              text: "Modell starten: Itzï oder HEC-RAS"
             - href: material/block2-marburg/START.qmd
               text: "Ergebnisse: Südviertel auswerten"
             - href: material/block2-marburg/itzi-workflow.qmd

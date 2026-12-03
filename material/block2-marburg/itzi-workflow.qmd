@@ -47,6 +47,8 @@ Wie bei den Stadtklimamodellen in Block 1 gibt es mehrere Werkzeuge für ähnlic
 
 Die Kanalnetzzeile ist versionsabhängig. HEC-RAS führte die Funktion in 6.6 als Beta ein und unterstützt sie regulär seit 7.0. In beiden Programmen ist ein gekoppeltes Netz ein eigener Modellaufbau mit Daten zu Einläufen, Rohren und Auslässen. [HEC-RAS 7.0: Rohrnetze](https://www.hec.usace.army.mil/confluence/hecnews/summer-2026/hec-ras-updates) · [Itzï 26.6: SWMM-Kopplung](https://itzi.readthedocs.io/en/stable/conf_file.html#drainage)
 
+Zum eigenen Einstieg öffnen Sie auf der [Startseite den Tab „HEC-RAS · Windows“](itzi-start.qmd#einrichtung-und-erster-lauf). Dort liegt das Importpaket mit einem geschlossenen Kontrollfall, den man in beiden Programmen aufbauen kann.
+
 :::
 
 ## Warum wechseln wir den Maßstab?

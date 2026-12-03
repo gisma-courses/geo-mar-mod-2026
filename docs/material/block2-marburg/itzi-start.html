@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Itzï installieren und starten – Marburg modellieren</title>
+<title>Itzï oder HEC-RAS starten – Marburg modellieren</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -143,13 +143,13 @@ background-size: cover;
 
 
 <link rel="stylesheet" href="../../css/styles.css">
-<meta property="og:title" content="Itzï installieren und starten – Marburg modellieren">
+<meta property="og:title" content="Itzï oder HEC-RAS starten – Marburg modellieren">
 <meta property="og:description" content="Den ersten Starkregen im Südviertel selbst rechnen">
 <meta property="og:image" content="https://gisma-courses.github.io/geo-mar-mod-2026/material/block2-marburg/abbildungen/itzi-konfiguration.png">
 <meta property="og:site_name" content="Marburg modellieren">
 <meta property="og:image:height" content="840">
 <meta property="og:image:width" content="1837">
-<meta name="twitter:title" content="Itzï installieren und starten – Marburg modellieren">
+<meta name="twitter:title" content="Itzï oder HEC-RAS starten – Marburg modellieren">
 <meta name="twitter:description" content="Den ersten Starkregen im Südviertel selbst rechnen">
 <meta name="twitter:image" content="https://gisma-courses.github.io/geo-mar-mod-2026/material/block2-marburg/abbildungen/itzi-konfiguration.png">
 <meta name="twitter:creator" content="@gisma">
@@ -330,7 +330,7 @@ background-size: cover;
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-          <h1 class="quarto-secondary-nav-title">Itzï installieren und starten</h1>
+          <h1 class="quarto-secondary-nav-title">Itzï oder HEC-RAS starten</h1>
         </a>     
     </div>
   </nav>
@@ -339,7 +339,7 @@ background-size: cover;
 <header id="title-block-header" class="quarto-title-block default page-columns page-full">
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
-      <h1 class="title d-none d-lg-block">Itzï installieren und starten</h1>
+      <h1 class="title d-none d-lg-block">Itzï oder HEC-RAS starten</h1>
             <p class="subtitle lead">Den ersten Starkregen im Südviertel selbst rechnen</p>
                       </div>
   </div>
@@ -449,7 +449,7 @@ background-size: cover;
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../material/block2-marburg/itzi-start.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Itzï installieren und starten</span></a>
+ <span class="menu-text">Modell starten: Itzï oder HEC-RAS</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,8 +519,8 @@ background-size: cover;
    
   <ul class="collapse">
   <li><a href="#einrichtung-und-erster-lauf" id="toc-einrichtung-und-erster-lauf" class="nav-link active" data-scroll-target="#einrichtung-und-erster-lauf">Einrichtung und erster Lauf</a></li>
-  <li><a href="#was-nach-dem-start-passiert" id="toc-was-nach-dem-start-passiert" class="nav-link" data-scroll-target="#was-nach-dem-start-passiert">Was nach dem Start passiert</a></li>
-  <li><a href="#einen-zweiten-fall-rechnen" id="toc-einen-zweiten-fall-rechnen" class="nav-link" data-scroll-target="#einen-zweiten-fall-rechnen">Einen zweiten Fall rechnen</a></li>
+  <li><a href="#itzï-was-nach-dem-start-passiert" id="toc-itzï-was-nach-dem-start-passiert" class="nav-link" data-scroll-target="#itzï-was-nach-dem-start-passiert">Itzï: Was nach dem Start passiert</a></li>
+  <li><a href="#itzï-einen-zweiten-fall-rechnen" id="toc-itzï-einen-zweiten-fall-rechnen" class="nav-link" data-scroll-target="#itzï-einen-zweiten-fall-rechnen">Itzï: Einen zweiten Fall rechnen</a></li>
   </ul>
 <div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/gisma-courses/geo-mar-mod-2026/edit/main/material/block2-marburg/itzi-start.qmd" class="toc-action"><i class="bi bi-github"></i>Seite editieren</a></li><li><a href="https://github.com/gisma-courses/geo-mar-mod-2026/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div></nav>
     </div>
@@ -532,11 +532,11 @@ background-size: cover;
 
 
 
-<p>Laden Sie das <a href="../../data-local/marburg-lehrpaket-v1.zip">Marburg-Lehrpaket (ZIP)</a> in Ihren Downloads-Ordner. Darin steckt der fertige Modellfall mit Gelände, Gebäuden und Regenvorgabe. Auf Ihrem Rechner richten Sie einmal GRASS und Itzï ein. Danach können Sie Fall A rechnen und Ihre Wassertiefen in QGIS ansehen.</p>
+<p>Wählen Sie Ihren Einstieg im passenden Tab. Das <a href="../../data-local/marburg-lehrpaket-v1.zip">Itzï-Lehrpaket (ZIP)</a> enthält einen direkt startbaren Modellfall. Für HEC-RAS gibt es einen offiziellen Starttest und ein eigenes Paket mit Marburger Eingaben für RAS Mapper.</p>
 <section id="einrichtung-und-erster-lauf" class="level2">
 <h2 class="anchored" data-anchor-id="einrichtung-und-erster-lauf">Einrichtung und erster Lauf</h2>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="" aria-current="page">Windows (WSL 2)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Linux (Ubuntu / Debian)</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="" aria-current="page">Itzï · Windows (WSL 2)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Itzï · Linux</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">HEC-RAS · Windows</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <p><strong>1. Ubuntu einrichten.</strong> Wenn auf Ihrem Rechner noch kein Ubuntu in WSL 2 läuft, öffnen Sie PowerShell als Administrator und führen Sie diesen Befehl aus. Starten Sie Windows anschließend neu und öffnen Sie Ubuntu einmal, um Ihren Linux-Benutzer anzulegen. Für diesen Kursstarter braucht der Rechner einen x86‑64-Prozessor. <a href="https://learn.microsoft.com/de-de/windows/wsl/install">Microsoft: WSL installieren</a></p>
@@ -566,12 +566,23 @@ background-size: cover;
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> modell-starten.sh 5m A</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>4. Ergebnisse öffnen.</strong> Öffnen Sie <code>marburg.qgz</code> im Paket mit QGIS. Ziehen Sie die neuen Raster aus <code>itzi-5m-A-…/runs/A/depth_series/</code> in die Karte.</p>
 </div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<p>Für den Marburger Aufbau laden Sie das <a href="../../data-local/marburg-hec-ras-v1.zip">HEC-RAS-Importpaket Südviertel (ZIP)</a> herunter. Der Ablauf führt vom ersten offiziellen Beispiel bis zum eigenen Projekt.</p>
+<p><strong>1. HEC-RAS installieren.</strong> Verwenden Sie <strong>HEC-RAS Classic 7.0.2 für Windows</strong> und wählen Sie den normalen Windows-Installer. Damit laufen Oberfläche und Rechenkern unter Windows. WSL, GRASS und Itzï sind für diesen Weg keine Voraussetzung. Wenn der Rechner die Installation nur mit Administratorrechten erlaubt, lassen Sie HEC-RAS von der IT einrichten. Für Linux bietet HEC Rechenprogramme an. Für den folgenden Projektaufbau brauchen Sie die Windows-Oberfläche mit RAS Mapper. <a href="https://www.hec.usace.army.mil/software/hec-ras/download.aspx">Offizieller Download von HEC-RAS</a></p>
+<p><strong>2. Einen mitgelieferten Plan rechnen.</strong> Beziehen Sie auf derselben Downloadseite die <strong>Example Projects</strong> und entpacken Sie sie. Öffnen Sie in HEC-RAS über <strong>File → Open Project</strong> ein 2D-Beispiel, etwa <strong>Bald Eagle Dam Break</strong>, soweit es im Beispielordner vorliegt. Öffnen Sie dann <strong>Run → Unsteady Flow Analysis</strong>, wählen Sie den vorhandenen 2D-Plan und klicken Sie auf <strong>Compute</strong>. Öffnen Sie seine Wassertiefe in RAS Mapper und wechseln Sie den Zeitpunkt. Damit prüfen Sie Installation, Rechenkern und Ergebnisanzeige, bevor Sie ein eigenes Projekt anlegen. <a href="https://www.hec.usace.army.mil/confluence/rasdocs/hgt/latest/tutorials/2d-unsteady-flow/meteorological-data">HEC: 2D-Workshop und vorhandener Plan</a></p>
+<p><strong>3. Marburg als eigenes Projekt anlegen.</strong> Entpacken Sie das Marburg-Importpaket. Legen Sie in HEC-RAS unter <strong>File → New Project</strong> ein metrisches Projekt an, etwa <code>Suedviertel_A_geschlossen</code>. In <strong>RAS Mapper → Project → Set Projection</strong> wählen Sie <code>import/etrs89-utm32n.prj</code>. Diese <code>.prj</code>-Datei beschreibt das Koordinatensystem EPSG:25832. In <strong>Create New RAS Terrain</strong> importieren Sie <code>import/gelaende-mit-gebaeuden-5m.tif</code>. Die vereinfachten Gebäudebarrieren stecken bereits im Höhenraster. Die Gebäude-Shapefile dient zur Orientierung. <a href="https://www.hec.usace.army.mil/confluence/rasdocs/rasum/latest/working-with-projects">HEC: Projektoptionen</a> · <a href="https://www.hec.usace.army.mil/confluence/rasdocs/hgt/latest/tutorials/2d-unsteady-flow/creating-a-simple-2d-model#CreatingaSimple2DModel-TerrainModelPreparation">HEC: Gelände importieren</a></p>
+<p><strong>4. Rechengebiet und Regen eintragen.</strong> Legen Sie in RAS Mapper eine Geometrie an und wechseln Sie in den Bearbeitungsmodus. Importieren Sie <code>import/gebiet.shp</code> unter <strong>2D Flow Areas → Perimeters → Import Features from Shapefile</strong>. Stellen Sie in <strong>Edit 2D Area Properties</strong> den Punktabstand in x- und y-Richtung auf <strong>5 m</strong> und Manning (n) auf <strong>0,035</strong>. Erzeugen Sie die Rechenpunkte und speichern Sie die Geometrie. Der erste Vergleich verwendet einen <strong>geschlossenen Rand</strong>. Lassen Sie äußere Randlinien und Zuflüsse weg. <a href="https://www.hec.usace.army.mil/confluence/rasdocs/hgt/latest/tutorials/2d-unsteady-flow/mesh-generation-and-refinement">HEC: 2D-Netz erzeugen</a></p>
+<p>Öffnen Sie <strong>Edit → Unsteady Flow Data</strong> und fügen Sie die 2D-Fläche über <strong>Add Storage Area</strong> beziehungsweise <strong>Add SA/2D Flow Area</strong> hinzu. Wählen Sie für die Fläche <strong>Precipitation</strong> und <strong>Table</strong>. Der Start ist trocken, und in Fall A gibt es keine Versickerung. Stellen Sie das Datenintervall auf <strong>5 Minuten</strong>. Verwenden Sie die 25 Zuwächse aus <code>import/regen-5min-einfuegen-punkt.txt</code> beziehungsweise der Komma-Datei, je nachdem, welchen Dezimaltrenner das Eingabefenster annimmt. Die Werte sind <strong>mm je Intervall</strong>, keine Raten in mm/h. Den Zeitpunkt 0 beginnen Sie mit 0 mm. Von Minute 5 bis 60 kommen je etwa 3,3333 mm hinzu. Danach folgt Nullregen bis Minute 120. <code>regen-5min-mm.csv</code> zeigt die Zeitzuordnung. <a href="https://www.hec.usace.army.mil/confluence/rasdocs/r2dum/6.6/boundary-and-initial-conditions-for-2d-flow-areas/internal-boundary-conditions#InternalBoundaryConditions-Precipitation">HEC: Niederschlag als Zeitreihe</a></p>
+<p><strong>5. Plan rechnen und prüfen.</strong> Wählen Sie unter <strong>Run → Unsteady Flow Analysis</strong> die gespeicherte Geometrie und die Regenvorgabe. Setzen Sie das Zeitfenster auf <strong>01JAN2000 00:00 bis 02:00</strong>. Beginnen Sie mit <strong>Diffusion Wave</strong>, <strong>1 s</strong> Rechenintervall und <strong>5 min</strong> Kartenintervall. Aktivieren Sie Geometrie-Vorbereitung und instationäre Rechnung. Prüfen Sie nach <strong>Compute</strong> Meldungen, Wasserbilanz und Wassertiefen in RAS Mapper. Wenn der Lauf instabil ist, prüfen Sie zuerst Netz und Eingaben. <a href="https://www.hec.usace.army.mil/confluence/rasdocs/hgt/latest/tutorials/2d-unsteady-flow/creating-a-simple-2d-model#CreatingaSimple2DModel-PlanandSimulation">HEC: Plan und Simulation</a> · <a href="https://www.hec.usace.army.mil/confluence/rasdocs/r2dum/7.0/running-a-model-with-2d-flow-areas/2d-computation-options-and-tolerances">HEC: 2D-Rechenoptionen</a></p>
+<p><strong>Was lässt sich vergleichen?</strong> Der Regen ergibt im <strong>500 × 500 m</strong> großen Gebiet rechnerisch <strong>10.000 m³</strong>. Bei geschlossenem Rand und ohne Verluste sollte ungefähr diese Menge im Gebiet bleiben. Die passende Itzï-Rechnung im Ordner <code>itzi-referenz/runs/A/</code> kam auf rund <strong>9.999,55 m³</strong> gespeichertes Wasser. Vergleichen Sie Wassertiefen zu denselben Zeiten und Flüsse an den Linien aus <code>import/querschnitte.shp</code>. RAS Diffusion Wave und Itzïs lokale Trägheitsnäherung verwenden unterschiedliche Strömungsansätze. Außerdem unterscheidet sich das HEC-RAS-Netz von Itzïs Zellraster. Der frühere Itzï-Kursfall mit freier Drainage hat andere Randbedingungen und eignet sich deshalb nicht als direkter Vergleich für den geschlossenen Startfall.</p>
+<p>Das ZIP enthält <strong>Importdaten und die gerechnete Itzï-Kontrolle</strong>. Das Marburger HEC-RAS-Projekt entsteht beim Aufbau in RAS Mapper. Ein HEC-RAS-Lauf für Marburg wurde auf dem Linux-Arbeitsrechner noch nicht ausgeführt.</p>
 </div>
 </div>
-<p>Die Einrichtung benötigt Internetzugang. Das Skript verwendet das mitgelieferte Micromamba und installiert die festgelegten Paketversionen einmal unter <code>~/.local/share/marburg/itzi-26.6</code>. Der Pfad ist relativ zum eigenen Linux-Benutzerordner. Die Installations- und Rechenskripte sind für Linux x86‑64 ausgelegt. Der Windows-Weg nutzt WSL 2 und wurde auf einem Windows-Rechner noch nicht ausgeführt. Eine allgemeine Anleitung für eine native Itzï-Installation unter Windows bietet das Itzï-Projekt. <a href="https://itzi.readthedocs.io/en/stable/installation.html#installation-on-windows">Itzï: Installation unter Windows</a></p>
+</div>
+<p>Die <strong>Itzï-Einrichtung</strong> benötigt Internetzugang. Das Skript verwendet das mitgelieferte Micromamba und installiert die festgelegten Paketversionen einmal unter <code>~/.local/share/marburg/itzi-26.6</code>. Die Installations- und Rechenskripte sind für Linux x86‑64 ausgelegt. Der Itzï-Weg unter Windows nutzt WSL 2 und wurde auf einem Windows-Rechner noch nicht ausgeführt. <a href="https://itzi.readthedocs.io/en/stable/installation.html#installation-on-windows">Itzï: native Installation unter Windows</a></p>
 </section>
-<section id="was-nach-dem-start-passiert" class="level2">
-<h2 class="anchored" data-anchor-id="was-nach-dem-start-passiert">Was nach dem Start passiert</h2>
+<section id="itzï-was-nach-dem-start-passiert" class="level2">
+<h2 class="anchored" data-anchor-id="itzï-was-nach-dem-start-passiert">Itzï: Was nach dem Start passiert</h2>
 <p>Der Starter öffnet ein temporäres GRASS-Projekt, importiert die Raster aus <code>inputs/</code>, trägt den Regen in den Zeitplan ein und ruft dort <code>itzi run -q itzi.ini</code> auf. Die Konfiguration und das Protokoll landen im neuen Laufordner. Schlägt die Rechnung fehl, zeigt der Starter den Pfad zu <code>itzi.log</code> an.</p>
 <div id="fig-itzi-konfiguration" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -596,8 +607,8 @@ Abbildung&nbsp;2: Wassertiefe im selben Ausschnitt nach 15, 60 und 120 Minuten. 
 </figure>
 </div>
 </section>
-<section id="einen-zweiten-fall-rechnen" class="level2">
-<h2 class="anchored" data-anchor-id="einen-zweiten-fall-rechnen">Einen zweiten Fall rechnen</h2>
+<section id="itzï-einen-zweiten-fall-rechnen" class="level2">
+<h2 class="anchored" data-anchor-id="itzï-einen-zweiten-fall-rechnen">Itzï: Einen zweiten Fall rechnen</h2>
 <p>Für den Vergleich mit mehr Versickerung starten Sie aus demselben Paketordner <code>bash modell-starten.sh 5m B</code>. Für den Auflösungsvergleich laden Sie das <a href="../../data-local/marburg-suedviertel-1m-v1.zip">Südviertel-Paket mit 1‑m-Eingaben (ZIP)</a> und entpacken es im selben Kursordner. Wechseln Sie in den entpackten Ordner <code>suedviertel-1m</code>. Dort rechnet <code>bash modell-starten.sh 1m A</code> den feineren Fall. Die installierte Umgebung wird weiterverwendet. Der 1‑m-Lauf dauert merklich länger.</p>
 <p><a href="../../material/block2-marburg/suedviertel-1m.html">Weiter zur Auswertung im Südviertel</a></p>
 
