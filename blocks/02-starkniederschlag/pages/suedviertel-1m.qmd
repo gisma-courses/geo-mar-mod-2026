@@ -1,0 +1,89 @@
+---
+title: "Südviertel auf 1 m und 5 m"
+subtitle: "Wie das Raster Abflusswege zwischen Gebäuden verändert"
+aliases:
+  - /pages/suedviertel-1m.html
+  - /material/block2-marburg/suedviertel-1m.html
+title-block-banner: ../images/banners/starkregen.png
+title-block-banner-color: black
+lang: de
+format:
+  html:
+    toc: true
+    toc-depth: 2
+execute:
+  eval: false
+---
+
+## Itzï starten und in QGIS untersuchen
+
+Entpacken Sie das Paket und führen Sie zuerst den vorbereiteten Itzï-Fall aus. Für den ersten Start nehmen Sie 5 m, danach wiederholen Sie den Lauf auf 1 m. [Südviertel-Paket herunterladen (ZIP)](../../../data-local/marburg-suedviertel-1m-v1.zip) · [Schritt 1: Itzï installieren und starten](itzi-start.qmd)
+
+Öffnen Sie zur Auswertung `marburg.qgz` im Paket. Beide Referenzläufe decken dasselbe Quadrat von **500 × 500 m** ab. Der Lehrregen beträgt 40 mm/h über 60 Minuten, gefolgt von 60 Minuten Nachlauf. Beide Läufe verwenden dieselbe konstante Rauheit, dieselbe Annahme für Gebäudebarrieren, keine Versickerung in A und freie Drainage am künstlichen Modellrand. Eine feinere Randzellenreihe bewirkt auch eine schmalere Drainagezone. Beachten Sie das besonders bei der Interpretation am Ausschnittrand.
+
+1. Suchen Sie an einer Gebäudelücke einen möglichen Wasserweg. Schalten Sie in **Modelleingaben** abwechselnd die Gebäudemasken auf 5 m und 1 m ein. Der Layer **Wo sich die Gebäudemasken unterscheiden** markiert Zellen, die auf 1 m zusätzlich frei oder zusätzlich belegt sind. Vergleichen Sie die Befunde mit amtlichem Grundriss und Luftbild.
+2. Vergleichen Sie die **maximale Wassertiefe** und die **Fließrichtung am Regenende** für beide Raster. Schalten Sie jeweils den passenden Tiefen- und Richtungslayer ein. Die Pfeile sind auf ungefähr 10 m ausgedünnt und dienen der Orientierung. Für Engstellen verwenden Sie auch `v_at_rain_end.tif` und `vdir_at_rain_end.tif` im jeweiligen Laufordner.
+3. Untersuchen Sie die markierten Schnitte **S1 Frankfurter Straße**, **S2 Stresemannstraße** und **S3 Am Kupfergraben**. `vergleich_5m/querschnitte_regenende.csv` summiert die berechneten Flüsse an derselben geografischen Linie nach 60 Minuten. Jede Linie umfasst auch Flächen neben der Straße. Die Spalten für positive und negative Richtung zeigen gegenläufige Beiträge, die sich in der Nettosumme aufheben können.
+4. Begründen Sie, welche Änderung Sie auf die Rasterdarstellung zurückführen können. Markieren Sie eine Stelle, an der Gebäudeeingänge, Bordsteine oder eine örtliche Kontrolle der Geländehöhe für die Interpretation fehlen.
+
+Die Differenzkarte mittelt zuerst die 25 **lokalen zeitlichen Maxima** im 1‑m-Raster je 5‑m-Zelle und zieht dann das zeitliche Maximum des 5‑m-Laufs ab. Das ist ein Vergleich der räumlichen Verteilung. Er zeigt keinen gemeinsamen Zeitpunkt. Für die Flüsse am Regenende verwendet Itzï 26.6 `qx` an der östlichen und `qy` an der südlichen Zellkante in m³/s. Die Querschnitte sind in beiden Gittern auf dieselben Zellkanten gelegt. [Itzï 26.6: Ausgaben](https://itzi.readthedocs.io/en/stable/conf_file.html#output)
+
+## Welche Eingaben sich ändern
+
+| Eingabe | 5 m | 1 m |
+|---|---|---|
+| Geländehöhe | Mittel der nativen DGM1-Zellen auf dem 5‑m-Gitter | Pixelgenauer Ausschnitt des nativen DGM1 |
+| Gebäude | ALKIS-Grundrisse nach Zellmittelpunkt auf 5 m | Dieselben Grundrisse nach Zellmittelpunkt auf 1 m |
+| Hydraulisches Gelände | Gelände plus angenommene 3 m auf Gebäudezellen | Dieselbe Rechenregel auf neu rasterisierten Gebäudezellen |
+| Rechenzellen | 10.000 | 250.000 |
+
+Die Auflösung verändert damit sowohl das Gelände als auch die Darstellung der Gebäude. Die drei Meter sind eine Lehrannahme. Regen auf Gebäudezellen, fehlende Dachentwässerung und die Randannahme gehören zur Modellkritik. OSM diente zur Auswahl der Straßenquerschnitte. Der Einfluss von Gerinnen und Durchlässen wird in einem eigenen Arbeitsschritt untersucht.
+
+**Ein Beispiel zum Zoomen ist E1** bei E 483387,5 / N 5627875,5 in EPSG:25832. Der 1‑m-Lauf hat in Ost-West-Richtung eine durchgehend freie Zellreihe über die dortige 5‑m-Gebäudezelle. Ob Wasser diese Lücke im Modell nutzt, sehen Sie erst an Richtung, Geschwindigkeit und Wassertiefe. Ob der Weg vor Ort offen ist, prüfen Sie am Luftbild oder im Gelände.
+
+![Gebäudelücke E1 auf 5 m und 1 m. Dunkle Flächen sind Gebäudezellen, der orange Punkt markiert dieselbe Stelle in beiden Ausschnitten.](../images/starkregen/suedviertel-gebaeudeluecke.png){#fig-gebaeudeluecke}
+
+![Wasser an E1 im Südviertel. Blau zeigt die maximale Wassertiefe während des Laufs außerhalb der Gebäudezellen. Die Pfeile zeigen die Fließrichtung bei Minute 60 und haben eine einheitliche Länge.](../images/starkregen/suedviertel-wasser-gebaeude.png){#fig-gebaeude-wasser}
+
+Beginnen Sie im Bild links vom orangefarbenen Punkt, wo sich in beiden Läufen Wasser sammelt. Verfolgen Sie dann die freien Zellen bis zur anderen Seite der Lücke. Die blauen Flächen zeigen Maxima über den gesamten Lauf. Für die Fließrichtung zu einem bestimmten Zeitpunkt helfen die Pfeile. Ein Pfeil in E1 allein zeigt noch keinen durchgehenden Abflussweg.
+
+Im ausgeschnittenen Gebiet fallen **7.492 m²** auf 1 m aus der Gebäudemaske heraus, während **7.410 m²** hinzukommen. Obwohl die Gesamtsumme um nur 82 m² sinkt, verschieben sich lokal die Barrieren. Die beiden Flächenwerte stammen aus dem direkten Vergleich der übereinandergelegten Masken.
+
+## Was die beiden Läufe ergeben
+
+| Größe | 5 m | 1 m |
+|---|---:|---:|
+| Größte berechnete Wassertiefe im Ausschnitt | 1,014 m | 1,152 m |
+| Randabfluss über 120 Minuten | 3.865,42 m³ | 3.642,33 m³ |
+| Bilanzrest gegen die Regenvorgabe | 0,38 m³ | 1,91 m³ |
+
+Der Vergleich an der Frankfurter Straße (S1) ergibt zum Regenende rund **56 l/s nach Norden auf 5 m** und **65 l/s nach Norden auf 1 m**. Der Schnitt an der Stresemannstraße (S2) zeigt in beiden Modellen einen Nettofluss nach Westen, der auf dem feineren Raster abnimmt. Am Schnitt S3 liegt der Nettofluss in beiden Läufen nach Osten. Die Beträge gelten für die markierten Linien im Lehrfall und den gewählten Zeitpunkt.
+
+In der Modellzelle an E1 beträgt die Geschwindigkeit am Regenende auf 1 m rund **0,054 m/s**. Das zeigt lokale Bewegung auf der neu freien Zelle. Um den gesamten Weg durch die Lücke nachzuvollziehen, betrachten Sie auch die Zellkantenflüsse an ihren beiden Enden.
+
+Itzï 26.6 und GRASS 8.5.0 haben den 1‑m-Lauf vollständig ausgeführt. Die festgelegte technische Bilanzgrenze von 10 m³ ist eingehalten. Das unabhängige Integral der Regenraster ergibt für beide Raster **10.000 m³**. Die von Itzï summierte Regenstatistik weicht um +1,02 m³ auf 5 m und +17,94 m³ auf 1 m davon ab. Beide Werte sind in `vergleich_5m/bericht.json` dokumentiert. Die technische Kontrolle bezieht sich auf den synthetischen Lehrregen und die gesetzten Modellannahmen.
+
+## Daten beschaffen und aufbereiten
+
+`raw/` enthält das vom 5‑m-Lehrfall übernommene amtliche Fokus-DGM1, das Orthofoto und die ALKIS-Antworten. Die Version der Originaldateien ist für den Auflösungsvergleich entscheidend. Jede Antwort hat eine `.source.json` mit URL, Zeit und SHA‑256. Die Quellen stehen gesammelt in `sources.json`. `preparation.json` und `runs/A/run_inputs.json` nennen die tatsächlich verarbeiteten Eingaben und Parameter. Vor dem Vergleich prüft das Programm die gemeinsame DGM1-Datei und die ALKIS-Gebäudeantworten anhand ihrer Prüfsummen.
+
+Für einen **neuen gemeinsamen Bezugsstand** den gewohnten Datenabruf ausführen. Er bezieht DGM1 per WCS, Gebäude und Nutzung über den ALKIS-WFS und das Luftbild per WMS. `--overview` ergänzt das 5‑m-Stadtübersichtsraster. Bei einer Wiederholung aus dem bereitgestellten Stand werden `raw/` und `acquisition.json` in einen neuen Ordner kopiert. Der mitgelieferte Ordner `vergleich_5m/referenz_5m/` enthält Eingaben und Lauf A der passenden 5‑m-Referenz.
+
+Die folgenden Befehle gelten aus dem entpackten Paketordner. Die Schritte bleiben einzeln aufrufbar. Der erste Block wiederholt die Aufbereitung und Rechnung aus den gespeicherten Originalantworten ohne neuen Online-Bezug.
+
+```bash
+mkdir ../suedviertel-1m-neu
+cp -a raw acquisition.json ../suedviertel-1m-neu/
+bash schritt.sh vorbereiten --config fall-1m.json --data ../suedviertel-1m-neu
+bash schritt.sh lauf --config fall-1m.json --data ../suedviertel-1m-neu --scenario A
+/usr/bin/python3 vertiefung.py vergleich --data ../suedviertel-1m-neu --referenz-5m vergleich_5m/referenz_5m
+bash schritt.sh qgis --data ../suedviertel-1m-neu
+```
+
+Für eine neue Datenedition lässt sich der Download gezielt in einem frischen Verzeichnis starten:
+
+```bash
+bash schritt.sh bezug --config fall-1m.json --data ../marburg-aktueller-bezug --overview
+```
+
+Beide Raster müssen dann aus demselben neuen Rohdatenstand hergestellt und gerechnet werden. Als Konfiguration für 5 m dient `fall.json`. Die Softwarestände und der Linux-Installationsweg liegen unter `runtime/` und in `runtime-einrichten.sh`. Für einen eigenen Rechner `MARBURG_SOLVER_PREFIX` auf den passenden Itzï-/GRASS-Laufstand setzen. Die 1‑m-Edition ist ein Auflösungsvergleich für A. Wer anschließend eine Maßnahme untersucht, kann sie mit dem vorhandenen Arbeitsschritt `massnahme` definieren.

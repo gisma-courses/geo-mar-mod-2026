@@ -20,9 +20,11 @@ In diesem Kurs untersuchen wir räumliche Prozesse in Marburg mit Geodaten und M
 
 Der Vergleich von Luftbild und LST ist zunächst **eine datenbasierte Analyse und Modellprüfung, keine dynamische Stadtklimasimulation**. Weitere Modelle, etwa UTCI und PET, kommen nur hinzu, wenn die Fragestellung ihre Zielgrößen verlangt.
 
-**Jetzt bearbeiten:** [Stadtwärme – Einstieg und Arbeitsauftrag](pages/stadtwaerme-einstieg.qmd). Dort finden Sie den Weg zum [Modellkonzept](pages/modellierung_luftbild_lst.qmd) und zu den QGIS- und R-Referenzen.
+**Jetzt bearbeiten:** [Stadtwärme – Einstieg und Arbeitsauftrag](blocks/01-stadtklima/pages/stadtwaerme-einstieg.qmd). Dort finden Sie den Weg zum [Modellkonzept](blocks/01-stadtklima/pages/modellierung_luftbild_lst.qmd) und zu den QGIS- und R-Referenzen.
 
-**Abschluss in einer Sitzung:** [Vom Satelliten-Hotspot zur physikalischen Modellierung](pages/hotspot-zu-palm.qmd). Ein kurzer PALM-Reader und der KlimaCheck-Lernpfad verbinden die bisherige Analyse mit einem kontrollierten Vergleich vorhandener Oberflächenfälle.
+**Abschluss in einer Sitzung:** [Vom Satelliten-Hotspot zur physikalischen Modellierung](blocks/01-stadtklima/pages/hotspot-zu-palm.qmd). Ein kurzer PALM-Reader und der KlimaCheck-Lernpfad verbinden die bisherige Analyse mit einem kontrollierten Vergleich vorhandener Oberflächenfälle.
+
+[Block 1 herunterladen (ZIP)](data-local/block-01-stadtklima.zip)
 
 ## 2. Starkniederschlag: Wo fließt das Wasser? {#starkniederschlag}
 
@@ -30,7 +32,9 @@ Der Vergleich von Luftbild und LST ist zunächst **eine datenbasierte Analyse un
 
 **Ausgangspunkt:** Die Klimaanpassung verspricht, durch Versickerung und Rückhalt Überflutungen zu mindern. Wir untersuchen diese Behauptung im Marburger Stadtgebiet, insbesondere in **Weidenhausen und im Südviertel**. Welche Rolle spielen Gelände, Bebauung, zufließendes Wasser und der Wasserstand der Lahn? Unter welchen Bedingungen wirkt eine Maßnahme lokal oder auch im weiteren Stadtraum?
 
-**Jetzt bearbeiten:** [Starkregen – Einstieg und Arbeitsauftrag](pages/starkregen-einstieg.qmd). Der [erste Reader: Wasser im Stadtraum](pages/starkregen-reader.qmd) führt von der Klimaanpassungsbehauptung zum Modellkonzept mit Itzï. Die Referenzen zu [Datenbeschaffung und Aufbereitung](pages/starkregen-daten.qmd) sowie [Softwarebezug und Installation von Itzï](pages/itzi-setup.qmd) begleiten den Einstieg. Dieser Block nutzt die im Stadtklima-Beispiel erarbeiteten Grundlagen der Modellprüfung.
+**Jetzt bearbeiten:** [Starkregen – Einstieg und Arbeitsauftrag](blocks/02-starkniederschlag/pages/starkregen-einstieg.qmd). Dort finden Sie den Weg zum [ersten Modelllauf](blocks/02-starkniederschlag/pages/itzi-start.qmd) und zum [Modellkonzept: Wasser im Stadtraum](blocks/02-starkniederschlag/pages/starkregen-reader.qmd).
+
+[Block 2 herunterladen (ZIP)](data-local/block-02-starkniederschlag.zip) · [Mühlkanal-Datenpaket (ZIP)](data-local/marburg-muehlkanal-v1.zip)
 
 ## 3. Verkehr: Wie entstehen räumliche Muster? {#verkehr}
 

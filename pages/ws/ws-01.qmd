@@ -1,7 +1,7 @@
 ---
 title: "Worksheet 01 · Ein kleines R-Projekt"
 subtitle: "Verzeichnisse, Skriptstruktur und kontrollierte Änderungen"
-title-block-banner: ../../images/banners/stadtwaerme.png
+title-block-banner: ../../blocks/01-stadtklima/images/banners/stadtwaerme.png
 title-block-banner-color: black
 lang: de
 order: 1

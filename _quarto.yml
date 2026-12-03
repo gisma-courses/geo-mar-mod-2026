@@ -2,31 +2,32 @@ project:
   type: website
   output-dir: docs/
   resources:
-    - "scripts/*.R"
-    - "scripts/*.py"
-    - "scripts/requirements-thermik.txt"
+    - "blocks/01-stadtklima/scripts/*.R"
+    - "blocks/01-stadtklima/scripts/*.py"
+    - "blocks/01-stadtklima/scripts/requirements-thermik.txt"
     - "data-local/marburg-*.zip"
+    - "data-local/block-*.zip"
   render:
     - "index.qmd"
-    - "pages/stadtwaerme-einstieg.qmd"
-    - "pages/hotspot-zu-palm.qmd"
-    - "pages/modellierung_luftbild_lst.qmd"
-    - "pages/qgis-howto-stadtwaerme-marburg.qmd"
-    - "pages/exkurs_stationen.qmd"
-    - "pages/r-werkzeuge.qmd"
-    - "pages/ws/ws-02.qmd"
-    - "pages/starkregen-einstieg.qmd"
-    - "pages/starkregen-reader.qmd"
-    - "pages/starkregen-daten.qmd"
-    - "pages/itzi-setup.qmd"
-    - "material/block2-marburg/START.qmd"
-    - "material/block2-marburg/FALLBLATT.qmd"
-    - "material/block2-marburg/herstellung.qmd"
-    - "material/block2-marburg/ABNAHME.qmd"
-    - "material/block2-marburg/itzi-start.qmd"
-    - "material/block2-marburg/itzi-workflow.qmd"
-    - "material/block2-marburg/suedviertel-1m.qmd"
-    - "material/block2-marburg/muehlkanal.qmd"
+    - "blocks/01-stadtklima/pages/stadtwaerme-einstieg.qmd"
+    - "blocks/01-stadtklima/pages/hotspot-zu-palm.qmd"
+    - "blocks/01-stadtklima/pages/modellierung_luftbild_lst.qmd"
+    - "blocks/01-stadtklima/pages/qgis-howto-stadtwaerme-marburg.qmd"
+    - "blocks/01-stadtklima/pages/exkurs_stationen.qmd"
+    - "blocks/01-stadtklima/pages/r-werkzeuge.qmd"
+    - "blocks/01-stadtklima/pages/ws/ws-02.qmd"
+    - "blocks/02-starkniederschlag/pages/starkregen-einstieg.qmd"
+    - "blocks/02-starkniederschlag/pages/starkregen-reader.qmd"
+    - "blocks/02-starkniederschlag/pages/starkregen-daten.qmd"
+    - "blocks/02-starkniederschlag/pages/itzi-setup.qmd"
+    - "blocks/02-starkniederschlag/pages/itzi-start.qmd"
+    - "blocks/02-starkniederschlag/pages/starkregen-auswertung.qmd"
+    - "blocks/02-starkniederschlag/pages/itzi-workflow.qmd"
+    - "blocks/02-starkniederschlag/pages/suedviertel-1m.qmd"
+    - "blocks/02-starkniederschlag/pages/muehlkanal.qmd"
+    - "blocks/02-starkniederschlag/pages/starkregen-fallblatt.qmd"
+    - "blocks/02-starkniederschlag/pages/starkregen-herstellung.qmd"
+    - "blocks/02-starkniederschlag/pages/starkregen-abnahme.qmd"
 
 lang: de
 
@@ -60,42 +61,44 @@ website:
         - text: "---"
         - section: "1. Stadtklima"
           contents:
-            - href: pages/stadtwaerme-einstieg.qmd
+            - href: blocks/01-stadtklima/pages/stadtwaerme-einstieg.qmd
               text: "Einstieg und Arbeitsauftrag"
-            - href: pages/modellierung_luftbild_lst.qmd
+            - href: blocks/01-stadtklima/pages/modellierung_luftbild_lst.qmd
               text: "Modellkonzept: Oberfläche, Umwelt, Mensch"
-            - href: pages/exkurs_stationen.qmd
+            - href: blocks/01-stadtklima/pages/exkurs_stationen.qmd
               text: "Modellkritik: UTCI und PET"
-            - href: pages/ws/ws-02.qmd
+            - href: blocks/01-stadtklima/pages/ws/ws-02.qmd
               text: "Worksheet: Thermische Entlastung"
-            - href: pages/hotspot-zu-palm.qmd
+            - href: blocks/01-stadtklima/pages/hotspot-zu-palm.qmd
               text: "Abschluss: Vom Hotspot zur Maßnahme"
             - section: "Werkzeugreferenzen"
               contents:
-                - href: pages/qgis-howto-stadtwaerme-marburg.qmd
+                - href: blocks/01-stadtklima/pages/qgis-howto-stadtwaerme-marburg.qmd
                   text: "QGIS: Luftbild und LST"
-                - href: pages/r-werkzeuge.qmd
+                - href: blocks/01-stadtklima/pages/r-werkzeuge.qmd
                   text: "R: Zeitreihen und Regionen"
-        - section: "2. Starkniederschlag (Itzï)"
+        - section: "2. Starkniederschlag"
           contents:
-            - href: material/block2-marburg/itzi-start.qmd
+            - href: blocks/02-starkniederschlag/pages/starkregen-einstieg.qmd
+              text: "Einstieg und Arbeitsauftrag"
+            - href: blocks/02-starkniederschlag/pages/itzi-start.qmd
               text: "Modell starten: Itzï oder HEC-RAS"
-            - href: material/block2-marburg/START.qmd
+            - href: blocks/02-starkniederschlag/pages/starkregen-auswertung.qmd
               text: "Ergebnisse: Südviertel auswerten"
-            - href: material/block2-marburg/itzi-workflow.qmd
-              text: "Was Itzï rechnet · vom Gebiet zur Engstelle"
-            - href: material/block2-marburg/suedviertel-1m.qmd
+            - href: blocks/02-starkniederschlag/pages/starkregen-reader.qmd
+              text: "Modellkonzept: Wasser im Stadtraum"
+            - href: blocks/02-starkniederschlag/pages/itzi-workflow.qmd
+              text: "Modellwahl und Rechenablauf"
+            - href: blocks/02-starkniederschlag/pages/suedviertel-1m.qmd
               text: "Südviertel: 1 m und 5 m vergleichen"
-            - href: material/block2-marburg/muehlkanal.qmd
+            - href: blocks/02-starkniederschlag/pages/muehlkanal.qmd
               text: "Mühlkanal: Gewässer und Durchlässe"
-            - href: pages/starkregen-einstieg.qmd
-              text: "Arbeitsauftrag"
-            - href: pages/starkregen-reader.qmd
-              text: "Reader: Wasser im Stadtraum"
-            - href: pages/starkregen-daten.qmd
-              text: "Daten beschaffen und vorbereiten"
-            - href: pages/itzi-setup.qmd
-              text: "Referenz: Itzï und GRASS"
+            - section: "Werkzeugreferenzen"
+              contents:
+                - href: blocks/02-starkniederschlag/pages/starkregen-daten.qmd
+                  text: "Daten beschaffen und vorbereiten"
+                - href: blocks/02-starkniederschlag/pages/itzi-setup.qmd
+                  text: "Itzï und GRASS einrichten"
         - href: index.qmd#verkehr
           text: "3. Verkehr (NetLogo)"
 

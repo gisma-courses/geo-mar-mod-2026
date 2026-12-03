@@ -1,83 +1,83 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/material/block2-marburg/muehlkanal.html</loc>
-    <lastmod>2026-12-03T00:15:58.250Z</lastmod>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/blocks/02-starkniederschlag/pages/starkregen-abnahme.html</loc>
+    <lastmod>2026-12-03T07:57:38.747Z</lastmod>
   </url>
   <url>
-    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/material/block2-marburg/itzi-workflow.html</loc>
-    <lastmod>2026-12-03T00:31:06.515Z</lastmod>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/blocks/02-starkniederschlag/pages/starkregen-fallblatt.html</loc>
+    <lastmod>2026-12-03T07:57:38.747Z</lastmod>
   </url>
   <url>
-    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/material/block2-marburg/ABNAHME.html</loc>
-    <lastmod>2026-12-02T22:57:12.522Z</lastmod>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/blocks/02-starkniederschlag/pages/suedviertel-1m.html</loc>
+    <lastmod>2026-12-03T07:57:38.746Z</lastmod>
   </url>
   <url>
-    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/material/block2-marburg/FALLBLATT.html</loc>
-    <lastmod>2026-12-02T22:57:12.616Z</lastmod>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/blocks/02-starkniederschlag/pages/starkregen-auswertung.html</loc>
+    <lastmod>2026-12-03T07:57:38.746Z</lastmod>
   </url>
   <url>
-    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/pages/itzi-setup.html</loc>
-    <lastmod>2026-12-02T23:42:19.879Z</lastmod>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/blocks/02-starkniederschlag/pages/itzi-setup.html</loc>
+    <lastmod>2026-12-03T07:57:38.745Z</lastmod>
   </url>
   <url>
-    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/pages/starkregen-reader.html</loc>
-    <lastmod>2026-12-03T00:22:40.839Z</lastmod>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/blocks/02-starkniederschlag/pages/starkregen-reader.html</loc>
+    <lastmod>2026-12-03T08:01:24.643Z</lastmod>
   </url>
   <url>
-    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/pages/ws/ws-02.html</loc>
-    <lastmod>2026-11-19T00:17:27.751Z</lastmod>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/blocks/01-stadtklima/pages/ws/ws-02.html</loc>
+    <lastmod>2026-12-03T07:57:38.744Z</lastmod>
   </url>
   <url>
-    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/pages/exkurs_stationen.html</loc>
-    <lastmod>2026-11-19T00:17:26.955Z</lastmod>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/blocks/01-stadtklima/pages/exkurs_stationen.html</loc>
+    <lastmod>2026-12-03T07:57:38.741Z</lastmod>
   </url>
   <url>
-    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/pages/modellierung_luftbild_lst.html</loc>
-    <lastmod>2026-11-19T00:22:53.039Z</lastmod>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/blocks/01-stadtklima/pages/modellierung_luftbild_lst.html</loc>
+    <lastmod>2026-12-03T07:57:38.741Z</lastmod>
   </url>
   <url>
-    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/pages/stadtwaerme-einstieg.html</loc>
-    <lastmod>2026-11-19T00:08:03.884Z</lastmod>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/blocks/01-stadtklima/pages/stadtwaerme-einstieg.html</loc>
+    <lastmod>2026-12-03T07:57:38.740Z</lastmod>
   </url>
   <url>
     <loc>https://gisma-courses.github.io/geo-mar-mod-2026/index.html</loc>
-    <lastmod>2026-11-19T00:08:03.883Z</lastmod>
+    <lastmod>2026-12-03T07:58:33.704Z</lastmod>
   </url>
   <url>
-    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/pages/hotspot-zu-palm.html</loc>
-    <lastmod>2026-11-19T00:17:29.394Z</lastmod>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/blocks/01-stadtklima/pages/hotspot-zu-palm.html</loc>
+    <lastmod>2026-12-03T07:57:38.740Z</lastmod>
   </url>
   <url>
-    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/pages/qgis-howto-stadtwaerme-marburg.html</loc>
-    <lastmod>2026-11-19T00:17:27.355Z</lastmod>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/blocks/01-stadtklima/pages/qgis-howto-stadtwaerme-marburg.html</loc>
+    <lastmod>2026-12-03T07:57:38.741Z</lastmod>
   </url>
   <url>
-    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/pages/r-werkzeuge.html</loc>
-    <lastmod>2026-11-19T00:22:53.040Z</lastmod>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/blocks/01-stadtklima/pages/r-werkzeuge.html</loc>
+    <lastmod>2026-12-03T07:57:38.743Z</lastmod>
   </url>
   <url>
-    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/pages/starkregen-einstieg.html</loc>
-    <lastmod>2026-12-02T22:56:10.350Z</lastmod>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/blocks/02-starkniederschlag/pages/starkregen-einstieg.html</loc>
+    <lastmod>2026-12-03T07:57:38.744Z</lastmod>
   </url>
   <url>
-    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/pages/starkregen-daten.html</loc>
-    <lastmod>2026-12-02T22:48:53.543Z</lastmod>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/blocks/02-starkniederschlag/pages/starkregen-daten.html</loc>
+    <lastmod>2026-12-03T08:01:24.599Z</lastmod>
   </url>
   <url>
-    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/material/block2-marburg/START.html</loc>
-    <lastmod>2026-12-03T00:14:29.495Z</lastmod>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/blocks/02-starkniederschlag/pages/itzi-start.html</loc>
+    <lastmod>2026-12-03T07:57:38.745Z</lastmod>
   </url>
   <url>
-    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/material/block2-marburg/herstellung.html</loc>
-    <lastmod>2026-12-02T22:57:12.662Z</lastmod>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/blocks/02-starkniederschlag/pages/itzi-workflow.html</loc>
+    <lastmod>2026-12-03T07:57:38.746Z</lastmod>
   </url>
   <url>
-    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/material/block2-marburg/itzi-start.html</loc>
-    <lastmod>2026-12-03T00:31:06.421Z</lastmod>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/blocks/02-starkniederschlag/pages/muehlkanal.html</loc>
+    <lastmod>2026-12-03T07:57:38.746Z</lastmod>
   </url>
   <url>
-    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/material/block2-marburg/suedviertel-1m.html</loc>
-    <lastmod>2026-12-03T00:14:29.539Z</lastmod>
+    <loc>https://gisma-courses.github.io/geo-mar-mod-2026/blocks/02-starkniederschlag/pages/starkregen-herstellung.html</loc>
+    <lastmod>2026-12-03T07:57:38.747Z</lastmod>
   </url>
 </urlset>

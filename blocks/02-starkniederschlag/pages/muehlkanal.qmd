@@ -1,0 +1,79 @@
+---
+title: "Mühlkanal auf 1 m erkunden"
+subtitle: "Offenes Gerinne, kartierte Durchlässe und fehlende Bauwerksdaten"
+aliases:
+  - /pages/muehlkanal.html
+  - /material/block2-marburg/muehlkanal.html
+title-block-banner: ../images/banners/starkregen.png
+title-block-banner-color: black
+lang: de
+format:
+  html:
+    toc: true
+    toc-depth: 2
+execute:
+  eval: false
+---
+
+## In QGIS untersuchen
+
+Öffnen Sie `marburg.qgz` im entpackten Paket. Der erweiterte Ausschnitt von **1.150 × 1.225 m** enthält den kartierten Mühlkanal und beide Enden des separaten ATKIS-Durchlasses im Südviertel. Das Rechteck bestimmt den Datenbezug. Für eine hydraulische Rechnung wäre die Grenze anhand der Zuflüsse und der Verbindung zur Lahn festzulegen. [Mühlkanal-Paket herunterladen (ZIP)](../../../data-local/marburg-muehlkanal-v1.zip)
+
+1. Schalten Sie zwischen **Orthofoto** und **DGM1** um. Verfolgen Sie den offenen Mühlkanal und anschließend den kurzen in OSM als `tunnel=culvert` kartierten Anschluss (`224919425`). Vergleichen Sie ATKIS-Gewässerachsen, Bauwerke und OSM-Geometrien.
+2. Öffnen Sie `querprofile.png`. Die drei Schnitte Q1–Q3 liegen 80, 175 und 300 m vom ersten OSM-Knoten des offenen Abschnitts `224919423` entfernt. Sie schneiden eine im DGM erkennbare tiefer liegende Form. Bei Q1 liegt die OSM-Achse nahe am Rand der Vertiefung. Eine Vertiefung des Rasters direkt entlang der OSM-Linie würde den Querschnitt dort verändern. Prüfen Sie die Lage auch in `querprofile.csv` oder an den Profilpunkten in QGIS. Die Profilwerte stammen aus der jeweiligen DGM1-Zelle. Gerade unter Wasser ist die tatsächliche Sohle damit noch offen.
+3. Öffnen Sie `durchlaesse.csv` und den Layer **Kartierte Endpunkte**. Die beiden Enden sind nach Reihenfolge der Quellgeometrie nummeriert. Entscheiden Sie erst mit Geländeprüfung oder Bestandsplan, welches Ende Einlauf beziehungsweise Auslauf ist. Halten Sie Korrekturen und Belege im leeren Polygonlayer **Eigene geprüfte Höhenkorrekturen** fest.
+
+Der kurze **Mühlkanal-Anschluss** ist in OSM rund 14 m lang. Der rund **687 m** lange **ATKIS-Durchlass `DEHE04620000ulBw`** ist ein separates Objekt weiter südlich mit der verknüpften Achse `DEHE04620000uxGM`. Die Längen bezeichnen den kartierten Linienverlauf. Die Liste enthält insgesamt fünf Quellobjekte. Prüfen Sie beim Quellenvergleich, ob nahe beieinander liegende Einträge dasselbe Bauwerk bezeichnen. [Offener Mühlkanal in OSM](https://www.openstreetmap.org/way/224919423) · [OSM-Durchlass](https://www.openstreetmap.org/way/224919425) · [ATKIS-Daten Hessen](https://opendata.hessen.de/dataset/atkis-basis-dlm)
+
+![Luftbild des echten Mühlkanals. Die weißen Striche liegen auf den drei Geländeprofilen. Die kurze gestrichelte Fortsetzung markiert den in OSM erfassten Durchlass.](../images/starkregen/muehlkanal-luftbild-profile.png){#fig-muehlkanal-lage}
+
+![Drei Querprofile aus dem DGM1. Die gestrichelte Linie markiert jeweils die OSM-Achse des Mühlkanals.](../images/starkregen/muehlkanal-querprofile.png){#fig-muehlkanal-querprofile}
+
+## Wie ein offener Graben Wasser umlenkt
+
+Auf einem **künstlichen Lehrhang** lässt sich die Wirkung einer Geländeform isolieren. Itzï rechnet zweimal dasselbe **80 × 60 m** große Gebiet auf 1 m. Beide Läufe beginnen trocken und erhalten 30 Minuten lang **40 mm/h** Regen. Rauheit, Versickerung und Randannahme bleiben gleich. Im zweiten Lauf ist quer zum Hang eine 6 m breite, bis zu 25 cm tiefe Rinne eingearbeitet. Sie fällt nach Osten ab.
+
+![Links steht der eingebaute Geländequerschnitt. Die Karten zeigen Wassertiefe und Fließrichtung am Regenende ohne und mit Graben. Die gestrichelte Linie markiert in beiden Karten dieselbe Lage.](../images/starkregen/graben-konfiguration-und-wasser.png){#fig-graben-wasser}
+
+Ohne Rinne zieht das Wasser breit hangabwärts. Mit Rinne dreht der Fluss entlang der Vertiefung nach Osten. Durch denselben 6 m breiten Querschnitt bei x = 50 m fließen am Regenende rund **1,6 l/s ohne Graben** und **14,7 l/s mit Graben** nach Osten. Die Zahlen beziehen sich auf den künstlichen Lehrhang. Am echten Mühlkanal zeigen Luftbild und DGM, wo man prüfen muss. Für eine örtliche Simulation braucht man zusätzlich die Sohle, den Anschluss und die Wasserstände.
+
+Wer den Lehrhang nachrechnen möchte, richtet die Umgebung wie beim [Itzï-Start](itzi-start.qmd) ein und startet im entpackten Paketordner:
+
+```bash
+/usr/bin/python3 graben-lehrfall.py --data ../graben-lehrfall
+```
+
+Die gerechnete Vorlage liegt im bereitgestellten ZIP unter `graben-lehrfall/`. Ziehen Sie die beiden Dateien `result/depth_series/depth_006_m.tif` aus den Ordnern `ohne` und `mit` in ein separates QGIS-Projekt. Beide zeigen die Wassertiefe zur Minute 30. Stellen Sie für beide Layer dieselbe Farbskala ein. Die Geländeraster und die Itzï-Konfiguration liegen in denselben Fallordnern.
+
+## Woher die Daten kommen
+
+| Quelle | Tatsächlicher Bezug | Verwendung |
+|---|---|---|
+| HVBG-DGM1 | WCS `he_dgm1`, EPSG:25832, native 1‑m-Zellen über dem festgelegten Ausschnitt | Geländeprofile und Bezugshöhen |
+| HVBG-Orthofoto | WMS `he_dop20_rgb`, hier 0,5 m Ausgabepixel | Ortsbezug und Sichtkontrolle |
+| Hessen ATKIS Basis-DLM | WFS-Objektabfrage `AX_Gewaesserachse`, `AX_Fliessgewaesser`, `AX_BauwerkImGewaesserbereich`, `AX_BauwerkImVerkehrsbereich` | Achsen, Gewässerflächen, Bauwerksklassen und vorhandene Objektverknüpfungen |
+| OpenStreetMap | kleiner API-Gebietsauszug, WGS84; Linien in EPSG:25832 übertragen | zusätzlicher Lagehinweis für offene und verrohrte Abschnitte |
+
+`sources.json` und die `.source.json`-Dateien unter `raw/` führen Abrufadressen, Bezugszeit, Prüfsummen und Quellenangaben. OSM-Daten © OpenStreetMap-Mitwirkende, ODbL. ATKIS- und OSM-Ebenen bleiben im GeoPackage fachlich getrennt. Die aus dem Dienst zurückgegebenen Linien können über den Bezugsrahmen hinausreichen. [HVBG-Geodatendienste](https://hvbg.hessen.de/node/2167) · [OSM-Quellenangabe und Lizenz](https://www.openstreetmap.org/copyright)
+
+Der Herstellungsweg erfordert System-Python mit GDAL, NumPy und Matplotlib sowie QGIS für das Projekt. Aus dem entpackten Paketordner lassen sich die Schritte getrennt ausführen. Im ersten Befehl für einen neuen Online-Bezug einen leeren Ordner angeben. Für eine Wiederholung mit den gespeicherten Quellen stattdessen `raw/` und `bezugsgebiet.json` in den Zielordner kopieren und bei `profile` beginnen.
+
+```bash
+/usr/bin/python3 vertiefung.py bezug --data ../muehlkanal-neu
+/usr/bin/python3 vertiefung.py profile --data ../muehlkanal-neu
+bash schritt.sh qgis --data ../muehlkanal-neu
+```
+
+`profilherstellung.json` dokumentiert Profilpositionen, Stichprobenregel, Höhenbezug und Prüfsummen. `profil_quellstand/` enthält die ausgeführten Programme. Die Stichproben werden im Meterabstand von −20 bis +20 m aus der Nähe der OSM-Achse entnommen.
+
+## Welche Angaben für den Durchlass gebraucht werden
+
+| Benötigte Angabe | Beschaffungsweg |
+|---|---|
+| Lage beider Öffnungen, Sohlhöhen in NHN, Form und lichte Maße, Länge und Zustand | Mit Koordinaten und Objektkennung aus `durchlaesse.csv` bei Stadt oder Gewässerunterhaltung die Zuständigkeit klären und Bestandsplan oder Aufmaß anfragen. Die amtliche Bekanntmachung zum Grüner Wehr benennt einen Vorgang mit Einrichtungen am Mühlgraben. Bei Rückfragen den konkreten Abschnitt auf einer Karte markieren. [RP Gießen: Bekanntmachung zum Grüner Wehr](https://rp-giessen.hessen.de/sites/rp-giessen.hessen.de/files/2025-04/oeffentliche_bekanntmachung_nach_ss_5_abs-2_uvpg_0.pdf) |
+| Wasserstand der Lahn, Wehr und Betrieb des Mühlkanals | Für den zeitlichen Bezug am HLNUG-Pegel **Marburg 25830056** den passenden Zeitraum wählen und den Höhenbezug des Pegelnullpunkts klären. Für die Übertragung zum Bauwerk braucht es dessen Lage zum Wehr sowie gegebenenfalls Querprofile und Betriebsdaten. [HLNUG: Pegel Marburg](https://www.hlnug.de/static/pegel/wiskiweb2/stations/25830056/station.html?v=20210802152952) |
+| Öffentliche Regen- oder Mischwasserkanäle, falls die Aufgabe später erweitert wird | Bei der Planauskunft einen Kartenausschnitt anfragen. Für eine Modellierung werden zusätzlich Schacht- und Rohrsohlen, Querschnitte, Einläufe, Auslässe und gegebenenfalls Sonderbauwerke benötigt. [Stadtwerke Marburg: Planauskunft](https://www.stadtwerke-marburg.de/netze/planauskunft/) |
+
+Fehlende Maße bleiben in `durchlaesse.csv` leer, bis ein Beleg vorliegt. Eine mögliche Anfrage lautet: „Für eine Lehruntersuchung zu Starkregen in Marburg suchen wir einen Bestandsplan oder Aufmaßdaten für das in der beiliegenden Karte markierte Bauwerk. Können Sie uns den Betreiber sowie Lage, Sohlhöhen mit Höhenbezug und lichte Abmessungen von Zu- und Ablauf nennen?“
+
+Damit kann anschließend derselbe Gelände- und Regenfall mit und ohne hydraulische Kopplung verglichen werden. Eine oberirdische Vertiefung entlang einer Rohrlinie würde eine zusätzliche offene Rinne erzeugen. Das vorliegende Paket liefert Geländeprofile und Bauwerkskandidaten. Eine Durchlassrechnung setzt die noch fehlenden Maße und Randwerte voraus. [Itzï 26.6: SWMM-Kopplung](https://itzi.readthedocs.io/en/stable/conf_file.html#drainage)

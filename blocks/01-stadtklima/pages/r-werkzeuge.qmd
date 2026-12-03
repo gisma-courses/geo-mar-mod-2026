@@ -1,0 +1,183 @@
+---
+title: "R-Referenz: Zeitreihen und Regionen"
+subtitle: "Berechnungen für begründete Modellvergleiche"
+aliases:
+  - /pages/r-werkzeuge.html
+title-block-banner: ../images/banners/stadtwaerme.png
+title-block-banner-color: black
+lang: de
+format:
+  html:
+    toc: true
+execute:
+  eval: false
+  echo: true
+---
+
+Diese Referenz unterstützt die [Modellkritik zur Stadtwärme](modellierung_luftbild_lst.qmd). Wählen Sie die Berechnung erst, wenn klar ist, welche offene Frage sie bearbeiten soll. Eine eigene Landsat-Auswertung verändert die zeitliche und räumliche Beschreibung der Oberfläche. Lufttemperatur, Stoffwechsel und individuelle Beanspruchung werden damit noch nicht erfasst.
+
+## Zeitreihe berechnen
+
+::: {.panel-tabset}
+
+### Untersuchungsgebiet und Vergleichsflächen
+
+[]{#untersuchungsgebiet-und-vergleichsflächen .course-anchor}
+
+In QGIS werden zwei GeoPackages im Projektordner gespeichert:
+
+| Datei | Inhalt |
+|---|---|
+| `data/gebiet.gpkg` | ein Polygon des gesamten Untersuchungsgebiets |
+| `data/flaechen.gpkg` | Vergleichspolygone, etwa Park, Gewerbegebiet und Wohnbebauung; eindeutiges Textfeld `area_id` |
+
+Die Flächen dienen zunächst als vorab definierte Untersuchungseinheiten. Ihre Abgrenzung wird aus Landnutzung und Stadtstruktur begründet. Dafür bleibt der manuelle Vergleich mit dem Luftbild erforderlich.
+
+### Einen Termin nachvollziehen
+
+[]{#einen-termin-nachvollziehen .course-anchor}
+
+Für einen Landsat-8/9-Termin werden das Temperaturband `ST_B10` und das Qualitätsband `QA_PIXEL` benötigt. Die Verarbeitung besteht aus vier Schritten:
+
+1. Raster auf das Untersuchungsgebiet zuschneiden.
+2. Als ungültig markierte Werte, Wolken, Wolkenschatten und Schnee ausblenden.
+3. Die digitalen Werte des Temperaturbands in °C umrechnen.
+4. Das bereinigte Raster auf demselben Ausgaberaster wie alle anderen Termine ablegen.
+
+Die Umrechnung lautet:
+
+$$
+LST_{°C}=DN\cdot0{,}00341802+149-273{,}15.
+$$
+
+Die Skalierung und die Qualitätsbits sind in der [USGS-Temperaturdokumentation](https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature) und der [QA-Dokumentation](https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands) beschrieben.
+
+Die Berechnung verwendet ein 100-m-Ausgaberaster für größere Vergleichsflächen. Die native thermische Information von Landsat 8/9 liegt ebenfalls ungefähr auf dieser Skala; ein 30-m-Produktraster erlaubt keine unabhängigen Temperaturmessungen einzelner kleiner Gebäude. Die gemeinsame Rasterung verändert die räumliche Unterstützung der Werte und muss dokumentiert werden.
+
+Für jedes Vergleichspolygon berechnen wir anschließend den Median seiner gültigen Rasterzellen. Das liefert eine Tabellenzeile je Fläche und Termin:
+
+| date | area_id | lst_c | valid_pixels |
+|---|---|---:|---:|
+| Aufnahmedatum | Park | Flächenmedian in °C | Zahl gültiger Zellen |
+
+### Wiederholung automatisieren
+
+[]{#wiederholung-automatisieren .course-anchor}
+
+Die Verarbeitung eines Termins wird für sämtliche ausgewählten Sommertermine wiederholt. Es werden keine besonders heißen Szenen vorab ausgewählt: Sonst beschriebe bereits der Mittelwert eine vorselektierte Hitzestichprobe.
+
+Die Berechnung legt Szenenauswahl, Maskierung, Rasterweite und Kennwertbildung offen. Diese Festlegungen können für einen begründeten Modellvergleich verändert werden. Die Vorgaben sind keine geprüfte optimale Parametrisierung für Marburg.
+
+Einmalig in der R-Konsole:
+
+```r
+install.packages(c("terra", "sf", "rstac", "supercells"))
+```
+
+Das RStudio-Projekt liegt im Ordner mit dieser Struktur:
+
+```text
+stadtwaerme/
+├── data/
+│   ├── gebiet.gpkg
+│   └── flaechen.gpkg
+├── scripts/
+│   ├── lst_abruf.R
+│   ├── lst_zeitreihe.R
+│   └── lst_regionen.R
+└── output/
+```
+
+Die drei verlinkten Skripte werden unter `scripts/` gespeichert. Alle Pfade beziehen sich auf den Projektordner.
+
+**Szenen abrufen:** [lst_abruf.R](../scripts/lst_abruf.R) sucht Landsat-8/9-Oberflächentemperaturprodukte am [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2), beschränkt die Auswahl auf Juni bis August 2021–2025 und speichert nur Temperatur- und Qualitätsband im Gebiet.
+
+```r
+source("scripts/lst_abruf.R")
+```
+
+Im Skript stehen Gebiet, Zeitraum und Wolkengrenze am Anfang. Die Wolkengrenze ist eine Vorauswahl für ganze Szenen. Die lokale QA-Maske folgt im nächsten Skript. Bei mehreren Szenen am selben Tag wird für diesen Einstieg die Szene mit dem geringsten Gesamtwolkenanteil verwendet; dadurch können an den Rändern Beobachtungen fehlen. `data/szenen.csv` hält Auswahl, Aufnahmezeit und Dateipfade fest.
+
+**Zeitreihe und Kennwerte berechnen:** [lst_zeitreihe.R](../scripts/lst_zeitreihe.R) bereinigt die einzelnen Termine, vereinheitlicht ihr Raster und erzeugt die Flächentabelle sowie die zeitlichen Rasterkennwerte.
+
+```r
+source("scripts/lst_zeitreihe.R")
+```
+
+| Ausgabe unter `output/` | Bedeutung |
+|---|---|
+| `lst_stapel.tif` | ein Rasterband je Termin: die räumliche Zeitreihe |
+| `termine.csv` | Zuordnung der Rasterbänder zu den Aufnahmen |
+| `lst_zeitreihe.csv`, `lst_zeitreihe.png` | Flächenmediane je Termin und Diagramm |
+| `lst_kennwerte.tif` | drei Bänder: mean, q90 und q95 pro Rasterzelle |
+| `lst_anzahl.tif` | Zahl gültiger Beobachtungen pro Rasterzelle |
+| `lst_q95_minus_mean.tif` | Differenz zwischen q95 und Mittelwert |
+| `lst_kennwerte.png` | Kennwertkarten mit gemeinsamer Temperaturskala |
+
+Die Zahl gültiger Beobachtungen gehört zur Interpretation. Im Skript werden Zellen mit weniger als zehn Beobachtungen für die Kennwertkarten ausgeblendet. Dieser Arbeitswert garantiert keine stabile Schätzung: Insbesondere q95 ist bei kleinen Stichproben stark von wenigen hohen Werten abhängig. Bei ungleich verteilten Aufnahmeterminen erhalten häufig beobachtete Sommer mehr Gewicht.
+
+:::
+
+## Flächen und Regionen berechnen
+
+::: {.panel-tabset}
+
+### Vorgegebene Gebiete aggregieren
+
+[]{#vorgegebene-gebiete-aggregieren .course-anchor}
+
+Stadtquartiere, Landnutzungseinheiten oder regelmäßige Rasterquadrate können als räumliche Bezugseinheiten dienen. Dafür wird pro Gebiet und Termin ein Flächenwert berechnet. Die Wahl der Einheit bestimmt, welche Unterschiede erhalten bleiben: Große Quartiere mitteln kleine heiße Standorte stärker aus als kleine Vergleichspolygone.
+
+Zeitliche und räumliche Aggregation müssen dabei ausdrücklich benannt werden:
+
+| Reihenfolge | Aussage |
+|---|---|
+| Pro Pixel q90 über die Zeit, anschließend räumlicher Mittelwert im Quartier | mittleres Niveau der lokalen oberen Temperaturen |
+| Pro Termin räumlicher Mittelwert im Quartier, anschließend q90 dieser Folge | oberer Temperaturbereich des Quartiers als Gesamteinheit |
+
+Beide Größen unterscheiden sich. Die höchsten Temperaturen benachbarter Pixel können an verschiedenen Tagen auftreten. Das Quartier erreicht deshalb nicht zwangsläufig gleichzeitig das in der Quantilkarte dargestellte Temperaturniveau.
+
+Ein Quartiermittel lässt sich in R unmittelbar berechnen:
+
+```r
+library(terra)
+quartiere <- vect("data/quartiere.gpkg")
+kennwerte <- rast("output/lst_kennwerte.tif")
+quartiere <- project(quartiere, crs(kennwerte))
+extract(kennwerte, quartiere, fun = mean, na.rm = TRUE)
+```
+
+Dieses Beispiel verwendet Zellen nach ihrer Lage im Polygon. Für den Einstieg werden ausreichend große Gebiete gewählt; Randzellen werden nicht nach Flächenanteil gewichtet.
+
+### Temperaturbasierte Regionen ableiten
+
+[]{#temperaturbasierte-regionen-ableiten .course-anchor}
+
+Wenn passende Gebietseinheiten fehlen, können benachbarte Rasterzellen nach thermischer Ähnlichkeit zusammengefasst werden. Jakub Nowosads R-Paket [supercells](https://jakubnowosad.com/supercells/) bildet zusammenhängende Segmente. Für diese Fallstudie verwenden wir zwei Merkmale: mittlere LST und den Abstand q95 − Mittelwert. Die Standardisierung gibt beiden Merkmalen eine vergleichbare Gewichtung.
+
+Das Skript [lst_regionen.R](../scripts/lst_regionen.R) setzt diese Regionalisierung um:
+
+```r
+source("scripts/lst_regionen.R")
+```
+
+Die Funktion [supercells()](https://jakubnowosad.com/supercells/reference/supercells.html) verbindet Merkmalsähnlichkeit und räumliche Nähe. `k` steuert die angestrebte Zahl der Regionen, `compactness` deren räumliche Kompaktheit. Das Skript speichert die Polygone als `regionen.gpkg`, ihre Kennwerte und die erneut aggregierten ursprünglichen Zeitreihen.
+
+Damit lassen sich die beiden Aggregationsreihenfolgen für Region 1 direkt vergleichen:
+
+```r
+reihe <- read.csv("output/regionen_zeitreihe.csv")
+karte <- read.csv("output/regionen_kennwerte.csv")
+quantile(reihe$lst_c[reihe$region_id == 1], 0.90, na.rm = TRUE)
+karte$q90[karte$region_id == 1]
+```
+
+Der erste Wert ist q90 der regionalen Mitteltemperaturen über die Zeit. Der zweite ist der räumliche Mittelwert der pixelweisen q90-Werte.
+
+**Prüfung der Gebietswahl:** Begründen Sie zunächst, weshalb temperaturbasierte Gebiete für Ihre Frage geeignet sein könnten. Vergleichen Sie beispielsweise `k <- 15` mit `k <- 60` und bei gleicher Segmentzahl unterschiedliche Kompaktheit. Sichern Sie die Ausgaben jeder Variante vor dem nächsten Lauf in einem eigenen Ordner; die Skripte überschreiben ihre Ausgaben. Prüfen Sie, ob ein priorisierter Aufenthaltsort durch andere Grenzen anders bewertet wird. Geringe innere Temperaturstreuung ist eine Folge des Segmentierungsziels und keine unabhängige Validierung.
+
+Die Segmente sind thermisch begründete Analysegebiete. Ob ihre Grenzen mit Stadtquartieren zusammenfallen, wird anschließend anhand von Bebauung, Nutzung und Topografie untersucht. Die Wahl von Merkmalen, Segmentzahl und Kompaktheit ist Teil des räumlichen Modells. Durch Vergleich mehrerer Varianten wird sichtbar, welche Strukturen über Maßstäbe hinweg bestehen.
+
+Für einen späteren Vergleich von Landbedeckungsmustern innerhalb solcher Gebiete bietet Nowosads [motif](https://jakubnowosad.com/motif/) weitere Methoden. Es beschreibt Muster kategorialer Raster. Die hier verwendete Regionalisierung mit `supercells` beruht auf kontinuierlichen Temperaturmerkmalen.
+
+:::

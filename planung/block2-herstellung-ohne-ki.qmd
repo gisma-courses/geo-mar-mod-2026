@@ -15,7 +15,7 @@ execute:
 
 Eine andere Person muss das Paket aus benannten Originaldaten und festgelegten Entscheidungen mit gewöhnlichen GIS- und Modellwerkzeugen neu herstellen können. Dafür benötigt sie keinen Chatverlauf und keinen KI-Dienst. Quellen, Parameter, Verarbeitung und Solveraufruf müssen vollständig vorliegen.
 
-**Umsetzungsstand, 2. Dezember 2026:** Ein erster Südviertel-Lehrfall mit Originaldaten, QGIS-Projekt, ausgeführten A/B-Läufen und technischer Abnahme liegt vor. Der konkrete Zugang ist die [Einstiegsseite des Lehrpakets](../material/block2-marburg/START.qmd); die ausgeführten Schritte stehen im [Herstellungsprotokoll](../material/block2-marburg/herstellung.qmd). Diese Planungsseite dokumentiert die Anforderungen. Der Erstfall verwendet ein 5-m-Gitter und gesetzte Drainageränder; er enthält noch keine geprüfte Gerinne-, Durchlass- oder Kanalnetzabbildung.
+**Umsetzungsstand, 2. Dezember 2026:** Ein erster Südviertel-Lehrfall mit Originaldaten, QGIS-Projekt, ausgeführten A/B-Läufen und technischer Abnahme liegt vor. Der konkrete Zugang ist die [Einstiegsseite des Lehrpakets](../blocks/02-starkniederschlag/pages/starkregen-auswertung.qmd); die ausgeführten Schritte stehen im [Herstellungsprotokoll](../blocks/02-starkniederschlag/pages/starkregen-herstellung.qmd). Diese Planungsseite dokumentiert die Anforderungen. Der Erstfall verwendet ein 5-m-Gitter und gesetzte Drainageränder; er enthält noch keine geprüfte Gerinne-, Durchlass- oder Kanalnetzabbildung.
 
 ## Jede Modelleingabe bekommt eine Herkunft
 

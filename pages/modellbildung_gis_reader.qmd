@@ -1,7 +1,7 @@
 ---
 title: "Modellbildung im GIS – Kurzreader"
 subtitle: "Was wir annehmen, berechnen und behaupten dürfen"
-title-block-banner: ../images/banners/starkregen.png
+title-block-banner: ../blocks/02-starkniederschlag/images/banners/starkregen.png
 title-block-banner-color: black
 lang: de
 author: "Chris Reudenbach"

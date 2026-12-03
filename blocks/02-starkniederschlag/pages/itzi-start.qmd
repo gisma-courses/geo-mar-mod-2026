@@ -1,0 +1,138 @@
+---
+title: "Itzï oder HEC-RAS starten"
+subtitle: "Den ersten Starkregen im Südviertel selbst rechnen"
+aliases:
+  - /pages/itzi-start.html
+  - /material/block2-marburg/itzi-start.html
+title-block-banner: ../images/banners/starkregen.png
+title-block-banner-color: black
+lang: de
+format:
+  html:
+    toc: true
+    toc-depth: 2
+execute:
+  eval: false
+---
+
+Das [Itzï-Lehrpaket (ZIP)](../../../data-local/marburg-lehrpaket-v1.zip) enthält einen startfertigen Marburg-Fall für Linux und Windows mit WSL 2. Die native Windows-Installation von Itzï hat einen eigenen Tab. Für HEC-RAS gibt es einen offiziellen Starttest und ein eigenes Paket mit Marburger Eingaben für RAS Mapper.
+
+## Einrichtung und erster Lauf
+
+::: {.panel-tabset}
+
+### Itzï · Windows (WSL 2)
+
+**1. Ubuntu einrichten.** Wenn auf Ihrem Rechner noch kein Ubuntu in WSL 2 läuft, öffnen Sie PowerShell als Administrator und führen Sie diesen Befehl aus. Starten Sie Windows anschließend neu und öffnen Sie Ubuntu einmal, um Ihren Linux-Benutzer anzulegen. Für diesen Kursstarter braucht der Rechner einen x86‑64-Prozessor. [Microsoft: WSL installieren](https://learn.microsoft.com/de-de/windows/wsl/install)
+
+```powershell
+wsl --install -d Ubuntu
+```
+
+**2. Paket entpacken und in Ubuntu wechseln.** Öffnen Sie jetzt eine normale PowerShell. Diese Befehle entpacken das Archiv in Ihren Windows-Benutzerordner und starten Ubuntu direkt im Paketordner. Die ZIP-Datei muss mit dem angegebenen Namen in `Downloads` liegen.
+
+```powershell
+$kurs = Join-Path $env:USERPROFILE 'marburg-kurs'
+$zip = Join-Path $env:USERPROFILE 'Downloads\marburg-lehrpaket-v1.zip'
+Expand-Archive -LiteralPath $zip -DestinationPath $kurs
+wsl -d Ubuntu --cd "$kurs\marburg-lehrpaket"
+```
+
+**3. In Ubuntu installieren und rechnen.** Führen Sie die nächsten Befehle in dem geöffneten Ubuntu-Terminal aus. Warten Sie auf die Meldung `Bereit: GRASS 8.5.0 und Itzï 26.6`, bevor Sie das Modell starten. Git Bash reicht für den Linux-Solver nicht aus.
+
+```bash
+sudo apt update
+sudo apt install -y python3 python3-gdal python3-numpy ca-certificates curl bzip2
+bash runtime-einrichten.sh
+```
+
+```bash
+bash modell-starten.sh 5m A
+```
+
+**4. Ergebnisse öffnen.** Geben Sie im Ubuntu-Terminal `explorer.exe ..` ein. Im Explorer sehen Sie den neuen Ordner `itzi-5m-A-…` neben dem Paket. Öffnen Sie `marburg.qgz` im Paket mit Ihrer normalen Windows-Installation von QGIS und ziehen Sie die neuen Raster aus `itzi-5m-A-…/runs/A/depth_series/` in die Karte.
+
+Für die Einrichtung benötigen Sie Internetzugang. Das Skript installiert GRASS und Itzï mit Micromamba im Ubuntu-Benutzerordner unter `~/.local/share/marburg/itzi-26.6`. Den WSL-Start haben wir im Kurs noch nicht auf einem Windows-Rechner geprüft.
+
+### Itzï · Windows (nativ)
+
+Das Itzï-Projekt dokumentiert die Installation direkt in PowerShell unter Windows 11. Die Schritte hier gelten für Windows 11 auf 64-Bit-Intel- oder AMD-Rechnern. **Für die fertigen Marburg-Fälle verwenden Sie den Tab „Itzï · Windows (WSL 2)“.** Deren Startskripte und mitgelieferte Umgebung setzen Linux voraus. Die folgenden Schritte richten Itzï für ein eigenes GRASS-Projekt ein. [Itzï-Installationsanleitung](https://itzi.readthedocs.io/en/stable/installation.html#installation-on-windows) · [Windows-Paket für Itzï 26.6](https://pypi.org/project/itzi/26.6/#files)
+
+**1. GRASS installieren.** Laden Sie von der GRASS-Downloadseite im Bereich „Windows“ den OSGeo4W-Installer v2 (64 Bit). Starten Sie ihn für die Express-Installation mit Administratorrechten und wählen Sie das stabile Paket `grass`. Auf verwalteten Rechnern kann die IT dieses Paket installieren. Öffnen Sie anschließend **GRASS GIS** über das Startmenü und prüfen Sie, dass die Version mindestens 8.4 ist. [GRASS-Download und Installationsanleitung](https://grass.osgeo.org/download/)
+
+**2. uv installieren.** `uv` ist ein Werkzeug, das Python und Python-Pakete installiert. Hier richtet es Itzï in einer eigenen Python-Umgebung ein. Führen Sie in einer normalen PowerShell den folgenden Befehl aus. Wenn `winget` auf Ihrem Rechner fehlt, stehen auf der uv-Seite weitere Windows-Installationswege. [uv-Installationsanleitung](https://docs.astral.sh/uv/getting-started/installation/#winget)
+
+```powershell
+winget install --id=astral-sh.uv -e
+```
+
+**3. Itzï installieren.** Öffnen Sie eine neue PowerShell. `uv` richtet Python 3.12 und Itzï 26.6 in Ihrem Benutzerkonto ein.
+
+```powershell
+uv python install 3.12
+uv tool install --python 3.12 "itzi==26.6"
+uv tool update-shell
+```
+
+**4. Installation prüfen.** Öffnen Sie erneut PowerShell. Der erste Befehl soll die Version `26.6` ausgeben, der zweite die Hilfe zum Modellstart.
+
+```powershell
+itzi version
+itzi run -h
+```
+
+`uv tool dir` zeigt, wo `uv` die Werkzeugumgebungen speichert. Unter Windows ist das standardmäßig `%APPDATA%\uv\data\tools`. Mit `uv tool dir --bin` finden Sie den Ordner mit `itzi.exe`. [uv-Dokumentation zu den Installationspfaden](https://docs.astral.sh/uv/reference/cli/#uv-tool-dir)
+
+Damit ist der Programmaufruf geprüft. Für einen ersten Rechenlauf mit GRASS gibt es im offiziellen Tutorial den Abschnitt „Surface modelling“ mit Beispieldaten aus North Carolina. Einen nativen Windows-Lauf haben wir im Kurs noch nicht überprüft. [Itzï-Tutorial](https://itzi.readthedocs.io/en/stable/tutorial.html#surface-modelling)
+
+### Itzï · Linux
+
+**1. Paket entpacken.** Öffnen Sie auf einem Linux-Rechner mit x86‑64-Prozessor das Terminal. Die Befehle gehen davon aus, dass die ZIP-Datei in `~/Downloads` liegt. Wenn Sie sie woanders gespeichert haben, verwenden Sie den tatsächlichen Pfad.
+
+```bash
+sudo apt update
+sudo apt install -y python3 python3-gdal python3-numpy ca-certificates curl bzip2 unzip
+mkdir -p "$HOME/marburg-kurs"
+unzip "$HOME/Downloads/marburg-lehrpaket-v1.zip" -d "$HOME/marburg-kurs"
+cd "$HOME/marburg-kurs/marburg-lehrpaket"
+```
+
+**2. GRASS und Itzï einrichten.** Der Befehl läuft im entpackten Paketordner und benötigt Internetzugang. Das Skript installiert die Umgebung mit Micromamba unter `~/.local/share/marburg/itzi-26.6`. Warten Sie auf `Bereit: GRASS 8.5.0 und Itzï 26.6`.
+
+```bash
+bash runtime-einrichten.sh
+```
+
+**3. Rechnen.** Der Starter legt einen eigenen Arbeitsordner neben dem Paket an und zeigt dessen Pfad an.
+
+```bash
+bash modell-starten.sh 5m A
+```
+
+**4. Ergebnisse öffnen.** Öffnen Sie `marburg.qgz` im Paket mit QGIS. Ziehen Sie die neuen Raster aus `itzi-5m-A-…/runs/A/depth_series/` in die Karte.
+
+### HEC-RAS · Windows
+
+Für den Marburger Aufbau laden Sie das [HEC-RAS-Importpaket Südviertel (ZIP)](../../../data-local/marburg-hec-ras-v1.zip) herunter. Der Ablauf führt vom ersten offiziellen Beispiel bis zum eigenen Projekt.
+
+{{< include _hec-ras-start.qmd >}}
+
+:::
+
+## Itzï: Was nach dem Start passiert
+
+Der Starter öffnet ein temporäres GRASS-Projekt, importiert die Raster aus `inputs/`, trägt den Regen in den Zeitplan ein und ruft dort `itzi run -q itzi.ini` auf. Die Konfiguration und das Protokoll landen im neuen Laufordner. Schlägt die Rechnung fehl, zeigt der Starter den Pfad zu `itzi.log` an.
+
+![Auszug aus der tatsächlich gerechneten Konfiguration von Fall A. Rechts stehen die Regenvorgabe und das Höhenraster mit markierter Modellgrenze.](../images/starkregen/itzi-konfiguration.png){#fig-itzi-konfiguration}
+
+`rain = precipitation` verweist auf die in GRASS registrierte Folge von Regenrastern. Der Wert **40 mm/h** steht in der Regenvorgabe. `record_step = 00:05:00` legt fest, wie oft Itzï Ergebnisse speichert. Die orange Linie markiert Randzellen mit vorgegebener Wassertiefe null. Sie gibt dem künstlich ausgeschnittenen Gebiet eine Abflussmöglichkeit. [Was Itzï aus diesen Eingaben berechnet](itzi-workflow.qmd)
+
+In `depth_series/` finden Sie 25 Wassertiefenraster, eines alle fünf Minuten. `index.csv` ordnet die Dateien den Zeiten zu. Schauen Sie sich zuerst Minute 15, 60 und 120 an. Wie verändert sich die Ausbreitung während des Regens? Wo bleibt nach Regenende Wasser stehen? Die Wasserbilanz steht in `water_balance.csv`. Die Zeitreihen an drei Punkten stehen in `point_depths.csv`.
+
+![Wassertiefe im selben Ausschnitt nach 15, 60 und 120 Minuten. Die Farben haben in allen drei Karten dieselbe Skala.](../images/starkregen/suedviertel-zeitverlauf.png){#fig-itzi-zeitverlauf}
+
+## Itzï: Einen zweiten Fall rechnen
+
+Für den Vergleich mit mehr Versickerung starten Sie aus demselben Paketordner `bash modell-starten.sh 5m B`. Für den Auflösungsvergleich laden Sie das [Südviertel-Paket mit 1‑m-Eingaben (ZIP)](../../../data-local/marburg-suedviertel-1m-v1.zip) und entpacken es im selben Kursordner. Wechseln Sie in den entpackten Ordner `suedviertel-1m`. Dort rechnet `bash modell-starten.sh 1m A` den feineren Fall. Die installierte Umgebung wird weiterverwendet. Der 1‑m-Lauf dauert merklich länger.
+
+[Weiter zur Auswertung im Südviertel](suedviertel-1m.qmd)
