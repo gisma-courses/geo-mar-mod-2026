@@ -1,0 +1,33 @@
+---
+title: "Community-Modell: Was übernehmen wir für MoVe 35?"
+subtitle: "Kritisches Code-Review von Confort-journey.nlogo"
+lang: de
+---
+
+Die lokal bereitgestellte Datei `scripts/Confort-journey.nlogo` untersucht Pkw und Fahrräder auf einem fest vorgegebenen rechtwinkligen Netz. Dieser Review beruht auf Code und Model-Info. Die Community-Datei bleibt unverändert. Unsere Implementierung ist eigenständig.
+
+## Drei nützliche Ideen
+
+| Idee | Fachlicher Gewinn | Umsetzung im Marburger Lehrmodell |
+|---|---|---|
+| Ein- und Ausgänge sowie Wegebeziehungen explizit beschreiben (`define-routes`) | Unterschiedliche Wege nicht blind in einem Mittelwert vermischen | Westlicher Zulauf, gemeinsamer Talabschnitt, zwei unterschiedliche Zieläste mit getrenntem Parkraum |
+| Unbehinderte Referenzfahrt (`ghost-cars`, `ghost-bikes`) | Verlängerung einer Fahrt gegenüber einer erklärten Vergleichsbedingung messen | Reine Referenzrechnung gleicher Route, Geschwindigkeit und Signalfolge; keine zusätzlichen Fahrzeuge im Verkehrsraum |
+| Unterschiedliche Verkehrserfahrungen auswerten | Durchschnittsgeschwindigkeit allein beschreibt Belastungen unzureichend | Reisezeit, Mehrzeit, Fußwartezeit, Rückstau und Raumbelegung getrennt ausweisen |
+
+## Was kritisch bleibt
+
+**Komfort ist im Community-Modell eine Definition, keine erhobene Empfindung.** In `move-real-agents` sinkt `mood` bei bestimmten Pkw-Rad-Konstellationen. Ein Pkw hinter einem Fahrrad erhält beispielsweise eine stärkere Strafe, wenn daneben eine Radspur liegt. `comfort-score` addiert Zeiteffizienz und eine frei gewichtete Frustrationsrate. Daraus folgen keine gemessenen Aussagen über Wohlbefinden, Sicherheit oder gesellschaftliche Akzeptanz. Im MoVe-35-Lehrfall werden diese Wertungen nicht als Ergebnis übernommen.
+
+**Die Referenz muss dieselbe Fahrt meinen.** In `setup-bike-lane-preference` kann das Fahrrad von C→D nach E→F wechseln. Der Ghost wird danach mit den ursprünglichen Start- und Zieldaten erzeugt. Die beiden parallelen Geraden sind dort gleich lang; für einen gekrümmten Marburger Weg mit Anstieg wäre diese Gleichsetzung zu prüfen. Zudem prüfen Realagent und Ghost ihre Ankunft an verschiedenen Stellen im Zeitschritt. Eine freie Fahrt muss deshalb zunächst gegen ihre eigene Referenz getestet werden.
+
+**Unsichtbar bedeutet nicht wirkungslos.** Die Eingangssperre in `spawn-vehicle-at-entry` prüft alle `turtles-on`, einschließlich Ghosts. Ein auf die Radspur umgesetztes Rad kann dadurch einen unsichtbaren Ghost am ursprünglichen Straßeneingang zurücklassen. Unsere Referenz ist eine Berechnung ohne Agenten im Netz.
+
+**Vorrang ersetzt keine Kollisionsregel.** Bei `bike-priority?` wird in der Freigabe nur auf Fahrräder auf dem nächsten Patch geprüft. Pkw können dabei als Hindernisse übergangen werden. Unsere Raumprüfung kontrolliert die belegten Wegzellen unabhängig von der Verkehrsart.
+
+**Zufällige Routenwahl ist noch kein fairer Maßnahmenvergleich.** Werden Routen aktiviert und deaktiviert, ändern sich verfügbare Wege und das Einsetzen der Restnachfrage. Für A/B müssen dieselben Personen, Zielbeziehungen und übrigen Eingaben gelten. Auch noch nicht eingesetzte Nachfrage und ihre Wartezeit gehören zur Bilanz.
+
+## Konsequenz für Marburg und MoVe 35
+
+Das rechtwinklige Community-Netz wird nicht übernommen. Die begründete Lehrtopologie koppelt Talraum, begrenzte Querung, Anstieg und getrennte Parkziele. Die vereinfachte Spurwidmung ist ein Verhaltensexperiment im Rahmen der Diskussion um Busbevorrechtigung und Flächenverteilung. Sie ist keine Rekonstruktion einer bereits beschlossenen konkreten Marburger Straßenplanung.
+
+Zurück zu [MoVe 35 als Modellfrage](verkehr-einstieg.qmd).

@@ -1,0 +1,43 @@
+---
+title: "Block 3 – Stand und Übergabe"
+date: 2026-12-10
+---
+
+## Verbindlicher Auftrag und aktueller Stand
+
+MoVe 35 ist Rahmen und Motivation, kein bloßer Ortsname. Kein Manhattan-Netz. Beamer-Grafiken sind bearbeitbare draw.io-Dateien plus SVG, kein Mermaid. Nach der letzten Korrektur des Nutzers sind **Lernen, Modal Split, 50-%-Ziel und positive/negative Erfahrungen Hauptbestandteile**, nicht nur Ausblick.
+
+Die Inhalte sind zweigeteilt:
+
+1. `blocks/03-verkehr/pages/verkehr-einstieg.qmd`: MoVe 35, Motivation, Bedeutung von 50 % weniger Pkw, Mindesttheorie Entscheidung/Verkehr/Spieltheorie. Lernweg Traffic Basic → Traffic 2 Lanes als kurze Brücke → Braess → Marburg. Gerechnetes Braess-Beispiel, Vorschlag für drei Sitzungen und geprüfte Literatur mit Leseaufträgen.
+2. `blocks/03-verkehr/pages/verkehr-modell.qmd`: getrennte Vorübungen mit den Bibliotheksmodellen, Marburg-Stufe 1 feste Wahl, Stufe 2 Straßenraumänderung, Stufe 3 persönliches Lernen. Gemeinsame Prüfung von Pkw-Ziel und Zufriedenheit. Strategische Marburg-Erweiterung ist ausdrücklich **noch nicht implementiert**; kein Gleichgewichtslöser behauptet.
+
+Einführungsfolien: `blocks/03-verkehr/slides/verkehr-einstieg.qmd`. Zehn Grafiken: `images/*.drawio` und `*.svg`, einschließlich Wegeketten, Lernweg und Braess. Quelle und Export werden mit `scripts/grafiken-bauen.py` erzeugt. Das vom Nutzer bereitgestellte Community-Modell dient **ausschließlich interner Inspiration**. Review liegt in `planung/block3-community-intern.qmd`; keine öffentliche Reviewseite, Navigation oder Suchindexreferenz.
+
+## Modell und Lernstufe
+
+Web-Datei: `blocks/03-verkehr/scripts/verkehr-stufe1.nlogox`. Der historische Dateiname bleibt, die Datei enthält alle vorhandenen Stufen. Lesbarer Code: gleichnamige `.nls`; Generator `scripts/modell-bauen.py`. Eigenständiger NetLogo-Web-HTML-Export: `blocks/03-verkehr/models/verkehr.html`, in Teil 2 eingebettet und herunterladbar. Nach erneutem HTML-Export `python3 blocks/03-verkehr/scripts/html-lokal.py` ausführen: entfernt die optionalen Google-Fonts-/Analytics-Abrufe, erhält Laufzeit und Lizenzhinweise. Modellressource wird durch Quarto nach docs kopiert.
+
+A/B zeigt echte Umwidmung eines Streifens. Agenten Pkw, Bus, Rad, Fuß; endliche Wegzellen, geschützte Querung, zwei Zieläste Kernstadt/Lahnberge, knappe synthetische Lahnquerung und langsameres Radtempo am Anstieg. Zwei Drittel der Radfahrenden können eine eigenständige Radverbindung nutzen. Fußpersonen kommen über einen schmalen Gehweg und wählen Ampelweg oder unabhängige Verbindung; kein universeller Ampelwartezwang. Gehwegkapazität und Fußzufluss sind veränderbar.
+
+Pkw wechseln zwischen endlichen nahen/fernen Parksuchbereichen. Volle Bereiche erzeugen Rückstau auf die Fahrbahn. Nach Parken, Aussteigen oder Radabstellen gehen dieselben Personen zum eigentlichen Ziel; erst dort werden Ankunft, Gesamtreisezeit und Emotion verbucht. Hauptverkehrsmittel bleibt für Modal Split unverändert. Parkende Fahrzeuge bleiben während Gehen, Tätigkeit (120 Ticks) und idealisiertem Rückweg raumwirksam. Marker `geht` kennzeichnet noch nicht angekommene Insassen. Fußabschnitte als Längeattribute: fünf Meter je Abschnitt, keine einheitliche Pixel-/Kartenmetrik, Ticks nicht kalibrierte Minuten. Referenz umfasst dieselbe Route/Signalfolge/Geschwindigkeit, Suche und Fußweg ohne zusätzliche Auslastung.
+
+**Stufe 3 bedienen:** Lernen einschalten, Setup oder A/B, Tag vollständig ausführen, „Nächster Tag (Lernen)“, Start. Dieselben Personen und IDs bleiben erhalten. Zeitbudgets 110–190 Ticks; innerhalb positiv, sonst negativ. Nur die benutzte Erwartung aktualisiert sich mit 0,7 alt + 0,3 erlebt. Affekt pro Verkehrsmittel +/-0,25 in [-1,1]. Kosten: erwartete Zeit minus 15*Affekt, Pkw zusätzlich Bonus 8. Zufriedene bleiben überwiegend; Unzufriedene vergleichen. Rotierende 10%-Erkundung. Die Gewichte sind explizite Lehrannahmen.
+
+Die Pkw-Basis bleibt Tag 1. Ziel ist halb so viele Pkw-Wege bei gleicher Wegezahl und einer Person je Pkw. Das Ziel wird nicht erzwungen. Links stehen Pkw heute/Basis, Ziel, Reduktion und positive/negative Erfahrungen. Zwei Tagesplots zeigen Modal Split plus Ziel und positive/negative Erfahrung. Geparkte Fahrzeuge tragen +/−. Jeder neue Tag beginnt idealisiert nach einer Nacht mit leeren Straßen/Stellplätzen. Alle drei Verkehrsmittel sind vereinfacht für jede Person verfügbar.
+
+## Quellen
+
+MoVe-35-Endbericht Juni 2023: C1.4 S. 103 f., Lahnberge 5.3.1 S. 35 f. Kommunale Kopie wurde gelesen. Lokaler `scripts/kartenband_move_35.pdf`: C1.4 PDF-Seite 8, A1 Seite 2, B1 Seite 5, D4 Seite 12, verlinkt. Konkrete Spurwidmung, Engpass, Zielquote, Gefällewirkung und Emotion sind Lehrannahmen, keine kalibrierte Planung. Abstimmung 2024 betraf Halbierungsziel, nicht gesamtes Konzept.
+
+Die bereitgestellten Originale `mini-move35.nlogox`, `Confort-journey.nlogo` und Kartenband bleiben erhalten. Keine Veröffentlichung und kein Commit ausgeführt.
+
+Literatur: Train (2009), Braess/Nagurney/Wakolbinger (2005, Übersetzung von 1968), Wardrop (1952), Rosenthal (1973), Simon (1955), Fudenberg/Levine (1998), Schelling (1971). Titel, DOI, Autoren und passende Abschnitte über Originale bzw. Verlagsseiten geprüft. Öffentliche GET-Prüfung in `planung/block3-literatur-links.json`: 11 Adressen 200, vier Verlags-DOIs mit funktionierender Weiterleitung, aber automatisiertem 403 (Braess, Wardrop, Simon, Schelling); nicht als frei zugängliche Texte ausgeben. Freie PDFs Braess/Rosenthal, Train-Kapitel und MoVe 35 erfolgreich gelesen. Bibliotheksmodellseiten bestätigen ihre Web-Versionen. Spieltheorie als Überlastungsspiel und beste Antwort, nicht pauschales Gefangenendilemma. Rosenthals Existenzsatz nicht auf das heterogene dynamische Marburg-Modell übertragen.
+
+## Prüfung und Fortsetzung
+
+NetLogo-7-Test: `bash blocks/03-verkehr/tests/pruefen.sh '/home/creu/apps/NetLogo 7.0.0/NetLogo 7.0.0'`. 19105 Prüfungen bestanden, einschließlich fünf Lerntagen, stabiler Basis, persönlicher Erinnerung, Emotion, Bilanz, Raum und vollständiger Ankünfte. Learning-Test mit 40 Personen und zehn Stellplätzen: Pkw 20→4→14→7→9; positive Erfahrungen 24→27→26→25→29. Kein erzwungener Erfolg. Letztes Log `/tmp/verkehr-review-MHGXlV/wegetest-final.log`. XML-Code und .nls stimmen überein.
+
+NetLogo Web: Kompilierung und HTML-Export erfolgreich. Lokaler HTML-Export mit Chrome bei vollständig abgefangenen HTTP(S)-Anfragen geprüft: A und B vollständig, danach fünf Lerntage über sichtbare Bedienelemente. Keine N/A-Monitore, keine Browserfehler, nach Bereinigung keine externen Ressourcenabrufe. Offline-Test mit 40 Personen und 20 Stellplätzen ergab Pkw 20→17→23→14→13; der dritte Tag verfehlt sogar die Ausgangszahl. Logs/Screenshots temporär unter `/tmp/verkehr-review-MHGXlV/`, insbesondere `offline-final.log`, `offline-learning.png`, `offline-A.png`, `offline-B.png`. Skript `offline-test.cjs`.
+
+Gesamte Website mit `XDG_CACHE_HOME=/tmp/verkehr-review-MHGXlV/cache quarto render --no-execute` gebaut; danach einzelne Seiten bei Änderungen sequentiell nachgebaut. Navigation, Downloads und Darstellungen unter `docs/blocks/03-verkehr/`. Browser-Testskript `/tmp/verkehr-review-MHGXlV/final-page-test.cjs` erfolgreich: sieben Einführungs- und vier Modellgrafiken, Downloads, interner Review-Ausschluss, bedienbarer lokaler iframe und beide Seiten ohne mobile Seitenüberbreite. Alle 22 Folien ohne abgeschnittene Inhalte, keine Browserfehler. Lernweg und Braess zusätzlich visuell auf Beamergröße geprüft. Ergebnisse in `final-pages.log`. Lokale Linkziele beider Seiten vorhanden, draw.io-/SVG-XML gültig, HTML-Modellquelle und docs-Kopie identisch. `git diff --check` sauber nach Normalisierung neuer Quarto-HTML-Leerzeichen. Keine Strategie-/Nash-Implementierung für Marburg vorhanden; dies bleibt der ausdrücklich beschriebene nächste Entwicklungsschritt.

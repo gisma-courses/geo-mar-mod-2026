@@ -1,0 +1,683 @@
+;; Korridor mit endlichem Straßen- und Parkraum. Keine Erweiterungen.
+;; Personenwahl vorgegeben; Fahrzeugentscheidungen sind lokale Bewegungsregeln.
+globals [
+  plan-personen plan-bus plan-rad plan-zufluss plan-takt plan-vorrang? plan-parken
+  freigegeben fuss-freigegeben bus-kapazitaet fahrbahn-ende
+  pkw-angekommen busse-angekommen rad-angekommen signalphase
+  vergleich-a vergleich-b max-vor-netz
+  tag basis-pkw tagebuch plan-lernen? bus-personen-befoerdert plan-fuss-takt plan-gehbreite
+]
+breed [ reisende reisender ]
+breed [ fahrzeuge fahrzeug ]
+breed [ fussgaenger fussgaenger-agent ]
+turtles-own [ verkehrsmittel ziel radweg? ]
+reisende-own [ start-tick ankunft-tick zustand fahrzeug-ref referenz-zeit person-id zeitbudget
+  erwartung-pkw erwartung-bus erwartung-rad affekt-pkw affekt-bus affekt-rad
+  tages-gefuehl naechster-modus geh-fortschritt geh-laenge geh-start-x geh-start-y geh-art suchzeit geh-beginn ]
+fahrzeuge-own [ passagiere phase spur position-laengs laenge fahrzeug-start slot frei-ab ankunfts-gefuehl fahrer-id such-rest such-bereich such-beginn ]
+fussgaenger-own [ start-tick ankunft-tick zustand richtung wartedauer querposition fuss-route geh-position route-laenge ]
+
+to setup
+  let alt-a vergleich-a
+  let alt-b vergleich-b
+  clear-all
+  set vergleich-a ifelse-value (is-list? alt-a) [ alt-a ] [ [] ]
+  set vergleich-b ifelse-value (is-list? alt-b) [ alt-b ] [ [] ]
+  if bus-anteil + rad-anteil > 100 [
+    user-message "Bus- und Radanteil dürfen zusammen höchstens 100 Prozent betragen."
+    stop
+  ]
+  set plan-personen anzahl-personen
+  set plan-bus round (plan-personen * bus-anteil / 100)
+  set plan-rad min (list (plan-personen - plan-bus) round (plan-personen * rad-anteil / 100))
+  set plan-zufluss personen-pro-tick
+  set plan-takt bus-takt
+  set plan-vorrang? bus-vorrang?
+  set plan-parken stellplaetze
+  set plan-fuss-takt fuss-takt
+  set plan-gehbreite gehweg-breite
+  set bus-kapazitaet 45
+  set fahrbahn-ende 43
+  set tag 1
+  set tagebuch []
+  set plan-lernen? lernen?
+  personen-anlegen
+  set basis-pkw count reisende with [verkehrsmittel = "pkw"]
+  reset-ticks
+  strasse-zeichnen
+  auswertung-anzeigen
+end
+
+to mischverkehr
+  set bus-vorrang? false
+  setup
+end
+
+to busvorrang
+  set bus-vorrang? true
+  setup
+end
+
+to go
+  if fertig? [ stop ]
+  ;; Reihenfolge ist fest und für beide Varianten gleich.
+  set signalphase ticks mod 32
+  parkplaetze-freigeben
+  neue-reisende
+  neue-fussgaenger
+  if ticks mod plan-takt = 0 [ bus-abfahren ]
+  fahrzeuge-bewegen
+  parkplatzsuche
+  ziel-fusswege
+  fussgaenger-bewegen
+  einfahren
+  set max-vor-netz max (list max-vor-netz vor-netz)
+  strasse-zeichnen
+  tick
+  if fertig? [ tagesabschluss auswertung-speichern ]
+end
+
+to personen-anlegen
+  create-reisende plan-personen [
+    hide-turtle
+    set person-id who
+    set radweg? person-id mod 3 != 0
+    set ziel ifelse-value (person-id mod 3 = 0) [ "Kernstadt" ] [ "Lahnberge" ]
+    set zeitbudget 110 + 20 * (person-id mod 5)
+    set erwartung-pkw (freie-fahrzeit "pkw" ziel 0) + 4 + 4 * (gehstrecke "pkw" ziel person-id false)
+    set erwartung-bus (freie-fahrzeit "bus" ziel 0) + plan-takt / 2 + 4 * (gehstrecke "bus" ziel person-id false)
+    set erwartung-rad (freie-fahrzeit "rad" ziel 0) + 4 * (gehstrecke "rad" ziel person-id false)
+    let bus-vorher floor (person-id * plan-bus / plan-personen)
+    let bus-nachher floor ((person-id + 1) * plan-bus / plan-personen)
+    set verkehrsmittel "pkw"
+    ifelse bus-nachher > bus-vorher [ set verkehrsmittel "bus" ] [
+      let rest-index person-id - bus-vorher
+      let rest-personen plan-personen - plan-bus
+      if floor ((rest-index + 1) * plan-rad / rest-personen) > floor (rest-index * plan-rad / rest-personen) [ set verkehrsmittel "rad" ]
+    ]
+    set naechster-modus verkehrsmittel
+    person-zuruecksetzen
+  ]
+end
+
+to person-zuruecksetzen
+  set zustand "noch-nicht-gestartet"
+  set fahrzeug-ref nobody
+  set start-tick -1
+  set ankunft-tick -1
+  set tages-gefuehl 0
+  set geh-fortschritt 0 set geh-laenge 0 set suchzeit 0
+  hide-turtle
+end
+
+to neue-reisende
+  repeat min (list plan-zufluss (plan-personen - freigegeben)) [
+    ask one-of reisende with [ person-id = freigegeben ] [
+      set start-tick ticks
+      ifelse verkehrsmittel = "bus" [ set zustand "wartet-bus" ] [
+        set zustand "unterwegs"
+        let person self
+        hatch-fahrzeuge 1 [
+          set passagiere (turtle-set person)
+          fahrzeug-starten
+          ask person [ set fahrzeug-ref myself ]
+        ]
+      ]
+    ]
+    set freigegeben freigegeben + 1
+  ]
+end
+
+to tagesabschluss
+  ask reisende [
+    let erlebt ankunft-tick - start-tick
+    let gefuehl ifelse-value (erlebt <= zeitbudget) [ 1 ] [ -1 ]
+    set tages-gefuehl gefuehl
+    if plan-lernen? [
+      if verkehrsmittel = "pkw" [ set erwartung-pkw 0.7 * erwartung-pkw + 0.3 * erlebt set affekt-pkw max (list -1 min (list 1 (affekt-pkw + 0.25 * gefuehl))) ]
+      if verkehrsmittel = "bus" [ set erwartung-bus 0.7 * erwartung-bus + 0.3 * erlebt set affekt-bus max (list -1 min (list 1 (affekt-bus + 0.25 * gefuehl))) ]
+      if verkehrsmittel = "rad" [ set erwartung-rad 0.7 * erwartung-rad + 0.3 * erlebt set affekt-rad max (list -1 min (list 1 (affekt-rad + 0.25 * gefuehl))) ]
+    ]
+    set naechster-modus verkehrsmittel
+    if plan-lernen? [
+      ;; Zufriedene bleiben überwiegend; Unzufriedene vergleichen erinnerte Kosten.
+      if gefuehl < 0 [
+        let kosten (list (list (erwartung-pkw - 8 - 15 * affekt-pkw) "pkw")
+                         (list (erwartung-bus - 15 * affekt-bus) "bus")
+                         (list (erwartung-rad - 15 * affekt-rad) "rad"))
+        let geordnet sort-by [ [a b] -> item 0 a < item 0 b ] kosten
+        set naechster-modus item 1 first geordnet
+      ]
+      ;; Rotierende Erkundung: zehn Prozent probieren eine Alternative aus.
+      if (person-id + tag) mod 10 = 0 [
+        let optionen [ "pkw" "bus" "rad" ]
+        set naechster-modus item (((position verkehrsmittel optionen) + 1) mod 3) optionen
+      ]
+    ]
+  ]
+  set tagebuch lput (list tag (count reisende with [verkehrsmittel = "pkw"])
+    (count reisende with [verkehrsmittel = "bus"]) (count reisende with [verkehrsmittel = "rad"])
+    (count reisende with [tages-gefuehl > 0]) (count reisende with [tages-gefuehl < 0])) tagebuch
+  lernplots-zeichnen
+end
+
+to neuer-tag
+  if not fertig? [ user-message "Zuerst den laufenden Tag vollständig beenden." stop ]
+  if not plan-lernen? [ user-message "Für Stufe 3 Lernen einschalten und mit Setup eine neue Serie beginnen." stop ]
+  ask fahrzeuge [ die ]
+  ask fussgaenger [ die ]
+  ask reisende [ set verkehrsmittel naechster-modus person-zuruecksetzen ]
+  set tag tag + 1
+  set freigegeben 0 set fuss-freigegeben 0
+  set pkw-angekommen 0 set busse-angekommen 0 set rad-angekommen 0
+  set max-vor-netz 0 set signalphase 0 set bus-personen-befoerdert 0
+  reset-ticks
+  lernplots-zeichnen
+  strasse-zeichnen
+  auswertung-anzeigen
+end
+
+to lernplots-zeichnen
+  set-current-plot "Modal Split und 50-Prozent-Ziel"
+  clear-plot
+  foreach tagebuch [ zeile ->
+    set-current-plot-pen "Pkw" plotxy (item 0 zeile) (100 * item 1 zeile / plan-personen)
+    set-current-plot-pen "Bus" plotxy (item 0 zeile) (100 * item 2 zeile / plan-personen)
+    set-current-plot-pen "Rad" plotxy (item 0 zeile) (100 * item 3 zeile / plan-personen)
+    if basis-pkw > 0 [ set-current-plot-pen "Pkw-Ziel" plotxy (item 0 zeile) (50 * basis-pkw / plan-personen) ]
+  ]
+  set-current-plot "Positive und negative Erfahrungen"
+  clear-plot
+  foreach tagebuch [ zeile ->
+    set-current-plot-pen "Positiv" plotxy (item 0 zeile) (item 4 zeile)
+    set-current-plot-pen "Negativ" plotxy (item 0 zeile) (item 5 zeile)
+  ]
+end
+
+to-report pkw-reduktion
+  if basis-pkw = 0 [ report 0 ]
+  report 100 * (1 - count reisende with [verkehrsmittel = "pkw"] / basis-pkw)
+end
+
+to bus-abfahren
+  foreach [ "Kernstadt" "Lahnberge" ] [ z ->
+    let wartende sort reisende with [ zustand = "wartet-bus" and ziel = z ]
+    if not empty? wartende [
+      let gruppe turtle-set (sublist wartende 0 (min (list bus-kapazitaet length wartende)))
+      create-fahrzeuge 1 [
+        set verkehrsmittel "bus"
+        set ziel z
+        set passagiere gruppe
+        fahrzeug-starten
+        ask gruppe [ set zustand "unterwegs" set fahrzeug-ref myself ]
+      ]
+    ]
+  ]
+end
+
+to fahrzeug-starten
+  set phase "vor-netz"
+  if verkehrsmittel != "rad" [ set radweg? false ]
+  set fahrer-id ifelse-value (verkehrsmittel = "bus") [ -1 ] [ [person-id] of one-of passagiere ]
+  set fahrzeug-start ticks
+  let ideal freie-fahrzeit verkehrsmittel ziel ticks
+  ask passagiere [
+    let gehstart ticks + ideal + ifelse-value (verkehrsmittel = "pkw") [4] [0]
+    let schritte gehstrecke verkehrsmittel ziel person-id false
+    set referenz-zeit (4 * (floor (gehstart / 4) + 1) + 4 * (schritte - 1)) - start-tick
+  ]
+  set slot -1
+  set laenge ifelse-value (verkehrsmittel = "bus") [ 2 ] [ 1 ]
+  ifelse plan-vorrang? [
+    set spur ifelse-value (verkehrsmittel = "pkw") [ 0 ] [ 1 ]
+  ] [
+    let last-links sum [ laenge ] of fahrzeuge with [ spur = 0 and phase != "geparkt" ]
+    let last-rechts sum [ laenge ] of fahrzeuge with [ spur = 1 and phase != "geparkt" ]
+    set spur ifelse-value (last-links <= last-rechts) [ 0 ] [ 1 ]
+  ]
+  set shape ifelse-value (verkehrsmittel = "rad") [ "rad" ] [ "fahrzeug" ]
+  set color ifelse-value (verkehrsmittel = "bus") [ 25 ] [ ifelse-value (verkehrsmittel = "rad") [ 95 ] [ 15 ] ]
+  set size ifelse-value (verkehrsmittel = "bus") [ 1.8 ] [ 0.8 ]
+  set heading 90
+  hide-turtle
+end
+
+to einfahren
+  ;; Alle Vor-Netz-Wartezeiten gehören zur Reisezeit. Nichts wird wegteleportiert.
+  foreach sort fahrzeuge with [ phase = "vor-netz" ] [ f ->
+    ask f [
+      if zellen-frei? spur 1 laenge [
+        set phase "strasse"
+        set position-laengs 1
+        show-turtle
+      ]
+    ]
+  ]
+end
+
+to fahrzeuge-bewegen
+  ;; Von vorn nach hinten: Platz kann im selben Tick weitergegeben werden.
+  let reihenfolge sort-by [ [a b] ->
+    ifelse-value ([position-laengs] of a = [position-laengs] of b)
+      [ [who] of a < [who] of b ] [ [position-laengs] of a > [position-laengs] of b ]
+  ] fahrzeuge with [ phase = "strasse" ]
+  foreach reihenfolge [ f ->
+    ask f [
+      ifelse position-laengs >= ziel-laenge [
+        ziel-erreichen
+      ] [
+        ;; Rad: ein Feld je zwei Ticks; Pkw und Bus: ein Feld je Tick.
+        if schritt-erlaubt? verkehrsmittel ziel position-laengs ticks [
+          let weiter position-laengs + 1
+          let erlaubt? true
+          if not radweg? and position-laengs < 20 and weiter >= 20 and signalphase >= 20 [ set erlaubt? false ]
+          ;; Eine gemeinsame knappe Querung zum östlichen Zielraum; kein Parallelweg.
+          if not radweg? and ziel = "Lahnberge" and position-laengs < 27 and weiter >= 27 and any? other fahrzeuge with [ phase = "strasse" and not radweg? and ziel = "Lahnberge" and position-laengs >= 27 and position-laengs - laenge + 1 <= 28 ] [ set erlaubt? false ]
+          if radweg? and position-laengs < 20 and weiter >= 20 and any? fussgaenger with [zustand = "quert"] [set erlaubt? false]
+          if erlaubt? and zellen-frei? spur weiter laenge [ set position-laengs weiter ]
+        ]
+      ]
+    ]
+  ]
+end
+
+to-report zellen-frei? [ fahrspur front fahrzeuglaenge ]
+  let z mein-zellenraum fahrspur front fahrzeuglaenge ziel radweg?
+  report not any? other fahrzeuge with [ phase = "strasse" and not empty? filter [ k -> member? k z ] (mein-zellenraum spur position-laengs laenge ziel radweg?) ]
+end
+
+to-report mein-zellenraum [ lane front len zielname eigen? ]
+  report map [ i -> (list (ifelse-value (eigen? and i > 12) [ word "rad-" zielname ] [ ifelse-value (i <= 23) [ "gemeinsam" ] [ zielname ] ]) i (ifelse-value (eigen? and i > 12) [ 2 ] [ lane ])) ] (range (front - len + 1) (front + 1))
+end
+
+to-report ziel-laenge
+  report ifelse-value (ziel = "Kernstadt") [ 32 ] [ 43 ]
+end
+
+to-report schritt-erlaubt? [ modus zielname ort zeit ]
+  if modus != "rad" [ report true ]
+  let takt ifelse-value (zielname = "Lahnberge" and ort >= 30) [ 3 ] [ 2 ]
+  report zeit mod takt = 0
+end
+
+to-report freie-fahrzeit [ modus zielname beginn ]
+  ;; Unbehinderte Referenz derselben Route, Geschwindigkeit und Signale.
+  ;; Keine Schattenagenten im Verkehrsraum, keine Frustrationsgewichte.
+  let ort 1
+  let zeit beginn + 1
+  let ende ifelse-value (zielname = "Kernstadt") [ 32 ] [ 43 ]
+  while [ ort < ende ] [
+    if schritt-erlaubt? modus zielname ort zeit [
+      if not (not (modus = "rad" and radweg?) and ort < 20 and ort + 1 >= 20 and zeit mod 32 >= 20) [ set ort ort + 1 ]
+    ]
+    set zeit zeit + 1
+  ]
+  report zeit - beginn
+end
+
+to-report mehrzeit [ modus ]
+  let angekommen-list reisende with [ zustand = "angekommen" and verkehrsmittel = modus ]
+  if not any? angekommen-list [ report 0 ]
+  report mean [ ankunft-tick - start-tick - referenz-zeit ] of angekommen-list
+end
+
+to ziel-erreichen
+  if verkehrsmittel = "bus" [
+    set bus-personen-befoerdert bus-personen-befoerdert + count passagiere
+    aussteigen false
+    set busse-angekommen busse-angekommen + 1
+    die
+  ]
+  if verkehrsmittel = "pkw" [
+    ;; Der lokale Parksuchraum hat begrenzte Kapazität. Ist er voll, staut die Straße.
+    let z ziel
+    if count fahrzeuge with [phase = "park-suche" and ziel = z] < 6 [
+      set phase "park-suche" set such-bereich 0 set such-rest 4 set such-beginn ticks
+    ]
+    stop
+  ]
+  parkversuch
+end
+
+to parkplatzsuche
+  foreach sort fahrzeuge with [phase = "park-suche" and such-beginn < ticks] [ f ->
+    ask f [
+      set such-rest such-rest - 1
+      if such-rest <= 0 [ parkversuch ]
+    ]
+  ]
+end
+
+to parkversuch
+  let modus verkehrsmittel
+  let z ziel
+  let kapazitaet ifelse-value (modus = "pkw") [ ifelse-value (z = "Kernstadt") [floor (plan-parken / 2)] [ceiling (plan-parken / 2)] ] [15]
+  let nah max (list 1 floor (kapazitaet * 0.6))
+  let alle range kapazitaet
+  if modus = "pkw" [ set alle ifelse-value (such-bereich = 0) [filter [i -> i < nah] alle] [filter [i -> i >= nah] alle] ]
+  let frei filter [ i -> not any? fahrzeuge with [phase = "geparkt" and verkehrsmittel = modus and ziel = z and slot = i] ] alle
+  if empty? frei [
+    if modus = "pkw" [ set such-bereich 1 - such-bereich set such-rest 6 ]
+    stop
+  ]
+  set slot first frei
+  let fern? modus = "pkw" and slot >= nah
+  if modus = "pkw" [ ask passagiere [set suchzeit ticks - [such-beginn] of myself] ]
+  aussteigen fern?
+  set phase "geparkt"
+  set frei-ab -1
+  ifelse modus = "pkw" [ set pkw-angekommen pkw-angekommen + 1 ] [ set rad-angekommen rad-angekommen + 1 ]
+end
+
+to aussteigen [ fern? ]
+  let pos ifelse-value (verkehrsmittel = "bus") [strassenpunkt ziel-laenge ziel spur] [parkpunkt ziel verkehrsmittel slot]
+  ask passagiere [
+    set zustand "zu-fuss" set fahrzeug-ref nobody
+    set geh-art (word verkehrsmittel ifelse-value fern? ["-fern"] ["-nah"])
+    set geh-laenge gehstrecke verkehrsmittel ziel person-id fern?
+    set geh-fortschritt 0 set geh-beginn ticks
+    set geh-start-x item 0 pos set geh-start-y item 1 pos
+    set shape "person" set size 0.65 set color 115
+    show-turtle
+  ]
+  set passagiere no-turtles
+end
+
+to-report gehstrecke [ modus z id fern? ]
+  let basislaenge ifelse-value (modus = "pkw") [ifelse-value fern? [20] [8]] [ifelse-value (modus = "bus") [6] [2]]
+  report basislaenge + 2 * (id mod 3) + ifelse-value (z = "Lahnberge") [4] [0]
+end
+
+to-report geh-zelle [ schritt ]
+  let rest geh-laenge - schritt
+  report (list ziel ifelse-value (rest <= 8) ["gemeinsamer-zielweg"] [geh-art] rest)
+end
+
+to ziel-fusswege
+  if ticks mod 4 != 0 [stop]
+  foreach sort reisende with [zustand = "zu-fuss" and geh-beginn < ticks] [ p ->
+    ask p [
+      let kandidat geh-zelle (geh-fortschritt + 1)
+      ;; Am gemeinsamen engen Zielzugang höchstens zwei Personen je Längszelle.
+      if count other reisende with [zustand = "zu-fuss" and geh-zelle geh-fortschritt = kandidat] < 2 [
+        set geh-fortschritt geh-fortschritt + 1
+        if geh-fortschritt >= geh-laenge [
+          set zustand "angekommen" set ankunft-tick ticks
+          set tages-gefuehl ifelse-value (ankunft-tick - start-tick <= zeitbudget) [1] [-1]
+          hide-turtle
+        ]
+      ]
+    ]
+  ]
+end
+
+to parkplaetze-freigeben
+  ask fahrzeuge with [phase = "geparkt"] [
+    let besitzer one-of reisende with [person-id = [fahrer-id] of myself]
+    if besitzer != nobody [
+      if frei-ab < 0 and [zustand] of besitzer = "angekommen" [
+        set ankunfts-gefuehl [tages-gefuehl] of besitzer
+        ;; Belegung bis Zielankunft, Aktivität und idealisierter Rückweg abgeschlossen.
+        set frei-ab ticks + 120 + 4 * [geh-laenge] of besitzer
+      ]
+    ]
+    if frei-ab >= 0 and frei-ab <= ticks [die]
+  ]
+end
+
+to neue-fussgaenger
+  if fuss-freigegeben < 24 and ticks mod plan-fuss-takt = 0 [
+    create-fussgaenger 1 [
+      set verkehrsmittel "fuss"
+      set start-tick ticks set ankunft-tick -1
+      set zustand "geht" set geh-position 0
+      set richtung -1
+      set fuss-route "offen" set route-laenge 26
+      set shape "person" set color 115 set size 0.7
+    ]
+    set fuss-freigegeben fuss-freigegeben + 1
+  ]
+end
+
+to fussgaenger-bewegen
+  let strasse-frei? not any? fahrzeuge with [phase = "strasse" and position-laengs >= 20 and position-laengs - laenge + 1 <= 21]
+  ask fussgaenger with [zustand = "wartet"] [set wartedauer wartedauer + 1]
+  foreach sort fussgaenger with [zustand = "quert"] [p ->
+    ask p [
+      set querposition querposition + richtung
+      if querposition * richtung >= 4 [set zustand "geht" set geh-position 20]
+    ]
+  ]
+  if ticks mod 4 = 0 [
+    foreach sort-by [[a b] -> [geh-position] of a > [geh-position] of b] fussgaenger with [zustand = "geht"] [p ->
+      ask p [
+        if geh-position = 10 and fuss-route = "offen" [
+          let signal-warten ifelse-value (signalphase <= 24) [24 - signalphase] [56 - signalphase]
+          if not strasse-frei? [set signal-warten signal-warten + 32]
+          set signal-warten signal-warten + 8 * count fussgaenger with [zustand = "wartet"]
+          set fuss-route ifelse-value (signal-warten > 24) ["steg"] ["ampel"]
+          set route-laenge ifelse-value (fuss-route = "steg") [26] [26]
+        ]
+        let neu geh-position + 1
+        let bereich ifelse-value (neu <= 10) ["marbach-gehweg"] [fuss-route]
+        let r richtung
+        let platz ifelse-value (neu = 12 and fuss-route = "ampel") [4] [plan-gehbreite]
+        ifelse count other fussgaenger with [member? zustand ["geht" "wartet"] and richtung = r and geh-position = neu and (ifelse-value (neu <= 10) ["marbach-gehweg"] [fuss-route]) = bereich] < platz [
+          set geh-position neu
+          if fuss-route = "ampel" and geh-position = 12 [set zustand "wartet" set querposition -4 * richtung]
+          if geh-position >= route-laenge [set zustand "angekommen" set ankunft-tick ticks hide-turtle]
+        ] [set wartedauer wartedauer + 4]
+      ]
+    ]
+  ]
+  if signalphase = 24 and strasse-frei? [
+    foreach [1 -1] [r ->
+      let wartende sort fussgaenger with [zustand = "wartet" and richtung = r]
+      foreach sublist wartende 0 (min (list 4 length wartende)) [p -> ask p [set zustand "quert"]]
+    ]
+  ]
+end
+
+to-report fuss-punkt [ fortschritt route ]
+  if fortschritt <= 10 [report (list (8 + 1.1 * fortschritt) (10 - 0.3 * fortschritt))]
+  if route = "steg" [report (list (19 + (fortschritt - 10) * 0.95) (7 - 0.6 * (fortschritt - 10)))]
+  if fortschritt <= 12 [report (list 20 (7 - (fortschritt - 10) * 0.7))]
+  report (list (21 + (fortschritt - 20) * 2.2) (-2 + (fortschritt - 20) * 0.1))
+end
+
+to-report strassenpunkt [ ort zielname lane ]
+  let basis 3 + 3 * sin (27 * 8)
+  if ort <= 23 [ report (list (ort + 1) (3 + 3 * sin ((ort + 4) * 8) + ifelse-value (lane = 0) [ -1 ] [ 1 ])) ]
+  if zielname = "Kernstadt" [ report (list (24 - (ort - 23) * 0.35) (basis - (ort - 23) * 0.8 + ifelse-value (lane = 0) [ -1 ] [ 1 ])) ]
+  report (list (ort + 1) (basis + (ort - 23) * 0.45 + ifelse-value (lane = 0) [ -1 ] [ 1 ]))
+end
+
+to strasse-zeichnen
+  ask patches [ set pcolor 9.5 set plabel "" set plabel-color black ]
+  ask patches with [ pxcor >= 35 and pycor >= 0 ] [ set pcolor 57 ]
+  ask patches with [ pxcor <= 17 and pycor < 0 ] [ set pcolor 47 ]
+  ask patches with [ pxcor >= 27 and pxcor <= 28 ] [ set pcolor 97 ]
+  foreach [ "Kernstadt" "Lahnberge" ] [ z ->
+    let ende ifelse-value (z = "Kernstadt") [ 32 ] [ 43 ]
+    foreach [ 0 1 ] [ lane ->
+      foreach (range 1 (ende + 1)) [ ort ->
+        let xy strassenpunkt ort z lane
+        ask patch (item 0 xy) (item 1 xy) [ set pcolor ifelse-value (plan-vorrang? and lane = 1) [ 87 ] [ 7 ] ]
+      ]
+    ]
+  ]
+  let querung strassenpunkt 20 "Kernstadt" 0
+  let quer-x item 0 querung
+  let quer-y (item 1 querung) + 1
+  ask patches with [ (pxcor = round quer-x or pxcor = round quer-x + 1) and abs (pycor - quer-y) < 4 ] [ set pcolor 9 ]
+  foreach [ 0 1 ] [ lane ->
+    let signal strassenpunkt 19 "Kernstadt" lane
+    ask patch (item 0 signal) (item 1 signal) [ set pcolor ifelse-value (signalphase < 20) [ green ] [ red ] ]
+  ]
+  let fuss-gruen? signalphase >= 24 and signalphase < 28 and not any? fahrzeuge with [ phase = "strasse" and not radweg? and position-laengs >= 20 and position-laengs - laenge + 1 <= 21 ]
+  ask patch (quer-x + 2) (quer-y + 3) [ set pcolor ifelse-value fuss-gruen? [ green ] [ red ] ]
+  ask patch (quer-x + 2) (quer-y - 3) [ set pcolor ifelse-value fuss-gruen? [ green ] [ red ] ]
+  foreach [ "Kernstadt" "Lahnberge" ] [ z ->
+    foreach (range 13 (ifelse-value (z = "Kernstadt") [33] [44])) [i ->
+      let xy radpunkt i z ask patch (item 0 xy) (item 1 xy) [set pcolor 95]
+    ]
+    let geb zielpunkt z
+    ask patch (item 0 geb) (item 1 geb) [set pcolor orange set plabel "Ziel" ]
+    let n ifelse-value (z = "Kernstadt") [ floor (plan-parken / 2) ] [ ceiling (plan-parken / 2) ]
+    foreach (range n) [ i -> let xy parkpunkt z "pkw" i ask patch (item 0 xy) (item 1 xy) [ set pcolor 67 ] ]
+    foreach (range 15) [ i -> let xy parkpunkt z "rad" i ask patch (item 0 xy) (item 1 xy) [ set pcolor 107 ] ]
+  ]
+  foreach sort fahrzeuge [ f ->
+    ask f [
+      if phase = "strasse" [
+        let xy ifelse-value (radweg? and position-laengs > 12) [radpunkt position-laengs ziel] [strassenpunkt (position-laengs - (laenge - 1) / 2) ziel spur]
+        setxy (item 0 xy) (item 1 xy)
+        let vorn ifelse-value (radweg? and position-laengs > 12) [radpunkt (position-laengs + 0.2) ziel] [strassenpunkt (position-laengs + 0.2) ziel spur]
+        set heading towardsxy (item 0 vorn) (item 1 vorn)
+        set label ifelse-value (verkehrsmittel = "bus") [ count passagiere ] [ "" ]
+      ]
+      if phase = "geparkt" [
+        set label ifelse-value (frei-ab < 0) ["geht"] [ifelse-value (ankunfts-gefuehl > 0) ["+"] ["−"]] set size 0.8
+        let xy parkpunkt ziel verkehrsmittel slot
+        setxy (item 0 xy) (item 1 xy)
+      ]
+    ]
+  ]
+  foreach ["Kernstadt" "Lahnberge"] [z ->
+    let sucher sort fahrzeuge with [phase = "park-suche" and ziel = z]
+    (foreach sucher (range length sucher) [[f i] -> ask f [
+      setxy ((ifelse-value (z = "Kernstadt") [7] [40]) + 1.3 * (i mod 3)) ((ifelse-value (z = "Kernstadt") [-5] [11]) + floor (i / 3))
+      set label ""
+    ]])
+  ]
+  ask reisende with [zustand = "zu-fuss"] [
+    let z zielpunkt ziel
+    let rest geh-laenge - geh-fortschritt
+    let jx (item 0 z) - 2
+    let jy (item 1 z) - 2
+    ifelse rest <= 8 [
+      setxy (jx + (1 - rest / 8) * 2 + 0.15 * (person-id mod 2)) (jy + (1 - rest / 8) * 2)
+    ] [
+      let anteil geh-fortschritt / (max (list 1 (geh-laenge - 8)))
+      setxy (geh-start-x + anteil * (jx - geh-start-x)) (geh-start-y + anteil * (jy - geh-start-y))
+    ]
+  ]
+  foreach (range 0 27) [i ->
+    let xy fuss-punkt i "steg" ask patch (item 0 xy) (item 1 xy) [set pcolor 117]
+  ]
+  ask fussgaenger with [zustand != "angekommen" and zustand != "quert"] [
+    let xy fuss-punkt geh-position fuss-route
+    setxy (item 0 xy) ((item 1 xy) + 0.2 * richtung)
+  ]
+  ask fussgaenger with [zustand = "quert"] [setxy (quer-x + ifelse-value (richtung = 1) [0] [1]) (quer-y + querposition)]
+  ask patch 40 16 [ set plabel ifelse-value plan-vorrang? [ "MoVe 35 | B: EIN STREIFEN FÜR BUS + RAD" ] [ "MoVe 35 | A: MISCHVERKEHR AUF ZWEI STREIFEN" ] ]
+  ask patch 19 12 [ set plabel "Marbach: schmaler Gehweg (Typus)" ]
+  ask patch 36 -1 [set plabel "Eigener Fuß-/Radsteg (Lehrverbindung)"]
+  ask patch 20 -2 [ set plabel "Talraum" ]
+  ask patch 28 -12 [ set plabel "Lahn" ]
+  ask patch 49 14 [ set plabel "Lahnberge: Parkplatz ≠ Ziel" ]
+  ask patch 24 -5 [ set plabel "Kernstadt: Parkplatz ≠ Ziel" ]
+  ask patch 33 4 [ set plabel "Knappe Querung" ]
+  ask patch 40 7 [ set plabel "Anstieg: Rad langsamer" ]
+  ask patch 24 -11 [ set plabel (word "ZULAUF AUSSERHALB: " vor-netz " Fzg / " count reisende with [ zustand = "wartet-bus" ] " warten auf Bus") ]
+  ask patch 54 -13 [ set plabel "Parklabel + / −: positive / negative Erfahrung" ]
+  ask patch 54 -15 [ set plabel "Rot: Pkw | Orange: Bus | Blau: Rad | Violett: Fuß" ]
+  ask patch 54 -17 [ set plabel "TOPOLOGISCHES SCHEMA: Weglängen sind Kantenwerte; keine Längen aus der Zeichnung ablesen." ]
+end
+
+to-report parkpunkt [ z modus i ]
+  let x ifelse-value (z = "Kernstadt") [ 12 ] [ 45 ]
+  let y ifelse-value (z = "Kernstadt") [ -8 ] [ 9 ]
+  if modus = "rad" [ set y ifelse-value (z = "Kernstadt") [ -13 ] [ 3 ] ]
+  report (list (x + i mod 10) (y + floor (i / 10)))
+end
+
+to-report fertig?
+  report plan-personen > 0 and freigegeben = plan-personen and count reisende with [ zustand = "angekommen" ] = plan-personen and fuss-freigegeben = 24 and all? fussgaenger [ zustand = "angekommen" ]
+end
+
+to-report vor-netz
+  report count fahrzeuge with [ phase = "vor-netz" ]
+end
+
+to-report angekommen [ modus ]
+  report count reisende with [ zustand = "angekommen" and verkehrsmittel = modus ]
+end
+
+to-report reisezeit [ modus ]
+  let fertig reisende with [ zustand = "angekommen" and verkehrsmittel = modus ]
+  if not any? fertig [ report 0 ]
+  report mean [ ankunft-tick - start-tick ] of fertig
+end
+
+to-report reisezeit-anzeige [ modus ]
+  if angekommen modus = 0 [ report "--" ]
+  report precision (reisezeit modus) 1
+end
+
+to-report parkend [ modus ]
+  report count fahrzeuge with [ phase = "geparkt" and verkehrsmittel = modus ]
+end
+
+to-report fuss-wartezeit
+  let fertig fussgaenger with [zustand = "angekommen"]
+  if not any? fertig [ report 0 ]
+  report mean [ wartedauer ] of fertig
+end
+
+to-report bilanz-ok?
+  if freigegeben != count reisende with [zustand != "noch-nicht-gestartet"] [ report false ]
+  if freigegeben != count reisende with [ member? zustand [ "wartet-bus" "unterwegs" "zu-fuss" "angekommen" ] ] [ report false ]
+  if count reisende with [ zustand = "unterwegs" ] != sum [ count passagiere ] of fahrzeuge [ report false ]
+  if not all? fahrzeuge [ all? passagiere [ zustand = "unterwegs" and fahrzeug-ref = myself ] ] [ report false ]
+  if any? reisende with [ zustand = "unterwegs" and fahrzeug-ref = nobody ] [ report false ]
+  if any? fahrzeuge with [ count passagiere > bus-kapazitaet ] [ report false ]
+  if fuss-freigegeben != count fussgaenger [ report false ]
+  report true
+end
+
+to-report raum-ok?
+  if any? fahrzeuge with [phase = "park-suche" and count other fahrzeuge with [phase = "park-suche" and ziel = [ziel] of myself] > 5] [report false]
+  if parkend "pkw" > plan-parken or parkend "rad" > 30 [ report false ]
+  if plan-vorrang? and any? fahrzeuge with [ phase = "strasse" and verkehrsmittel = "pkw" and spur = 1 ] [ report false ]
+  if count fahrzeuge with [ phase = "strasse" and not radweg? and ziel = "Lahnberge" and position-laengs >= 27 and position-laengs - laenge + 1 <= 28 ] > 1 [ report false ]
+  if any? fahrzeuge with [ phase = "strasse" and not zellen-frei? spur position-laengs laenge ] [ report false ]
+  if any? fussgaenger with [zustand = "quert" and querposition >= 2] and any? fahrzeuge with [phase = "strasse" and radweg? and position-laengs >= 20 and position-laengs - laenge + 1 <= 21] [report false]
+  if any? fussgaenger with [ zustand = "quert" and abs querposition <= 1 ] and any? fahrzeuge with [ phase = "strasse" and not radweg? and position-laengs >= 20 and position-laengs - laenge + 1 <= 21 ] [ report false ]
+  report true
+end
+
+
+to auswertung-speichern
+  let parameter (list plan-personen plan-bus plan-rad plan-zufluss plan-takt plan-parken plan-fuss-takt plan-gehbreite plan-lernen? tag)
+  let werte (list (reisezeit "pkw") (reisezeit "bus") (reisezeit "rad") fuss-wartezeit max-vor-netz (mehrzeit "pkw") (mehrzeit "bus") (mehrzeit "rad"))
+  ifelse plan-vorrang? [ set vergleich-b (list parameter werte) ] [ set vergleich-a (list parameter werte) ]
+  auswertung-anzeigen
+end
+
+to auswertung-anzeigen
+  clear-output
+  output-print (word "Tag " tag " | Pkw-Wege: " count reisende with [verkehrsmittel = "pkw"] " / Basis " basis-pkw " / 50%-Ziel " (basis-pkw / 2) " | Reduktion " precision pkw-reduktion 1 "%")
+  output-print (word "Erfahrung positiv / negativ: " count reisende with [tages-gefuehl > 0] " / " count reisende with [tages-gefuehl < 0] " | A/B: vollständige Tage; Zeit in Ticks")
+  let namen [ "Pkw: Reisezeit" "Bus: Reisezeit" "Rad: Reisezeit" "Fuß: Warten" "Fahrzeuge vor Netz: Maximum" "Pkw: Mehrzeit ggü. Referenz" "Bus: Mehrzeit ggü. Referenz" "Rad: Mehrzeit ggü. Referenz" ]
+  foreach (range length namen) [ i ->
+    let a ifelse-value (empty? vergleich-a) [ "--" ] [ precision (item i (item 1 vergleich-a)) 1 ]
+    let b ifelse-value (empty? vergleich-b) [ "--" ] [ precision (item i (item 1 vergleich-b)) 1 ]
+    output-print (word (item i namen) "       A: " a "       B: " b)
+  ]
+  if not empty? vergleich-a and not empty? vergleich-b [
+    ifelse item 0 vergleich-a = item 0 vergleich-b [
+      output-print "Gleiche Ausgangsbedingungen und gleicher Tag; bei Lernen dürfen sich die späteren Anteile unterscheiden."
+    ] [ output-print "ACHTUNG: unterschiedliche Eingaben. A und B mit denselben Werten wiederholen." ]
+  ]
+end
+
+
+to-report radpunkt [ ort z ]
+  let punkt strassenpunkt ort z 1
+  report (list (item 0 punkt) ((item 1 punkt) + 2))
+end
+
+to-report zielpunkt [ z ]
+  report ifelse-value (z = "Kernstadt") [(list 23 -1)] [(list 52 16)]
+end

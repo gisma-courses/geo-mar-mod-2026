@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="26.0.0" type="device">
+  <diagram name="Modal Split: Personenwege zählen" id="modal-split">
+    <mxGraphModel dx="1280" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n0" value="Modal Split = Anteil eines Verkehrsmittels an den Personenwegen" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf3f7;strokeColor=#142d43;strokeWidth=3;fontColor=#142d43;fontSize=34;fontFamily=Arial;fontStyle=1;align=center;verticalAlign=middle;spacing=10;">
+          <mxGeometry x="40" y="25" width="1200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" value="Beispiel: 45 allein besetzte Pkw + ein Bus mit 45 Personen" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#142d43;strokeWidth=3;fontColor=#142d43;fontSize=30;fontFamily=Arial;fontStyle=1;align=center;verticalAlign=middle;spacing=10;">
+          <mxGeometry x="40" y="135" width="1200" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="90 Personenwege" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#142d43;strokeWidth=3;fontColor=#142d43;fontSize=30;fontFamily=Arial;fontStyle=1;align=center;verticalAlign=middle;spacing=10;">
+          <mxGeometry x="40" y="250" width="310" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="50 % Pkw" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#b94724;strokeColor=#b94724;strokeWidth=3;fontColor=white;fontSize=36;fontFamily=Arial;fontStyle=1;align=center;verticalAlign=middle;spacing=10;">
+          <mxGeometry x="380" y="250" width="420" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="50 % Bus" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#146b82;strokeColor=#146b82;strokeWidth=3;fontColor=white;fontSize=36;fontFamily=Arial;fontStyle=1;align=center;verticalAlign=middle;spacing=10;">
+          <mxGeometry x="800" y="250" width="420" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="46 Fahrzeuge" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#142d43;strokeWidth=3;fontColor=#142d43;fontSize=30;fontFamily=Arial;fontStyle=1;align=center;verticalAlign=middle;spacing=10;">
+          <mxGeometry x="40" y="410" width="310" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" value="97,8 % Pkw" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#b94724;strokeColor=#b94724;strokeWidth=3;fontColor=white;fontSize=36;fontFamily=Arial;fontStyle=1;align=center;verticalAlign=middle;spacing=10;">
+          <mxGeometry x="380" y="410" width="821.74" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#146b82;strokeColor=#146b82;strokeWidth=3;fontColor=#142d43;fontSize=30;fontFamily=Arial;fontStyle=1;align=center;verticalAlign=middle;spacing=10;">
+          <mxGeometry x="1201.74" y="410" width="18.26" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" value="2,2 % Bus" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#142d43;strokeWidth=3;fontColor=#146b82;fontSize=30;fontFamily=Arial;fontStyle=1;align=center;verticalAlign=middle;spacing=10;">
+          <mxGeometry x="880" y="540" width="340" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" value="Andere Ankunftsanteile sind noch kein Wechsel des Verkehrsmittels." vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff0d9;strokeColor=#142d43;strokeWidth=3;fontColor=#142d43;fontSize=30;fontFamily=Arial;fontStyle=1;align=center;verticalAlign=middle;spacing=10;">
+          <mxGeometry x="40" y="625" width="1200" height="65" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

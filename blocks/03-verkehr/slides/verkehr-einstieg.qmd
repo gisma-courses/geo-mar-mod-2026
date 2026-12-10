@@ -1,0 +1,226 @@
+---
+title: "Block 3: MoVe 35 als Modellfrage"
+subtitle: "Wer entscheidet, wer wartet – und wo bleibt der Platz?"
+lang: de
+format:
+  revealjs:
+    theme: simple
+    width: 1280
+    height: 720
+    margin: 0.06
+    center: false
+    slide-number: true
+    transition: fade
+    incremental: false
+    controls: true
+    include-in-header:
+      text: |
+        <style>
+        .reveal { font-family: Arial, Helvetica, sans-serif; font-size: 32px; color: #142d43; }
+        .reveal h1 { font-size: 1.65em; color: #142d43; }
+        .reveal h2 { font-size: 1.35em; color: #142d43; }
+        .reveal .grafik img { width: 100%; height: 530px; object-fit: contain; margin: 0; }
+        .reveal .grafik h2 { font-size: 1em; margin-bottom: 0; }
+        .reveal p, .reveal li { line-height: 1.35; }
+        .reveal .klein { font-size: 0.72em; }
+        </style>
+execute:
+  eval: false
+---
+
+## MoVe 35: Eine Straße, verschiedene Ansprüche
+
+**MoVe 35 ist der verbindliche Rahmen dieses Blocks.** Das Mobilitäts- und Verkehrskonzept 2035 verbindet Erreichbarkeit mit der Gestaltung von Straßen- und Parkraum.
+
+Pendelwege, Buslinien, Radverkehr und Fußwege beanspruchen denselben begrenzten Stadtraum.
+
+**Was verändert eine andere Aufteilung dieses Raums – und für wen?**
+
+Ein schnellerer Bus, eine verfügbare Parklücke und eine gute Querung sind unterschiedliche Ziele.
+
+::: notes
+Zuerst Erfahrungen sammeln: Wo mussten die Teilnehmenden zuletzt warten? Eine Maßnahme kann Zeiten und räumliche Belastungen zwischen Gruppen verschieben. Keine Abstimmungsergebnisse als Erklärung individueller Motive verwenden.
+:::
+
+## Warum Marburg kein Stadtraster ist {.grafik}
+
+![](../images/marburg-topologie.svg){fig-alt="Westlicher Zulauf, Talraum und unterschiedliche Zieläste Kernstadt und Lahnberge mit knapper Querung und Anstieg."}
+
+::: notes
+MoVe 35, Endbericht Juni 2023: Anbindung Lahnberge in 5.3.1, S. 35 f.; Busbevorrechtigung C1.4, S. 103 f. Die Zeichnung ist eine Lehrtopologie. Kartenband C1.4, PDF-Seite 8: reale Potenziale mit dem Lehrnetz vergleichen. A1: Fußachsen; B1: Radnetz; D4: Parkraumstrategie. Der synthetische Engpass ist keine Behauptung über eine bestimmte einspurige Marburger Brücke. Zielanteile, Steigungswirkung und durchgängige Spurwidmung sind Lehrannahmen.
+:::
+
+## Von Block 1 und 2 zu Block 3
+
+| Bisher | Jetzt |
+|---|---|
+| Räumliche Muster beobachten und deuten | Handelnde Akteure und ihre Interaktionen beschreiben |
+| Wasserwege aus Gelände und Prozessregeln berechnen | Wege aus Nachfrage, Entscheidungen und verfügbarem Platz erklären |
+
+**Die gemeinsame Frage bleibt:** Welche Annahmen erzeugen das Ergebnis?
+
+## Was bedeutet „Agent“?
+
+Ein Agent hat einen **Zustand** und eine **Handlungsregel**.
+
+- **Reaktiv:** „Vor mir ist kein Platz – ich warte.“
+- **Abwägend:** „Welche Alternative erscheint mir günstiger?“
+- **Lernend:** „Nach dieser Erfahrung ändere ich meine Erwartung.“
+
+Stufe 1 zeigt reaktive Verkehrsabläufe. In Stufe 3 lernen dieselben Personen aus eigenen Erfahrungen und wählen am nächsten Tag neu.
+
+## Unser Lernweg {.grafik}
+
+![](../images/lernweg.svg){fig-alt="Von Traffic Basic über Spurwechsel und Braess zum Marburger Modell. Strategische Erwartungen sind für Marburg eine spätere Erweiterung."}
+
+::: notes
+Zunächst Traffic Basic: Woher kommt Stau? Traffic 2 Lanes nur als kurze Brücke: Hilft Ausweichen? Dann Braess: Meine günstigste Route hängt von anderen ab. Links und getrennte Versuchsanweisungen stehen in Teil 2. Die Bibliotheksmodelle haben Web-Versionen. Kein Zusammenbau der Beispielnetze zu einer Marburger Stadtkarte.
+:::
+
+## Von meiner Wahl zum gemeinsamen Ergebnis
+
+**Entscheidung:** Welche Alternative erscheint mir günstig?
+
+**Spieltheorie:** Wie hängt mein Ergebnis von der Wahl der anderen ab?
+
+**Nash-Gleichgewicht:** Niemand verbessert sich durch einen alleinigen Wechsel.
+
+**Systemoptimum:** Die Summe der Reisezeiten ist möglichst klein.
+
+Diese beiden Verteilungen können verschieden sein. Für Verkehr untersuchen wir ein **Überlastungsspiel**.
+
+::: {.klein}
+[Rosenthal (1973), Beispiel 1](https://ranger.uta.edu/~weems/NOTES6319/PAPERSONE/rosenthal1973.pdf) · [Wardrop (1952)](https://doi.org/10.1680/ipeds.1952.11259)
+:::
+
+## Braess: Mehr Wahl kann allen schaden {.grafik}
+
+![](../images/braess.svg){fig-alt="Vier-Knoten-Lehrnetz mit 100 Personen: ohne mittlere Verbindung Reisezeit 170, bei gemeinsamer Nutzung der Mitte Reisezeit 200. Ein einzelner Wechsel kostet dann 220."}
+
+::: notes
+Eigenes normiertes Beispiel nach Braess. x/y sind Personenzahlen auf den jeweiligen Kanten, zugleich Modellzeiteinheiten. Ohne Mitte teilen sich 100 Personen auf zwei Routen, je 50+120=170. Mit kostenloser Mitte ist die gemeinsame Wahl Start–Oben–Unten–Ziel ein Gleichgewicht: Zeit 100+100=200; ein einzelner Wechsel auf außen kostet 100+120=220. Keine Begründung beliebiger realer Sperrungen. Quelle: Braess, Nagurney und Wakolbinger 2005, https://homepage.rub.de/Dietrich.Braess/Paradox-BNW.pdf. Das Bibliotheksmodell verwendet Heuristiken; Verlauf und rechnerisches Gleichgewicht getrennt besprechen.
+:::
+
+## Wie kommt eine Verkehrsmittelwahl zustande? {.grafik}
+
+![](../images/entscheidung.svg){fig-alt="Erwartete Kosten und individuelle Voraussetzungen führen zu einer Wahl; die Anteile der gewählten Personenwege bilden den Modal Split."}
+
+::: notes
+Nutzen ist nicht identisch mit Geschwindigkeit. Zeit, Geld und Komfort brauchen eine begründete Gewichtung. Verfügbarkeit und individuelle Voraussetzungen begrenzen Alternativen. Probabilistische Wahlmodelle und begrenzte Rationalität sind mögliche nächste Modellstufen. Quelle: Kenneth Train, Discrete Choice Methods with Simulation, https://eml.berkeley.edu/books/choice2.html.
+:::
+
+## Was meint Modal Split? {.grafik}
+
+![](../images/modal-split.svg){fig-alt="45 allein besetzte Pkw und ein Bus mit 45 Personen ergeben je 50 Prozent der Personenwege, aber 97,8 Prozent Pkw unter den Fahrzeugen."}
+
+::: notes
+Immer die Bezugsmenge nennen. Die hier querenden Fußpersonen haben andere Start- und Zielpunkte und werden gesondert betrachtet. Ein anderer Ankunftsanteil ist noch kein Wechsel der Verkehrsmittelwahl.
+:::
+
+## Was heißt 50 % weniger Autos? {.grafik}
+
+![](../images/50-prozent.svg){fig-alt="40 auf 20 Pkw-Wege bei 100 Personenwegen: 50 Prozent weniger, aber 20 Prozentpunkte Unterschied."}
+
+## Zufrieden bleiben – unzufrieden Alternativen prüfen
+
+Jede Person hat einen **eigenen Anspruch** an die Reisezeit.
+
+**Positiv:** Der Anspruch wird erfüllt. **Negativ:** Er wird verfehlt.
+
+In der Lernstufe verändern Erfahrungen die Erinnerung an das Verkehrsmittel. Zufriedene bleiben überwiegend; Unzufriedene vergleichen Alternativen. Ein kleiner Teil erkundet andere Möglichkeiten.
+
+**Schelling-artige Schwellenregel:** Viele einzelne Entscheidungen verändern die Bedingungen aller.
+
+## MoVe 35 als Frage an einen Straßenquerschnitt {.grafik}
+
+![](../images/massnahme.svg){fig-alt="A: zwei Mischspuren. B: Eine davon wird Bus und Rad vorbehalten. Furt und Parkziel bleiben in beiden Fällen vorhanden."}
+
+::: notes
+Die zweite Spur ist eine tatsächlich befahrbare Spur. Im Maßnahmenfall dürfen Pkw dort nicht mehr einfahren. Busse dürfen Räder nicht überspringen. Kein zusätzlich geschaffener Straßenraum. Die Wirkung kann bei viel Radverkehr anders ausfallen. C1.4 im Endbericht beschreibt Busspuren, Busschleusen, Signalvorrang und Pförtnerung; der gezeichnete Querschnitt ist eine gesetzte Variante, kein verorteter Bauplan.
+:::
+
+## Vier Verkehrsarten, unterschiedliche Regeln
+
+| Agent / Fahrzeug | Handlungsregel im ersten Modell |
+|---|---|
+| Pkw | Fährt, sucht einen Stellplatz, stellt ab; die Person geht weiter. |
+| Bus | Befördert Menschen zur Haltestelle; danach folgt der Fußweg. |
+| Rad | Nutzt auch eigene Verbindungen, entlastet den Motorverkehr; Abstellen und Weitergehen. |
+| Fuß | Geht über Gehwege, wählt Verbindungen; wartet nur bei tatsächlichen Engpässen. |
+
+**Die Regel eines Akteurs verändert die Möglichkeiten anderer.**
+
+## Der Parkplatz ist nicht das Ziel {.grafik}
+
+![](../images/wegeketten.svg){fig-alt="Eine Person kann auf einem Weg mehrere Etappen und Verkehrsmittel benutzen; Ankunft erst am Gebäude."}
+
+## Wohin mit den Autos nach der Fahrt? {.grafik}
+
+![](../images/wirkungen.svg){fig-alt="Belegter Parkraum blockiert weitere Ankünfte und kann bis auf die Fahrbahn zurückstauen."}
+
+::: notes
+Pkw wechseln zwischen nahen und ferneren Suchbereichen. Nach dem Abstellen gehen ihre Insassen weiter. Parkende Fahrzeuge bleiben dabei sichtbar; die Person ist noch nicht angekommen. Räder brauchen ebenfalls Abstellfläche; querende Fußpersonen keinen Fahrzeugstellplatz. Flächenwerte sind Lehrannahmen ohne Zufahrten.
+:::
+
+## Womit vergleichen wir die tatsächliche Reisezeit?
+
+Wegebeziehungen unterscheiden und eine unbehinderte Referenzfahrt berechnen.
+
+**Mehrzeit = tatsächliche Reisezeit − Referenz derselben Route**
+
+Gleicher Weg, gleiche Geschwindigkeit, gleiche Signale. Unsere Referenz ist eine Rechnung ohne zusätzliche Fahrzeuge im Straßenraum.
+
+Ein frei gewichteter „Frustrationsscore“ wird nicht als gemessener Komfort übernommen.
+
+## Zwei Zeitebenen auseinanderhalten {.grafik}
+
+![](../images/zeitschleifen.svg){fig-alt="Die aktive Tickschleife zeigt Nachfrage, Bewegung und Ankunft; die spätere Tagesschleife führt von Erfahrung über Erinnerung zur neuen Wahl."}
+
+## Erst vermuten, dann A und B vergleichen
+
+**Erwartung:** Wer gewinnt Zeit, wer verliert Zeit oder Platz?
+
+**Gegenbefund:** Wann hilft die Bus-/Radspur wenig oder gar nicht?
+
+Gleiche Nachfrage, gleicher Bustakt, gleiche Stellplätze. Nur die **Spurwidmung** ändern.
+
+[Teil 2: Stufenmodell und Arbeitsauftrag](../pages/verkehr-modell.qmd)
+
+## Was ist ein Ergebnis – und was bleibt offen?
+
+- Reisezeiten je Verkehrsmittel und Fußwartezeit vergleichen.
+- Rückstau vor dem Netz und belegten Abstellraum beobachten.
+- Vollständige A/B-Läufe vergleichen; frühe Mittelwerte können täuschen.
+
+**Stufe 1:** vorgegebene Anteile. **Stufe 3:** Modal Split verändert sich durch Lernen.
+
+**Prüfen:** Werden 50 % weniger Pkw-Wege erreicht? Steigt zugleich die Zahl positiver Erfahrungen?
+
+::: {.klein}
+Bearbeitbare Grafiken und Modellannahmen: [Inhaltsseite Block 3](../pages/verkehr-einstieg.qmd).
+:::
+
+## Lernen ist noch kein Gleichgewichtsbeweis
+
+**Vorhanden:** Menschen erinnern eigene Reisezeiten, erleben positive oder negative Erfahrungen und wählen am nächsten Tag neu.
+
+**Nächster Entwurf:** Sie erwarten, wie viele andere welche Alternative nutzen, und prüfen die Kosten eines eigenen Wechsels.
+
+Ein ruhiger Modal-Split-Plot beweist weder Nash-Gleichgewicht noch Gesamtoptimum.
+
+::: {.klein}
+[Ausblick in Teil 2](../pages/verkehr-modell.qmd#strategischer-ausblick) · [Literatur mit Leseaufträgen](../pages/verkehr-einstieg.qmd#literatur)
+:::
+
+
+## MoVe 35: Mit Quellen und Annahmen argumentieren
+
+- **Quelle:** Planersocietät, Endbericht Juni 2023, Abschnitt 5.3.1 und C1.4.
+- **Lehrannahmen:** Zielquote, knappe Querung, Radtempo am Anstieg, Stellplatzdauer.
+- **Prüfauftrag:** Wo wäre die Maßnahme räumlich möglich? Welche Wege werden langsamer, welche zuverlässiger?
+
+Die Abstimmung 2024 betraf das Halbierungsziel für den Pkw-Verkehr. Sie erklärt keine individuellen Verkehrsmittelentscheidungen.
+
+::: {.klein}
+[Kartenband C1.4, PDF-Seite 8](../scripts/kartenband_move_35.pdf#page=8) · [MoVe-35-Endbericht](https://rim.ekom21.de/lahntal/sdnetrim/UGhVM0hpd2NXNFdFcExjZSZy0g7C98OukMu5O3CtDTnJPzliQvABntq2OAesnO3C/23_06_15_move35_endbericht.pdf) · [Abstimmungsfrage](https://www.uni-marburg.de/de/aktuelles/news/2024/deine-stimme-zaehlt-am-sonntag-waehlen-gehen)
+:::

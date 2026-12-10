@@ -40,7 +40,7 @@ Der Vergleich von Luftbild und LST ist zunächst **eine datenbasierte Analyse un
 
 **Modellwerkzeug: NetLogo.** Mit einem einfachen agentenbasierten Verkehrsmodell untersuchen wir, wie lokale Regeln und Interaktionen zu Verkehrsfluss, Stau oder anderen kollektiven Mustern führen können. Wir verändern Modellparameter, vergleichen Simulationsergebnisse und fragen, welche Aspekte realen Verkehrs das Modell abbildet – und welche nicht.
 
-Auch dieser Block nutzt die im Stadtklima-Beispiel erarbeitete Vorgehensweise. Konkrete Materialien und Aufgaben werden ergänzt.
+**MoVe 35 bildet den Rahmen:** [Verkehr – Entscheidung und Straßenraum](blocks/03-verkehr/pages/verkehr-einstieg.qmd) oder die [Einführung als Folien](blocks/03-verkehr/slides/verkehr-einstieg.qmd). Der Lernweg führt vom selbst entstehenden Stau über Spurwechsel und das Braess-Paradoxon zum Marburger Stufenmodell. Entscheidungstheorie und Spieltheorie erklären unterschiedliche Seiten der Wahl; [Literatur mit Leseaufträgen](blocks/03-verkehr/pages/verkehr-einstieg.qmd#literatur) begleitet die Versuche. Das eigene Lehrnetz verbindet Talraum, knappe Querung und getrennte Ziele Kernstadt/Lahnberge. Teil 2 untersucht feste Anteile, Straßenraumänderung und persönliches Lernen. Vollständige Wegeketten mit Parkplatzsuche und Fußetappen, 50 % weniger Pkw-Wege und positive wie negative Erfahrungen stehen im Mittelpunkt. Eine explizit strategische Marburg-Regel ist als weiterer Ausbau skizziert.
 
 ## Gemeinsamer Arbeitsgang
 

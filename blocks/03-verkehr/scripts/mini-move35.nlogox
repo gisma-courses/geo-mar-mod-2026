@@ -1,0 +1,616 @@
+netlogo
+globals [
+  ;; System-Zähler & Kosten-Metriken
+  total-person-delay      ;; Ökonomisch: Verlorene Personen-Minuten (Kfz=1.1, Bus=45, Rad=1)
+  total-stop-go-events    ;; Ökologisch: Brems-/Beschleunigungszyklen im engen Talraum
+  total-near-misses       ;; Sicherheit: Konflikte Kfz <-> Rad/Fuß
+  occupied-parking        ;; Aktuell belegte Stellplätze im Zielraum
+  
+  ;; Erinnerte Reisezeiten für die Modal-Choice-Entscheidung im Außenstadtteil
+  avg-car-time
+  avg-bus-time
+  avg-bike-time
+  
+  ;; Statistik für Plots
+  share-car
+  share-bus
+  share-bike
+]
+
+breed [ commuters commuter ]   ;; Pendler:innen (wechseln Verkehrsmittel)
+breed [ buses bus ]            ;; Linienbusse (fester Takt, hohe Kapazität)
+breed [ pedestrians ped ]      ;; Querender Fußverkehr im Tal-Loop
+
+turtles-own [
+  mode                         ;; "car", "bus", "bike"
+  speed
+  trip-time
+  wait-time
+  in-loop?
+  has-parked?
+  stress
+]
+
+patches-own [
+  zone                         ;; "suburb", "bottleneck", "loop", "buslane", "target", "crosswalk", "bg"
+]
+
+;; ============================================================================
+;; SETUP
+;; ============================================================================
+
+to setup
+  clear-all
+  set-default-shape commuters "arrow"
+  set-default-shape buses "square"
+  set-default-shape pedestrians "person"
+  
+  ;; Initiale erlebte Reisezeiten (Start-Annahme: Auto wirkt subjektiv schneller)
+  set avg-car-time 25
+  set avg-bus-time 32
+  set avg-bike-time 30
+  
+  build-topology
+  spawn-commuters
+  spawn-pedestrians
+  update-metrics
+  reset-ticks
+end
+
+to build-topology
+  ask patches [
+    set zone "bg"
+    set pcolor 4
+  ]
+  
+  ;; 1. Außenstadtteil (Michelbach, links: pxcor -16 bis -11)
+  ask patches with [ pxcor >= -16 and pxcor <= -11 and abs pycor <= 6 ] [
+    set zone "suburb"
+    set pcolor 53
+  ]
+  
+  ;; 2. Nadelöhr / Zulauf (Marbach -> Ketzerbach: pxcor -10 bis -4, pycor 0)
+  ask patches with [ pxcor >= -10 and pxcor <= -4 and pycor = 0 ] [
+    set zone "bottleneck"
+    set pcolor 8
+  ]
+  
+  ;; 3. Der 1960er-Tal-Loop (Zwangs-Schleife für MIV: pxcor -3 bis 5, pycor 0 bis -6)
+  ask patches with [ pxcor >= -3 and pxcor <= 5 and (pycor = 0 or pycor = -6) ] [
+    set zone "loop"
+    set pcolor 13
+  ]
+  ask patches with [ (pxcor = -3 or pxcor = 5) and pycor < 0 and pycor > -6 ] [
+    set zone "loop"
+    set pcolor 13
+  ]
+  
+  ;; 4. Bus-/Rad-Vorrangspur (Direktverbindung durch den Loop bei y = 0)
+  ask patches with [ pxcor >= -3 and pxcor <= 5 and pycor = 0 ] [
+    ifelse bus-vorrang? [
+      set zone "buslane"
+      set pcolor 44
+    ] [
+      set zone "loop"
+      set pcolor 13
+    ]
+  ]
+  
+  ;; 5. Querung für Fußverkehr im Tal (Biegenstraße / Elisabethkirche)
+  ask patches with [ pxcor = 1 and pycor = 0 ] [
+    set zone "crosswalk"
+    set pcolor 9.9
+  ]
+  
+  ;; 6. Aufstieg & Zielraum (Lahnberge / Kernstadt: pxcor 6 bis 16)
+  ask patches with [ pxcor >= 6 and pxcor <= 10 and pycor = 0 ] [
+    set zone "bottleneck"
+    set pcolor 8
+  ]
+  ask patches with [ pxcor >= 11 and pxcor <= 16 and abs pycor <= 6 ] [
+    set zone "target"
+    set pcolor 103
+  ]
+end
+
+to spawn-commuters
+  create-commuters anzahl-pendler [
+    set mode one-of ["car" "car" "bus" "bike"]
+    reset-commuter-to-suburb
+  ]
+end
+
+to reset-commuter-to-suburb
+  move-to one-of patches with [ zone = "suburb" ]
+  set heading 90
+  set trip-time 0
+  set wait-time 0
+  set in-loop? false
+  set has-parked? false
+  set stress 0
+  
+  decide-mode
+  
+  ifelse mode = "car" [
+    set shape "arrow"
+    set color red
+    set size 1.0
+    set speed 1.0
+  ] [
+    ifelse mode = "bike" [
+      set shape "circle"
+      set color cyan
+      set size 0.85
+      set speed 0.65
+    ] [
+      set shape "person"
+      set color yellow
+      set size 0.8
+      set speed 0
+    ]
+  ]
+end
+
+to spawn-pedestrians
+  create-pedestrians 12 [
+    setxy 1 (random 11 - 5)
+    set heading one-of [0 180]
+    set color white
+    set size 0.8
+  ]
+end
+
+;; ============================================================================
+;; HAUPTSCHLEIFE (GO)
+;; ============================================================================
+
+to go
+  ask patches with [ pxcor >= -3 and pxcor <= 5 and pycor = 0 ] [
+    ifelse bus-vorrang? [
+      set zone "buslane"
+      set pcolor 44
+    ] [
+      set zone "loop"
+      set pcolor 13
+    ]
+  ]
+  
+  if ticks mod bus-takt = 0 [
+    spawn-bus
+  ]
+  
+  move-pedestrians
+  move-buses
+  move-commuters
+  student-policy-hook
+  update-metrics
+  tick
+end
+
+;; ============================================================================
+;; VERHALTENS- & INTERAKTIONSREGELN
+;; ============================================================================
+
+to decide-mode
+  let perceived-car avg-car-time - gewohnheits-bonus-pkw
+  let perceived-bus avg-bus-time
+  let perceived-bike avg-bike-time + (stress * 2)
+  
+  if random-float 1.0 < 0.30 [
+    ifelse perceived-bus <= perceived-car and perceived-bus <= perceived-bike [
+      set mode "bus"
+    ] [
+      ifelse perceived-bike < perceived-car [
+        set mode "bike"
+      ] [
+        set mode "car"
+      ]
+    ]
+  ]
+end
+
+to spawn-bus
+  let waiting-pax commuters with [ mode = "bus" and zone = "suburb" ]
+  if any? waiting-pax [
+    create-buses 1 [
+      setxy -11 0
+      set heading 90
+      set color yellow
+      set size 1.5
+      set speed 0.85
+      set trip-time 0
+      let boarding up-to-n-of 45 waiting-pax
+      ask boarding [ hide-turtle ]
+    ]
+  ]
+end
+
+to move-buses
+  ask buses [
+    set trip-time trip-time + 1
+    let ahead patch-ahead 1
+    
+    let blocked? false
+    if ahead != nobody [
+      if any? pedestrians-on ahead [ set blocked? true ]
+      if not bus-vorrang? and any? commuters-on ahead with [ mode = "car" ] [
+        set blocked? true
+      ]
+      if any? buses-on ahead [ set blocked? true ]
+    ]
+    
+    ifelse blocked? [
+      set total-person-delay total-person-delay + 45
+      set total-stop-go-events total-stop-go-events + 1
+    ] [
+      fd speed
+    ]
+    
+    if pxcor >= 11 [
+      set avg-bus-time (0.8 * avg-bus-time) + (0.2 * trip-time)
+      ask n-of (min list 45 count commuters with [ mode = "bus" and hidden? ]) commuters with [ mode = "bus" and hidden? ] [
+        show-turtle
+        reset-commuter-to-suburb
+      ]
+      die
+    ]
+  ]
+end
+
+to move-commuters
+  ask commuters with [ not hidden? and mode != "bus" ] [
+    set trip-time trip-time + 1
+    
+    if zone = "suburb" [
+      set heading towards patch -10 0
+      fd speed
+      stop
+    ]
+    
+    navigate-loop
+    
+    let ahead patch-ahead 1
+    let blocked? false
+    if ahead != nobody [
+      if any? pedestrians-on ahead [ set blocked? true ]
+      if any? buses-on ahead [ set blocked? true ]
+      
+      if mode = "car" [
+        if any? commuters-on ahead with [ mode = "car" ] [ set blocked? true ]
+        if any? commuters-on ahead with [ mode = "bike" ] [
+          set total-near-misses total-near-misses + 1
+          ask commuters-on ahead with [ mode = "bike" ] [
+            set stress stress + 1
+          ]
+          if bus-vorrang? [ set blocked? true ]
+        ]
+      ]
+      
+      if mode = "bike" [
+        if any? commuters-on ahead with [ mode = "car" or mode = "bike" ] [ set blocked? true ]
+      ]
+    ]
+    
+    ifelse blocked? [
+      set wait-time wait-time + 1
+      ifelse mode = "car" [
+        set total-person-delay total-person-delay + 1.1
+        set total-stop-go-events total-stop-go-events + 1
+      ] [
+        set total-person-delay total-person-delay + 1.0
+      ]
+    ] [
+      fd speed
+    ]
+    
+    if pxcor >= 11 [
+      handle-arrival
+    ]
+  ]
+end
+
+to navigate-loop
+  if mode = "car" [
+    if pxcor = -3 and pycor = 0 [ set heading 180 ]
+    if pxcor = -3 and pycor = -6 [ set heading 90 ]
+    if pxcor = 5 and pycor = -6 [ set heading 0 ]
+    if pxcor = 5 and pycor = 0 [ set heading 90 ]
+  ]
+  if mode = "bike" [
+    set heading 90
+  ]
+end
+
+to handle-arrival
+  ifelse mode = "car" [
+    ifelse occupied-parking < stellplaetze-ziel [
+      set occupied-parking occupied-parking + 1
+      set avg-car-time (0.8 * avg-car-time) + (0.2 * trip-time)
+      set occupied-parking max list 0 (occupied-parking - 1)
+      reset-commuter-to-suburb
+    ] [
+      set trip-time trip-time + 15
+      set total-person-delay total-person-delay + (15 * 1.1)
+      set total-stop-go-events total-stop-go-events + 5
+      set avg-car-time (0.8 * avg-car-time) + (0.2 * trip-time)
+      reset-commuter-to-suburb
+    ]
+  ] [
+    set avg-bike-time (0.8 * avg-bike-time) + (0.2 * trip-time)
+    reset-commuter-to-suburb
+  ]
+end
+
+to move-pedestrians
+  ask pedestrians [
+    fd 0.4
+    if pycor > 5 [ set heading 180 ]
+    if pycor < -5 [ set heading 0 ]
+  ]
+end
+
+;; ============================================================================
+;; TODO FÜR STUDIERENDE (Sitzung 2: Eigene Regeln & Hypothesen)
+;; ============================================================================
+
+to student-policy-hook
+  ;; HIER EIGENE REGELN IMPLEMENTIEREN
+end
+
+to update-metrics
+  let total count commuters
+  if total > 0 [
+    set share-car (count commuters with [ mode = "car" ] / total) * 100
+    set share-bus (count commuters with [ mode = "bus" ] / total) * 100
+    set share-bike (count commuters with [ mode = "bike" ] / total) * 100
+  ]
+end
+@#$#@#$#@
+GRAPHICS-WINDOW
+210
+10
+650
+320
+-1
+-1
+12.0
+1
+10
+1
+1
+1
+0
+1
+1
+1
+-16
+16
+-8
+8
+0
+0
+1
+ticks
+30.0
+
+BUTTON
+10
+10
+95
+43
+Setup
+setup
+NIL
+1
+T
+OBSERVER
+NIL
+NIL
+NIL
+NIL
+1
+
+BUTTON
+105
+10
+195
+43
+Go
+go
+T
+1
+T
+OBSERVER
+NIL
+NIL
+NIL
+NIL
+1
+
+SWITCH
+10
+55
+195
+88
+bus-vorrang?
+bus-vorrang?
+0
+1
+-1000
+
+SLIDER
+10
+98
+195
+131
+anzahl-pendler
+anzahl-pendler
+20
+200
+100
+10
+1
+NIL
+HORIZONTAL
+
+SLIDER
+10
+141
+195
+174
+bus-takt
+bus-takt
+5
+40
+15
+5
+1
+Ticks
+HORIZONTAL
+
+SLIDER
+10
+184
+195
+217
+stellplaetze-ziel
+stellplaetze-ziel
+10
+100
+60
+5
+1
+Plätze
+HORIZONTAL
+
+SLIDER
+10
+227
+195
+260
+gewohnheits-bonus-pkw
+gewohnheits-bonus-pkw
+0
+20
+8
+1
+1
+Min
+HORIZONTAL
+
+MONITOR
+10
+275
+100
+320
+Pkw %
+share-car
+1
+1
+11
+
+MONITOR
+105
+275
+195
+320
+ÖPNV %
+share-bus
+1
+1
+11
+MONITOR
+210
+330
+350
+375
+Personen-Verlustzeit
+total-person-delay
+0
+1
+11
+MONITOR
+360
+330
+500
+375
+Stop-and-Go (Öko)
+total-stop-go-events
+0
+1
+11
+MONITOR
+510
+330
+650
+375
+Konflikte (Near-Miss)
+total-near-misses
+0
+1
+11
+PLOT
+665
+10
+960
+185
+Modal Split (%)
+Zeit (Ticks)
+Anteil (%)
+0.0
+100.0
+0.0
+100.0
+true
+true
+"" ""
+PENS
+"Pkw" 1.0 0 -2674135 true "" "plot share-car"
+"ÖPNV" 1.0 0 -1384006 true "" "plot share-bus"
+"Rad" 1.0 0 -11221820 true "" "plot share-bike"
+PLOT
+665
+195
+960
+375
+Erlebte Reisezeit (Min)
+Zeit (Ticks)
+Minuten
+0.0
+100.0
+0.0
+60.0
+true
+true
+"" ""
+PENS
+"Pkw" 1.0 0 -2674135 true "" "plot avg-car-time"
+"ÖPNV" 1.0 0 -1384006 true "" "plot avg-bus-time"
+"Rad" 1.0 0 -11221820 true "" "plot avg-bike-time"
+@#$#@#$#@
+Modellbeschreibung: Marburg MoVe 35 (Außenstadtteil - Tal-Loop - Lahnberge)
+@#$#@#$#@
+default
+true
+0
+Polygon -7500403 true true 150 5 40 250 150 205 260 250
+@#$#@#$#@
+NetLogo 6.4.0
+@#$#@#$#@
+@#$#@#$#@
+@#$#@#$#@
+@#$#@#$#@
+@#$#@#$#@
+default
+0.0
+-0.2 0 0.0 1.0
+0.0 1 1.0 0.0
+0.2 0 0.0 1.0
+link direction
+true
+0
+Line -7500403 true 150 150 90 180
+Line -7500403 true 150 150 210 180
+@#$#@#$#@
+0
+@#$#@#$#@

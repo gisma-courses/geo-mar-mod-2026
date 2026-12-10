@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Block 3 · Teil 2: Ein Modell in Stufen – Marburg modellieren</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../blocks/03-verkehr/slides/verkehr-einstieg.html" rel="next">
+<link href="../../../blocks/03-verkehr/pages/verkehr-einstieg.html" rel="prev">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-597958c53c93a607afca12fd375c57ed.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-7ac2f9da8c2617a4fdd15004b4601015.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-597958c53c93a607afca12fd375c57ed.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-c5ca5c32b214fe74a527b2ba75d794cd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-0edd2e978850e7d69a67fc7c8ff016b3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-c5ca5c32b214fe74a527b2ba75d794cd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "Keine Treffer",
+    "search-matching-documents-text": "Treffer",
+    "search-copy-link-title": "Link in die Suche kopieren",
+    "search-hide-matches-text": "Zusätzliche Treffer verbergen",
+    "search-more-match-text": "weitere Treffer in diesem Dokument",
+    "search-more-matches-text": "weitere Treffer in diesem Dokument",
+    "search-clear-button-title": "Zurücksetzen",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Abbrechen",
+    "search-submit-button-title": "Abschicken",
+    "search-label": "Suchen"
+  }
+}</script>
+<style>
+#title-block-header .quarto-title-banner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 2560px;
+  height: 196px;
+  max-height: 196px;
+  margin-inline: auto;
+  padding: 22px 26px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+</style>
+<style>main.content { min-width:0; } main.content table { display:block; overflow-x:auto; max-width:100%; } .verkehr-grafik { overflow-x:auto; max-width:100%; min-width:0; } .verkehr-grafik img { min-width:640px; width:100%; } .verkehr-tabelle {overflow-x:auto;}</style>
+
+
+<link rel="stylesheet" href="../../../css/styles.css">
+<meta property="og:title" content="Block 3 · Teil 2: Ein Modell in Stufen – Marburg modellieren">
+<meta property="og:description" content="Straßenraum, Modal Split, Lernen und positive oder negative Erfahrungen">
+<meta property="og:image" content="https://gisma-courses.github.io/geo-mar-mod-2026/blocks/03-verkehr/images/massnahme.svg">
+<meta property="og:site_name" content="Marburg modellieren">
+<meta property="og:image:alt" content="A und B unterscheiden sich in der tatsächlichen Widmung eines Streifens, nicht in einem abstrakten Busbonus.">
+<meta name="twitter:title" content="Block 3 · Teil 2: Ein Modell in Stufen – Marburg modellieren">
+<meta name="twitter:description" content="Straßenraum, Modal Split, Lernen und positive oder negative Erfahrungen">
+<meta name="twitter:image" content="https://gisma-courses.github.io/geo-mar-mod-2026/blocks/03-verkehr/images/massnahme.svg">
+<meta name="twitter:creator" content="@gisma">
+<meta name="twitter:image:alt" content="A und B unterscheiden sich in der tatsächlichen Widmung eines Streifens, nicht in einem abstrakten Busbonus.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+          <h1 class="quarto-secondary-nav-title">Block 3 · Teil 2: Ein Modell in Stufen</h1>
+        </a>     
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../../">Marburg modellieren</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Dunkelmodus umschalten"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Kursüberblick</span></a>
+  </div>
+</li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">1. Stadtklima</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../blocks/01-stadtklima/pages/stadtwaerme-einstieg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Einstieg und Arbeitsauftrag</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../blocks/01-stadtklima/pages/modellierung_luftbild_lst.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Modellkonzept: Oberfläche, Umwelt, Mensch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../blocks/01-stadtklima/pages/exkurs_stationen.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Modellkritik: UTCI und PET</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../blocks/01-stadtklima/pages/ws/ws-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Worksheet: Thermische Entlastung</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../blocks/01-stadtklima/pages/hotspot-zu-palm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Abschluss: Vom Hotspot zur Maßnahme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Werkzeugreferenzen</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../blocks/01-stadtklima/pages/qgis-howto-stadtwaerme-marburg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">QGIS: Luftbild und LST</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../blocks/01-stadtklima/pages/r-werkzeuge.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">R: Zeitreihen und Regionen</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">2. Starkniederschlag</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../blocks/02-starkniederschlag/pages/starkregen-einstieg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Einstieg und Arbeitsauftrag</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../blocks/02-starkniederschlag/pages/itzi-start.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Modell starten: Itzï oder HEC-RAS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../blocks/02-starkniederschlag/pages/starkregen-auswertung.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ergebnisse: Südviertel auswerten</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../blocks/02-starkniederschlag/pages/starkregen-reader.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Modellkonzept: Wasser im Stadtraum</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../blocks/02-starkniederschlag/pages/itzi-workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Modellwahl und Rechenablauf</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../blocks/02-starkniederschlag/pages/suedviertel-1m.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Südviertel: 1 m und 5 m vergleichen</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../blocks/02-starkniederschlag/pages/muehlkanal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mühlkanal: Gewässer und Durchlässe</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Werkzeugreferenzen</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../blocks/02-starkniederschlag/pages/starkregen-daten.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Daten beschaffen und vorbereiten</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../blocks/02-starkniederschlag/pages/itzi-setup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Itzï und GRASS einrichten</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">3. Verkehr</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../blocks/03-verkehr/pages/verkehr-einstieg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Teil 1: MoVe 35 und Mindesttheorie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../blocks/03-verkehr/pages/verkehr-modell.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Teil 2: Straßenraum, Lernen und Zielprüfung</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../blocks/03-verkehr/slides/verkehr-einstieg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Einführung als Folien</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Inhalt</h2>
+   
+  <ul class="collapse">
+  <li><a href="#voruebungen" id="toc-voruebungen" class="nav-link active" data-scroll-target="#voruebungen">Vorübungen: drei Mechanismen auseinanderhalten</a></li>
+  <li><a href="#ziele-des-versuchs" id="toc-ziele-des-versuchs" class="nav-link" data-scroll-target="#ziele-des-versuchs">Ziele des Versuchs</a></li>
+  <li><a href="#stufe-1-feste-wahl-verkehrsablauf-verstehen" id="toc-stufe-1-feste-wahl-verkehrsablauf-verstehen" class="nav-link" data-scroll-target="#stufe-1-feste-wahl-verkehrsablauf-verstehen">Stufe 1: feste Wahl, Verkehrsablauf verstehen</a></li>
+  <li><a href="#stufe-2-die-straßenraummaßnahme-isolieren" id="toc-stufe-2-die-straßenraummaßnahme-isolieren" class="nav-link" data-scroll-target="#stufe-2-die-straßenraummaßnahme-isolieren">Stufe 2: die Straßenraummaßnahme isolieren</a></li>
+  <li><a href="#stufe-3-dieselben-personen-lernen-zwischen-tagen" id="toc-stufe-3-dieselben-personen-lernen-zwischen-tagen" class="nav-link" data-scroll-target="#stufe-3-dieselben-personen-lernen-zwischen-tagen">Stufe 3: dieselben Personen lernen zwischen Tagen</a></li>
+  <li><a href="#weniger-pkw-und-mehr-zufriedenheit" id="toc-weniger-pkw-und-mehr-zufriedenheit" class="nav-link" data-scroll-target="#weniger-pkw-und-mehr-zufriedenheit">50 % weniger Pkw – und mehr Zufriedenheit?</a></li>
+  <li><a href="#begriffe-weglängen-und-maßstab" id="toc-begriffe-weglängen-und-maßstab" class="nav-link" data-scroll-target="#begriffe-weglängen-und-maßstab">Begriffe, Weglängen und Maßstab</a></li>
+  <li><a href="#strategischer-ausblick" id="toc-strategischer-ausblick" class="nav-link" data-scroll-target="#strategischer-ausblick">Stufe 4 entwerfen: Erwartungen über die anderen</a></li>
+  <li><a href="#modellkritik-ist-teil-des-versuchs" id="toc-modellkritik-ist-teil-des-versuchs" class="nav-link" data-scroll-target="#modellkritik-ist-teil-des-versuchs">Modellkritik ist Teil des Versuchs</a></li>
+  </ul>
+<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/gisma-courses/geo-mar-mod-2026/edit/main/blocks/03-verkehr/pages/verkehr-modell.qmd" class="toc-action"><i class="bi bi-github"></i>Seite editieren</a></li><li><a href="https://github.com/gisma-courses/geo-mar-mod-2026/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title d-none d-lg-block">Block 3 · Teil 2: Ein Modell in Stufen</h1>
+<p class="subtitle lead">Straßenraum, Modal Split, Lernen und positive oder negative Erfahrungen</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="../../../blocks/03-verkehr/pages/verkehr-einstieg.html">Teil 1: Motivation und Mindesttheorie</a> · <a href="../../../blocks/03-verkehr/slides/verkehr-einstieg.html">Einführungsfolien</a></p>
+<section id="voruebungen" class="level2">
+<h2 class="anchored" data-anchor-id="voruebungen">Vorübungen: drei Mechanismen auseinanderhalten</h2>
+<p>Die <a href="../../../blocks/03-verkehr/pages/verkehr-einstieg.html#lernweg">Skizze des Lernwegs</a> und das <a href="../../../blocks/03-verkehr/pages/verkehr-einstieg.html#spieltheorie">Minimum Spieltheorie</a> gehören vor den großen Marburg-Versuch. Alle drei Bibliotheksmodelle sind auf ihren Beschreibungsseiten über <strong>Try running it in NetLogo Web</strong> erreichbar.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Versuch</th>
+<th>Eine Bedingung ändern</th>
+<th>Beobachtung festhalten</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong><a href="https://ccl.northwestern.edu/netlogo/models/TrafficBasic">Traffic Basic</a></strong></td>
+<td>Erst nur die Zahl der Fahrzeuge, danach in einem getrennten Vergleich das Bremsverhalten ändern.</td>
+<td>Wann entstehen Stauwellen? Geschwindigkeit eines einzelnen Pkw und gemeinsame Bewegung unterscheiden. Es gibt hier weder Modal Shift noch eine strategische Routenwahl.</td>
+</tr>
+<tr class="even">
+<td><strong><a href="https://ccl.northwestern.edu/netlogo/models/Traffic2Lanes">Traffic 2 Lanes</a></strong> · kurze Brücke</td>
+<td>Gleiche Dichte und Beschleunigungswerte, unterschiedliche <code>MAX-PATIENCE</code>. Mehrere Läufe vergleichen.</td>
+<td>Hilft eine niedrigere Geduld dem ausgewählten Pkw und dem Mittel aller Pkw gleichermaßen? Ein Spurwechsel ist eine lokale Regel; daraus folgt noch keine beste Antwort im spieltheoretischen Sinn.</td>
+</tr>
+<tr class="odd">
+<td><strong><a href="https://ccl.northwestern.edu/netlogo/models/BraessParadox">Braess Paradox</a></strong></td>
+<td>Zuerst bei gleicher Nachfrage und Wahlheuristik nur die mittlere Verbindung öffnen/schließen. Erst danach die Heuristik in einem eigenen Vergleich ändern.</td>
+<td>Gewählte Routen, Reisezeiten und Schwankungen vergleichen. Warum muss der simulierte Lernverlauf nicht sofort beim rechnerischen Gleichgewicht liegen?</td>
+</tr>
+</tbody>
+</table>
+<p>Notieren Sie Eingaben und Wiederholungen. Bei zufälligen Startzuständen reicht ein einzelnes Bild nicht als Wirkungsnachweis. Aus keinem dieser Modelle folgen Aussagen über den Marburger Modal Split; dafür ergänzen wir nun andere Alternativen und vollständige Wegeketten.</p>
+</section>
+<section id="ziele-des-versuchs" class="level2">
+<h2 class="anchored" data-anchor-id="ziele-des-versuchs">Ziele des Versuchs</h2>
+<p>Wir untersuchen <strong>drei verschiedene Größen</strong>: Zahl und Anteil der Pkw-Wege, Reisezeiten und Verteilung positiver/negativer Erfahrungen. Die Straßenraummaßnahme und die persönliche Verhaltensanpassung sind unterschiedliche Eingriffe. Das 50-%-Ziel wird gegen die ursprüngliche Zahl der Pkw-Wege geprüft, nicht täglich neu festgelegt.</p>
+<p><strong><a href="../models/verkehr.html">Modell in einem eigenen Tab öffnen</a></strong> · <a href="../models/verkehr.html" download="verkehr.html">HTML-Datei herunterladen</a></p>
+<p>Das Modell ist auch direkt hier nutzbar. Es benötigt keine NetLogo-Installation und liegt mit seiner Laufzeit als eigenständige HTML-Datei vor.</p>
+<iframe src="../models/verkehr.html" title="MoVe 35: Wegeketten und lernende Verkehrsmittelwahl" width="100%" height="1040" loading="lazy" style="border:1px solid #9aafbd; border-radius:8px;">
+</iframe>
+<p>Zum Bearbeiten: <a href="../scripts/verkehr-stufe1.nlogox">NetLogo-Datei herunterladen</a> und in <a href="https://netlogoweb.org/launch">NetLogo Web</a> über <strong>Upload a Model</strong> öffnen. Die Datei enthält alle Stufen.</p>
+</section>
+<section id="stufe-1-feste-wahl-verkehrsablauf-verstehen" class="level2">
+<h2 class="anchored" data-anchor-id="stufe-1-feste-wahl-verkehrsablauf-verstehen">Stufe 1: feste Wahl, Verkehrsablauf verstehen</h2>
+<p><strong>Lernen ausschalten.</strong> Mit <strong>A: zwei Mischspuren</strong> und <strong>Start / Stopp</strong> einen vollständigen Tag durchführen. Die Personenanteile sind vorgegeben; Pkw ist der Rest nach Bus und Rad. Die 24 zusätzlichen Fußpersonen bilden eine andere Wegebeziehung und werden gesondert ausgewertet. Alle Personen mit Pkw-, Bus- oder Rad-Hauptetappe werden am Ende ebenfalls zu Fußgängern.</p>
+<p>Beobachten Sie die <strong>gesamte Wegekette</strong>. Pkw suchen zwischen nahen und ferneren Stellplätzen. Ein ferner Stellplatz kann das Abstellen ermöglichen, aber den anschließenden Fußweg verlängern. Die Suchbereiche sind endlich; bei Überlastung staut es bis auf die Fahrbahn zurück. Busfahrgäste steigen aus, Radfahrende stellen ab. Erst wenn die Person ihr eigentliches Ziel zu Fuß erreicht, zählt sie als angekommen. Das Fahrzeug bleibt währenddessen abgestellt.</p>
+<p>Die Zusatz-Fußwege führen zunächst über einen schmalen Gehweg und danach entweder über eine Ampelquerung oder eine unabhängige Verbindung. Gewartet wird nur bei belegtem Gehabschnitt oder am tatsächlich gewählten Ampelweg. <strong>Fuß-Zufluss</strong> und <strong>Gehwegplätze</strong> sind veränderbar. Die Anzeige „Zulauf außerhalb“ meint Fahrzeuge vor dem dargestellten Ausschnitt, die erst bei freier Zufahrt einfahren können.</p>
+<p><strong>Erklären:</strong> Wer blockiert wen? Wo liegen Bestand, Zufluss und Abfluss? Warum genügt eine Fahrzeugzählung nicht, um Personenbeförderung zu beurteilen?</p>
+</section>
+<section id="stufe-2-die-straßenraummaßnahme-isolieren" class="level2">
+<h2 class="anchored" data-anchor-id="stufe-2-die-straßenraummaßnahme-isolieren">Stufe 2: die Straßenraummaßnahme isolieren</h2>
+<p>Mit <strong>B: eine Spur für Bus + Rad</strong> dieselben übrigen Eingaben verwenden. Eine der beiden Flächen wird tatsächlich anders gewidmet. Räder können eine eigene Verbindung nutzen und entlasten dann den Motorverkehr. Nur wo Bus und Rad dieselbe Spur nutzen, können unterschiedliche Geschwindigkeiten zu Wartezeiten führen. Die Radverbindung, geringerer Platzbedarf und Pkw-Ersatz sind eigenständige Wirkungen des Radverkehrs. Die A/B-Tabelle bleibt über Setup erhalten.</p>
+<div class="verkehr-grafik">
+<p><img src="../images/massnahme.svg" class="img-fluid" alt="A und B unterscheiden sich in der tatsächlichen Widmung eines Streifens, nicht in einem abstrakten Busbonus."></p>
+</div>
+<div class="verkehr-grafik">
+<p><img src="../images/wirkungen.svg" class="img-fluid" alt="Endliche Fahrbahn und Zielstellplätze erzeugen Rückstau und verlängerte Reisezeiten."></p>
+</div>
+<p><strong>Prüfen:</strong> Welche Wirkung hat allein die Umplanung? Ist die Spurwidmung räumlich denkbar? Was bleibt am gemeinsamen Engpass oder bei vollem Parkziel ungelöst? Halten Sie auch Gegenbefunde fest.</p>
+<div class="verkehr-grafik">
+<p><img src="../images/wegeketten.svg" class="img-fluid" alt="Die Hauptverkehrsmittel führen über Abstell- oder Ausstiegsorte zu letzten Fußabschnitten. Ankunft wird erst am eigentlichen Ziel gezählt."></p>
+</div>
+</section>
+<section id="stufe-3-dieselben-personen-lernen-zwischen-tagen" class="level2">
+<h2 class="anchored" data-anchor-id="stufe-3-dieselben-personen-lernen-zwischen-tagen">Stufe 3: dieselben Personen lernen zwischen Tagen</h2>
+<ol type="1">
+<li><strong>Stufe 3: Lernen ab Setup</strong> einschalten. A oder B als feste Straßenraumvariante starten.</li>
+<li>Einen Tag vollständig bis <strong>Alle Personen am Ziel? = true</strong> durchführen.</li>
+<li><strong>Nächster Tag (Lernen)</strong> anklicken und wieder <strong>Start / Stopp</strong> wählen. Fünf bis zehn Tage beobachten.</li>
+<li>Für den Infrastrukturvergleich dieselbe Serie mit der anderen Straßenraumvariante und denselben Ausgangswerten wiederholen.</li>
+</ol>
+<p>Jeder neue Tag beginnt als Lehrannahme mit leeren Straßen und Stellplätzen: Die Abreise über Nacht wird nicht einzeln simuliert. Alle drei Verkehrsmittel gelten vereinfacht für jede Person als verfügbar.</p>
+<p><strong>Identität und Erinnerung bleiben erhalten.</strong> Jede Person behält ihr Ziel, ihr Zeitbudget und eigene Erwartungen für Pkw, Bus und Rad. Nur die Erfahrung der benutzten Alternative aktualisiert diese Erwartung: <code>0,7 × alt + 0,3 × erlebt</code>. Andere Alternativen werden zunächst mit ihrer freien Reisezeit eingeschätzt. Rotierend erkunden 10 % der Personen eine Alternative, damit auch unbekannte Möglichkeiten ausprobiert werden.</p>
+<p><strong>Positive und negative Emotion sind explizite Modellzustände.</strong> Das individuelle Zeitbudget liegt als Lehrannahme zwischen 110 und 190 Ticks. Innerhalb des Budgets ist die Erfahrung positiv, sonst negativ. Der Affekt zum benutzten Verkehrsmittel ändert sich um ±0,25 innerhalb der Grenzen −1 bis +1.</p>
+<p><strong>Die nächste Wahl:</strong> Zufriedene bleiben überwiegend. Unzufriedene vergleichen erinnerte Kosten aus erwarteter Zeit, Affekt und einem Pkw-Gewohnheitsbonus. Die angesetzten Gewichte – 15 Ticks je Affekteinheit und acht Ticks Pkw-Bonus – sind überprüfbare Verhaltensannahmen. Die Regel kann Umstiege, Rückwechsel und Schwankungen erzeugen.</p>
+<p>Das ist <strong>adaptives Lernen aus eigener Erfahrung</strong>. Die Person schätzt noch nicht ausdrücklich, wie viele andere morgen Pkw oder Bus wählen. Die Wechselwirkungen laufen über den Verkehr und die anschließend erlebten Kosten. Ein stabiler Modal Split allein ist deshalb kein Nachweis eines Nash-Gleichgewichts. <a href="../../../blocks/03-verkehr/pages/verkehr-einstieg.html#spieltheorie">Begriffe und Literatur</a>.</p>
+<div class="verkehr-grafik">
+<p><img src="../images/zeitschleifen.svg" class="img-fluid" alt="Innerhalb eines Tages läuft der Verkehr; in Stufe 3 verbindet die Tagesschleife Erfahrung, Erinnerung und neue Verkehrsmittelwahl."></p>
+</div>
+</section>
+<section id="weniger-pkw-und-mehr-zufriedenheit" class="level2">
+<h2 class="anchored" data-anchor-id="weniger-pkw-und-mehr-zufriedenheit">50 % weniger Pkw – und mehr Zufriedenheit?</h2>
+<p>Die linke Anzeige nennt <strong>Pkw-Wege heute / Basis</strong>, das <strong>50-%-Ziel</strong> und die tatsächliche <strong>Reduktion</strong>. Beispiel mit den Standardeingaben: zunächst 60 Pkw-Wege bei 120 Personenwegen; das Prüfziel sind höchstens 30. Die Gesamtzahl der Personenwege bleibt über die Tage gleich. Eine verfehlte Zielmarke wird nicht durch eine Quote im Code korrigiert.</p>
+<p>Der Plot <strong>Modal Split und 50-Prozent-Ziel</strong> zeigt die täglichen Personenwegeanteile und die feste Zielmarke. Daneben zählt <strong>Positive und negative Erfahrungen</strong> die Personen mit Pkw-, Bus- oder Rad-Hauptetappe, deren Anspruch an den vollständigen modellierten Weg einschließlich Suche und Gehen erfüllt beziehungsweise verfehlt wurde. Die 24 querenden Fußpersonen bleiben als andere Wegebeziehung mit ihrer Wartezeit separat ausgewiesen. Noch nicht abgeschlossene Wege sind keine negativen Erfahrungen. Ein geparktes Fahrzeug mit <code>geht</code> gehört einer Person, die noch zu Fuß unterwegs ist. Erst nach der Zielankunft erscheint deren <code>+</code> oder <code>−</code>.</p>
+<div class="verkehr-tabelle">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Auswerten</th>
+<th>Worauf achten?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pkw-Wege und Anteil je Tag</td>
+<td>Relativer Rückgang gegen die Basis, keine Prozentpunkte verwechseln</td>
+</tr>
+<tr class="even">
+<td>Positiv / negativ</td>
+<td>Weniger Pkw kann mit mehr oder weniger Zufriedenheit einhergehen</td>
+</tr>
+<tr class="odd">
+<td>Reisezeit je Verkehrsmittel</td>
+<td>Innerhalb eines Tages nur bereits Angekommene; vollständig vergleichen</td>
+</tr>
+<tr class="even">
+<td>Mehrzeit gegenüber Referenz</td>
+<td>Gleiche Route, Geschwindigkeit und Signale ohne Verkehr oder Parkplatzmangel</td>
+</tr>
+<tr class="odd">
+<td>Wartende Fahrzeuge und belegter Parkraum</td>
+<td>Verlagerte Belastungen und begrenzte Kapazitäten sichtbar halten</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Anspruch, Erfahrung, Affekt und nachfolgende Wahl sind getrennte Zustände. Die Referenzreisezeit ist eine erklärte Vergleichsbedingung, kein gemessener Komfortwert.</p>
+</section>
+<section id="begriffe-weglängen-und-maßstab" class="level2">
+<h2 class="anchored" data-anchor-id="begriffe-weglängen-und-maßstab">Begriffe, Weglängen und Maßstab</h2>
+<p>Eine „Furt“ ist nur eine Querungsstelle über eine Fahrbahn. Die Oberfläche verwendet dafür <strong>Fußgängerampel</strong>. „Zulauf außerhalb“ bezeichnet keinen Parkplatz: Dort warten Fahrzeuge vor dem Ausschnitt, wenn er keinen freien Platz bietet.</p>
+<p>Der schematische Plan besitzt keinen einheitlichen Pixelmaßstab. Ein modellierter Gehabschnitt repräsentiert fünf Meter; Pkw-Nahparken beginnt bei acht Abschnitten, Fernparken bei 20, Busnachlauf bei sechs und Radnachlauf bei zwei, ergänzt um persönliche und zielabhängige Weglängen. Die letzten gemeinsamen Zielzugänge haben begrenzte Kapazität. Die Zeitwerte bleiben Ticks. Straßenraum-, Quartiers- und Stadtmaßstab müssen bei einer Übertragung auf reale Verbindungen getrennt geprüft werden.</p>
+<p>Die Abstelldauer umfasst nun den tatsächlichen Fußweg zum Ziel, 120 Ticks Tätigkeit und einen idealisierten Rückweg. Der Rückweg wird in der Platzbelegung geführt, nicht als zusätzlicher beobachteter Hinweg gezählt.</p>
+</section>
+<section id="strategischer-ausblick" class="level2">
+<h2 class="anchored" data-anchor-id="strategischer-ausblick">Stufe 4 entwerfen: Erwartungen über die anderen</h2>
+<p><strong>Ausblick, im Marburger Modell noch nicht implementiert.</strong> Braess hat strategische Abhängigkeit bereits im kleinen Netz untersucht. Für Marburg wäre der nächste Schritt, eine explizite Erwartung über das Verhalten der anderen zu ergänzen. Mehr Verkehrsarten oder eine schönere Karte allein leisten das nicht.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Entscheidungslogik</th>
+<th>Information der Person</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Reaktiv</strong></td>
+<td>Freier Platz unmittelbar vor mir?</td>
+<td>Verkehrsbewegung im Modell vorhanden.</td>
+</tr>
+<tr class="even">
+<td><strong>Wahl vorgeben</strong></td>
+<td>Fester Anteil Pkw, Bus und Rad.</td>
+<td>Marburg-Stufe 1/2: keine tägliche Neuwahl.</td>
+</tr>
+<tr class="odd">
+<td><strong>Adaptiv abwägen</strong></td>
+<td>Eigene erinnerte Zeit, Affekt, Anspruch und Gewohnheit.</td>
+<td>Marburg-Stufe 3 vorhanden.</td>
+</tr>
+<tr class="even">
+<td><strong>Strategisch erwarten</strong></td>
+<td>Wie viele andere nutzen morgen welche Alternative? Was würde mein einzelner Wechsel unter diesen Bedingungen ändern?</td>
+<td>Im Braess-Beispiel untersuchbar; als Marburg-Erweiterung zu entwerfen.</td>
+</tr>
+</tbody>
+</table>
+<p>Eine mögliche Erweiterung beginnt mit der beobachteten Verteilung des Vortags. Personen bilden daraus Erwartungen über Fahrbahnlast, Busbelegung und Parknachfrage. Sie vergleichen die <strong>vorhergesagten vollständigen Kosten</strong> jeder verfügbaren Alternative. Nach dem Tag prüfen sie ihren Vorhersagefehler. Erwartung über andere, eigene Bewertung und tatsächlicher Verkehr bleiben getrennte Zustände.</p>
+<p><strong>Entwurfsauftrag:</strong> Vergleichen Sie später eine reine Erinnerungsregel mit dieser Erwartungsregel bei gleicher Infrastruktur. Was passiert, wenn alle gleichzeitig auf dieselbe vermeintlich günstige Alternative wechseln? Würden zeitlich versetzte Anpassung, Erkundung oder eine Wahrscheinlichkeitsregel den Verlauf ändern? Kennzeichnen Sie jede zusätzliche Annahme.</p>
+<p><strong>Gleichgewicht prüfen statt behaupten:</strong> Für einen geeigneten Vergleich müsste man die Wahl der anderen festhalten und einen einzelnen Wechsel als Gegenversuch berechnen. Kann eine Person ihre festgelegten Kosten dadurch senken, ist dieser Zustand kein Nash-Gleichgewicht. Zeitliche Stabilität, erreichte Pkw-Halbierung, minimale Gesamtzeit und Zufriedenheit sind vier verschiedene Befunde. Literatur dazu: <a href="../../../blocks/03-verkehr/pages/verkehr-einstieg.html#literatur">Rosenthal sowie Fudenberg und Levine</a>.</p>
+</section>
+<section id="modellkritik-ist-teil-des-versuchs" class="level2">
+<h2 class="anchored" data-anchor-id="modellkritik-ist-teil-des-versuchs">Modellkritik ist Teil des Versuchs</h2>
+<p>Räumliche Topologie, Zielquote, Anstieg, Stellplatzdauer und Emotionen sind Lehrannahmen. Ein Tick ist keine kalibrierte Minute; die Stimmung ist kein erhobenes Wohlbefinden. Prüfen Sie insbesondere die Anspruchsschwellen und das Gewicht von Gewohnheit und Affekt. Die Logik „zufrieden bleiben, unzufrieden Alternativen prüfen“ ist eine Schelling-artige Schwellenregel, keine Behauptung über reale Marburger Personen.</p>
+<p><strong>Abschlussargument:</strong> Zeigen Sie anhand der Tagesverläufe, was aus der Infrastruktur und was aus dem Lernen folgt. Begründen Sie, ob das 50-%-Ziel erreicht wurde und ob Sie zugleich von einer Verbesserung für die Menschen sprechen können.</p>
+<p>Bearbeitbare Grafiken: <a href="../images/lernweg.drawio">Lernweg</a> · <a href="../images/braess.drawio">Braess-Netz</a> · <a href="../images/wegeketten.drawio">Wegeketten</a> · <a href="../images/50-prozent.drawio">50-%-Ziel</a> · <a href="../images/entscheidung.drawio">Entscheidung</a> · <a href="../images/modal-split.drawio">Modal Split</a> · <a href="../images/marburg-topologie.drawio">Marburger Topologie</a> · <a href="../images/massnahme.drawio">Maßnahme</a> · <a href="../images/wirkungen.drawio">Wirkungen</a> · <a href="../images/zeitschleifen.drawio">Zeitschleifen</a>.</p>
+<p><a href="../../../blocks/03-verkehr/pages/verkehr-einstieg.html#literatur">Literatur und Leseaufträge</a> · <a href="../../../blocks/03-verkehr/pages/verkehr-einstieg.html">Zurück zur Einführung</a></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+(() => {
+  'use strict';
+  function zielOeffnen() {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const ziel = document.getElementById(id);
+    if (!ziel) return;
+    const panes = [];
+    for (let el = ziel; el; el = el.parentElement) {
+      if (el.classList.contains('tab-pane')) panes.unshift(el);
+      if (el.tagName === 'DETAILS') el.open = true;
+    }
+    for (const pane of panes) {
+      const tab = [...document.querySelectorAll('[data-bs-toggle="tab"]')]
+        .find(el => el.getAttribute('data-bs-target') === '#' + pane.id);
+      if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click();
+    }
+    if (panes.length) requestAnimationFrame(() => ziel.scrollIntoView());
+  }
+  function starten() {
+    for (const tab of document.querySelectorAll('.panel-tabset [role="tab"]')) {
+      const pane = document.getElementById(tab.getAttribute('aria-controls'));
+      if (!pane) continue;
+      const titel = document.createElement('h3');
+      titel.className = 'course-print-title';
+      titel.textContent = tab.textContent;
+      pane.prepend(titel);
+    }
+    zielOeffnen();
+  }
+  window.addEventListener('hashchange', zielOeffnen);
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href]');
+    if (!link) return;
+    const url = new URL(link.href, location.href);
+    if (url.origin === location.origin && url.pathname === location.pathname && url.hash) {
+      requestAnimationFrame(zielOeffnen);
+    }
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', starten);
+  else starten();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/gisma-courses\.github\.io\/geo-mar-mod-2026");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../../blocks/03-verkehr/pages/verkehr-einstieg.html" class="pagination-link" aria-label="Teil 1: MoVe 35 und Mindesttheorie">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Teil 1: MoVe 35 und Mindesttheorie</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../../blocks/03-verkehr/slides/verkehr-einstieg.html" class="pagination-link" aria-label="Einführung als Folien">
+        <span class="nav-page-text">Einführung als Folien</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/gisma-courses/geo-mar-mod-2026/edit/main/blocks/03-verkehr/pages/verkehr-modell.qmd" class="toc-action"><i class="bi bi-github"></i>Seite editieren</a></li><li><a href="https://github.com/gisma-courses/geo-mar-mod-2026/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div></div></div></footer></body></html>

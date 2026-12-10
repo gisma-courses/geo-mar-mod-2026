@@ -1,0 +1,140 @@
+---
+title: "Block 3 · Teil 2: Ein Modell in Stufen"
+subtitle: "Straßenraum, Modal Split, Lernen und positive oder negative Erfahrungen"
+lang: de
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    include-in-header:
+      text: |
+        <style>main.content { min-width:0; } main.content table { display:block; overflow-x:auto; max-width:100%; } .verkehr-grafik { overflow-x:auto; max-width:100%; min-width:0; } .verkehr-grafik img { min-width:640px; width:100%; } .verkehr-tabelle {overflow-x:auto;}</style>
+---
+
+[Teil 1: Motivation und Mindesttheorie](verkehr-einstieg.qmd) · [Einführungsfolien](../slides/verkehr-einstieg.qmd)
+
+## Vorübungen: drei Mechanismen auseinanderhalten {#voruebungen}
+
+Die [Skizze des Lernwegs](verkehr-einstieg.qmd#lernweg) und das [Minimum Spieltheorie](verkehr-einstieg.qmd#spieltheorie) gehören vor den großen Marburg-Versuch. Alle drei Bibliotheksmodelle sind auf ihren Beschreibungsseiten über **Try running it in NetLogo Web** erreichbar.
+
+| Versuch | Eine Bedingung ändern | Beobachtung festhalten |
+|---|---|---|
+| **[Traffic Basic](https://ccl.northwestern.edu/netlogo/models/TrafficBasic)** | Erst nur die Zahl der Fahrzeuge, danach in einem getrennten Vergleich das Bremsverhalten ändern. | Wann entstehen Stauwellen? Geschwindigkeit eines einzelnen Pkw und gemeinsame Bewegung unterscheiden. Es gibt hier weder Modal Shift noch eine strategische Routenwahl. |
+| **[Traffic 2 Lanes](https://ccl.northwestern.edu/netlogo/models/Traffic2Lanes)** · kurze Brücke | Gleiche Dichte und Beschleunigungswerte, unterschiedliche `MAX-PATIENCE`. Mehrere Läufe vergleichen. | Hilft eine niedrigere Geduld dem ausgewählten Pkw und dem Mittel aller Pkw gleichermaßen? Ein Spurwechsel ist eine lokale Regel; daraus folgt noch keine beste Antwort im spieltheoretischen Sinn. |
+| **[Braess Paradox](https://ccl.northwestern.edu/netlogo/models/BraessParadox)** | Zuerst bei gleicher Nachfrage und Wahlheuristik nur die mittlere Verbindung öffnen/schließen. Erst danach die Heuristik in einem eigenen Vergleich ändern. | Gewählte Routen, Reisezeiten und Schwankungen vergleichen. Warum muss der simulierte Lernverlauf nicht sofort beim rechnerischen Gleichgewicht liegen? |
+
+Notieren Sie Eingaben und Wiederholungen. Bei zufälligen Startzuständen reicht ein einzelnes Bild nicht als Wirkungsnachweis. Aus keinem dieser Modelle folgen Aussagen über den Marburger Modal Split; dafür ergänzen wir nun andere Alternativen und vollständige Wegeketten.
+
+## Ziele des Versuchs
+
+Wir untersuchen **drei verschiedene Größen**: Zahl und Anteil der Pkw-Wege, Reisezeiten und Verteilung positiver/negativer Erfahrungen. Die Straßenraummaßnahme und die persönliche Verhaltensanpassung sind unterschiedliche Eingriffe. Das 50-%-Ziel wird gegen die ursprüngliche Zahl der Pkw-Wege geprüft, nicht täglich neu festgelegt.
+
+**[Modell in einem eigenen Tab öffnen](../models/verkehr.html)** · [HTML-Datei herunterladen](../models/verkehr.html){download="verkehr.html"}
+
+Das Modell ist auch direkt hier nutzbar. Es benötigt keine NetLogo-Installation und liegt mit seiner Laufzeit als eigenständige HTML-Datei vor.
+
+<iframe src="../models/verkehr.html" title="MoVe 35: Wegeketten und lernende Verkehrsmittelwahl" width="100%" height="1040" loading="lazy" style="border:1px solid #9aafbd; border-radius:8px;"></iframe>
+
+Zum Bearbeiten: [NetLogo-Datei herunterladen](../scripts/verkehr-stufe1.nlogox) und in [NetLogo Web](https://netlogoweb.org/launch) über **Upload a Model** öffnen. Die Datei enthält alle Stufen.
+
+## Stufe 1: feste Wahl, Verkehrsablauf verstehen
+
+**Lernen ausschalten.** Mit **A: zwei Mischspuren** und **Start / Stopp** einen vollständigen Tag durchführen. Die Personenanteile sind vorgegeben; Pkw ist der Rest nach Bus und Rad. Die 24 zusätzlichen Fußpersonen bilden eine andere Wegebeziehung und werden gesondert ausgewertet. Alle Personen mit Pkw-, Bus- oder Rad-Hauptetappe werden am Ende ebenfalls zu Fußgängern.
+
+Beobachten Sie die **gesamte Wegekette**. Pkw suchen zwischen nahen und ferneren Stellplätzen. Ein ferner Stellplatz kann das Abstellen ermöglichen, aber den anschließenden Fußweg verlängern. Die Suchbereiche sind endlich; bei Überlastung staut es bis auf die Fahrbahn zurück. Busfahrgäste steigen aus, Radfahrende stellen ab. Erst wenn die Person ihr eigentliches Ziel zu Fuß erreicht, zählt sie als angekommen. Das Fahrzeug bleibt währenddessen abgestellt.
+
+Die Zusatz-Fußwege führen zunächst über einen schmalen Gehweg und danach entweder über eine Ampelquerung oder eine unabhängige Verbindung. Gewartet wird nur bei belegtem Gehabschnitt oder am tatsächlich gewählten Ampelweg. **Fuß-Zufluss** und **Gehwegplätze** sind veränderbar. Die Anzeige „Zulauf außerhalb“ meint Fahrzeuge vor dem dargestellten Ausschnitt, die erst bei freier Zufahrt einfahren können.
+
+**Erklären:** Wer blockiert wen? Wo liegen Bestand, Zufluss und Abfluss? Warum genügt eine Fahrzeugzählung nicht, um Personenbeförderung zu beurteilen?
+
+## Stufe 2: die Straßenraummaßnahme isolieren
+
+Mit **B: eine Spur für Bus + Rad** dieselben übrigen Eingaben verwenden. Eine der beiden Flächen wird tatsächlich anders gewidmet. Räder können eine eigene Verbindung nutzen und entlasten dann den Motorverkehr. Nur wo Bus und Rad dieselbe Spur nutzen, können unterschiedliche Geschwindigkeiten zu Wartezeiten führen. Die Radverbindung, geringerer Platzbedarf und Pkw-Ersatz sind eigenständige Wirkungen des Radverkehrs. Die A/B-Tabelle bleibt über Setup erhalten.
+
+::: {.verkehr-grafik}
+![](../images/massnahme.svg){fig-alt="A und B unterscheiden sich in der tatsächlichen Widmung eines Streifens, nicht in einem abstrakten Busbonus."}
+:::
+
+::: {.verkehr-grafik}
+![](../images/wirkungen.svg){fig-alt="Endliche Fahrbahn und Zielstellplätze erzeugen Rückstau und verlängerte Reisezeiten."}
+:::
+
+**Prüfen:** Welche Wirkung hat allein die Umplanung? Ist die Spurwidmung räumlich denkbar? Was bleibt am gemeinsamen Engpass oder bei vollem Parkziel ungelöst? Halten Sie auch Gegenbefunde fest.
+
+::: {.verkehr-grafik}
+![](../images/wegeketten.svg){fig-alt="Die Hauptverkehrsmittel führen über Abstell- oder Ausstiegsorte zu letzten Fußabschnitten. Ankunft wird erst am eigentlichen Ziel gezählt."}
+:::
+
+## Stufe 3: dieselben Personen lernen zwischen Tagen
+
+1. **Stufe 3: Lernen ab Setup** einschalten. A oder B als feste Straßenraumvariante starten.
+2. Einen Tag vollständig bis **Alle Personen am Ziel? = true** durchführen.
+3. **Nächster Tag (Lernen)** anklicken und wieder **Start / Stopp** wählen. Fünf bis zehn Tage beobachten.
+4. Für den Infrastrukturvergleich dieselbe Serie mit der anderen Straßenraumvariante und denselben Ausgangswerten wiederholen.
+
+Jeder neue Tag beginnt als Lehrannahme mit leeren Straßen und Stellplätzen: Die Abreise über Nacht wird nicht einzeln simuliert. Alle drei Verkehrsmittel gelten vereinfacht für jede Person als verfügbar.
+
+**Identität und Erinnerung bleiben erhalten.** Jede Person behält ihr Ziel, ihr Zeitbudget und eigene Erwartungen für Pkw, Bus und Rad. Nur die Erfahrung der benutzten Alternative aktualisiert diese Erwartung: `0,7 × alt + 0,3 × erlebt`. Andere Alternativen werden zunächst mit ihrer freien Reisezeit eingeschätzt. Rotierend erkunden 10 % der Personen eine Alternative, damit auch unbekannte Möglichkeiten ausprobiert werden.
+
+**Positive und negative Emotion sind explizite Modellzustände.** Das individuelle Zeitbudget liegt als Lehrannahme zwischen 110 und 190 Ticks. Innerhalb des Budgets ist die Erfahrung positiv, sonst negativ. Der Affekt zum benutzten Verkehrsmittel ändert sich um ±0,25 innerhalb der Grenzen −1 bis +1.
+
+**Die nächste Wahl:** Zufriedene bleiben überwiegend. Unzufriedene vergleichen erinnerte Kosten aus erwarteter Zeit, Affekt und einem Pkw-Gewohnheitsbonus. Die angesetzten Gewichte – 15 Ticks je Affekteinheit und acht Ticks Pkw-Bonus – sind überprüfbare Verhaltensannahmen. Die Regel kann Umstiege, Rückwechsel und Schwankungen erzeugen.
+
+Das ist **adaptives Lernen aus eigener Erfahrung**. Die Person schätzt noch nicht ausdrücklich, wie viele andere morgen Pkw oder Bus wählen. Die Wechselwirkungen laufen über den Verkehr und die anschließend erlebten Kosten. Ein stabiler Modal Split allein ist deshalb kein Nachweis eines Nash-Gleichgewichts. [Begriffe und Literatur](verkehr-einstieg.qmd#spieltheorie).
+
+::: {.verkehr-grafik}
+![](../images/zeitschleifen.svg){fig-alt="Innerhalb eines Tages läuft der Verkehr; in Stufe 3 verbindet die Tagesschleife Erfahrung, Erinnerung und neue Verkehrsmittelwahl."}
+:::
+
+## 50 % weniger Pkw – und mehr Zufriedenheit?
+
+Die linke Anzeige nennt **Pkw-Wege heute / Basis**, das **50-%-Ziel** und die tatsächliche **Reduktion**. Beispiel mit den Standardeingaben: zunächst 60 Pkw-Wege bei 120 Personenwegen; das Prüfziel sind höchstens 30. Die Gesamtzahl der Personenwege bleibt über die Tage gleich. Eine verfehlte Zielmarke wird nicht durch eine Quote im Code korrigiert.
+
+Der Plot **Modal Split und 50-Prozent-Ziel** zeigt die täglichen Personenwegeanteile und die feste Zielmarke. Daneben zählt **Positive und negative Erfahrungen** die Personen mit Pkw-, Bus- oder Rad-Hauptetappe, deren Anspruch an den vollständigen modellierten Weg einschließlich Suche und Gehen erfüllt beziehungsweise verfehlt wurde. Die 24 querenden Fußpersonen bleiben als andere Wegebeziehung mit ihrer Wartezeit separat ausgewiesen. Noch nicht abgeschlossene Wege sind keine negativen Erfahrungen. Ein geparktes Fahrzeug mit `geht` gehört einer Person, die noch zu Fuß unterwegs ist. Erst nach der Zielankunft erscheint deren `+` oder `−`.
+
+::: {.verkehr-tabelle}
+| Auswerten | Worauf achten? |
+|---|---|
+| Pkw-Wege und Anteil je Tag | Relativer Rückgang gegen die Basis, keine Prozentpunkte verwechseln |
+| Positiv / negativ | Weniger Pkw kann mit mehr oder weniger Zufriedenheit einhergehen |
+| Reisezeit je Verkehrsmittel | Innerhalb eines Tages nur bereits Angekommene; vollständig vergleichen |
+| Mehrzeit gegenüber Referenz | Gleiche Route, Geschwindigkeit und Signale ohne Verkehr oder Parkplatzmangel |
+| Wartende Fahrzeuge und belegter Parkraum | Verlagerte Belastungen und begrenzte Kapazitäten sichtbar halten |
+:::
+
+Anspruch, Erfahrung, Affekt und nachfolgende Wahl sind getrennte Zustände. Die Referenzreisezeit ist eine erklärte Vergleichsbedingung, kein gemessener Komfortwert.
+
+## Begriffe, Weglängen und Maßstab
+
+Eine „Furt“ ist nur eine Querungsstelle über eine Fahrbahn. Die Oberfläche verwendet dafür **Fußgängerampel**. „Zulauf außerhalb“ bezeichnet keinen Parkplatz: Dort warten Fahrzeuge vor dem Ausschnitt, wenn er keinen freien Platz bietet.
+
+Der schematische Plan besitzt keinen einheitlichen Pixelmaßstab. Ein modellierter Gehabschnitt repräsentiert fünf Meter; Pkw-Nahparken beginnt bei acht Abschnitten, Fernparken bei 20, Busnachlauf bei sechs und Radnachlauf bei zwei, ergänzt um persönliche und zielabhängige Weglängen. Die letzten gemeinsamen Zielzugänge haben begrenzte Kapazität. Die Zeitwerte bleiben Ticks. Straßenraum-, Quartiers- und Stadtmaßstab müssen bei einer Übertragung auf reale Verbindungen getrennt geprüft werden.
+
+Die Abstelldauer umfasst nun den tatsächlichen Fußweg zum Ziel, 120 Ticks Tätigkeit und einen idealisierten Rückweg. Der Rückweg wird in der Platzbelegung geführt, nicht als zusätzlicher beobachteter Hinweg gezählt.
+
+## Stufe 4 entwerfen: Erwartungen über die anderen {#strategischer-ausblick}
+
+**Ausblick, im Marburger Modell noch nicht implementiert.** Braess hat strategische Abhängigkeit bereits im kleinen Netz untersucht. Für Marburg wäre der nächste Schritt, eine explizite Erwartung über das Verhalten der anderen zu ergänzen. Mehr Verkehrsarten oder eine schönere Karte allein leisten das nicht.
+
+| Entscheidungslogik | Information der Person | Stand |
+|---|---|---|
+| **Reaktiv** | Freier Platz unmittelbar vor mir? | Verkehrsbewegung im Modell vorhanden. |
+| **Wahl vorgeben** | Fester Anteil Pkw, Bus und Rad. | Marburg-Stufe 1/2: keine tägliche Neuwahl. |
+| **Adaptiv abwägen** | Eigene erinnerte Zeit, Affekt, Anspruch und Gewohnheit. | Marburg-Stufe 3 vorhanden. |
+| **Strategisch erwarten** | Wie viele andere nutzen morgen welche Alternative? Was würde mein einzelner Wechsel unter diesen Bedingungen ändern? | Im Braess-Beispiel untersuchbar; als Marburg-Erweiterung zu entwerfen. |
+
+Eine mögliche Erweiterung beginnt mit der beobachteten Verteilung des Vortags. Personen bilden daraus Erwartungen über Fahrbahnlast, Busbelegung und Parknachfrage. Sie vergleichen die **vorhergesagten vollständigen Kosten** jeder verfügbaren Alternative. Nach dem Tag prüfen sie ihren Vorhersagefehler. Erwartung über andere, eigene Bewertung und tatsächlicher Verkehr bleiben getrennte Zustände.
+
+**Entwurfsauftrag:** Vergleichen Sie später eine reine Erinnerungsregel mit dieser Erwartungsregel bei gleicher Infrastruktur. Was passiert, wenn alle gleichzeitig auf dieselbe vermeintlich günstige Alternative wechseln? Würden zeitlich versetzte Anpassung, Erkundung oder eine Wahrscheinlichkeitsregel den Verlauf ändern? Kennzeichnen Sie jede zusätzliche Annahme.
+
+**Gleichgewicht prüfen statt behaupten:** Für einen geeigneten Vergleich müsste man die Wahl der anderen festhalten und einen einzelnen Wechsel als Gegenversuch berechnen. Kann eine Person ihre festgelegten Kosten dadurch senken, ist dieser Zustand kein Nash-Gleichgewicht. Zeitliche Stabilität, erreichte Pkw-Halbierung, minimale Gesamtzeit und Zufriedenheit sind vier verschiedene Befunde. Literatur dazu: [Rosenthal sowie Fudenberg und Levine](verkehr-einstieg.qmd#literatur).
+
+## Modellkritik ist Teil des Versuchs
+
+Räumliche Topologie, Zielquote, Anstieg, Stellplatzdauer und Emotionen sind Lehrannahmen. Ein Tick ist keine kalibrierte Minute; die Stimmung ist kein erhobenes Wohlbefinden. Prüfen Sie insbesondere die Anspruchsschwellen und das Gewicht von Gewohnheit und Affekt. Die Logik „zufrieden bleiben, unzufrieden Alternativen prüfen“ ist eine Schelling-artige Schwellenregel, keine Behauptung über reale Marburger Personen.
+
+**Abschlussargument:** Zeigen Sie anhand der Tagesverläufe, was aus der Infrastruktur und was aus dem Lernen folgt. Begründen Sie, ob das 50-%-Ziel erreicht wurde und ob Sie zugleich von einer Verbesserung für die Menschen sprechen können.
+
+Bearbeitbare Grafiken: [Lernweg](../images/lernweg.drawio) · [Braess-Netz](../images/braess.drawio) · [Wegeketten](../images/wegeketten.drawio) · [50-%-Ziel](../images/50-prozent.drawio) · [Entscheidung](../images/entscheidung.drawio) · [Modal Split](../images/modal-split.drawio) · [Marburger Topologie](../images/marburg-topologie.drawio) · [Maßnahme](../images/massnahme.drawio) · [Wirkungen](../images/wirkungen.drawio) · [Zeitschleifen](../images/zeitschleifen.drawio).
+
+[Literatur und Leseaufträge](verkehr-einstieg.qmd#literatur) · [Zurück zur Einführung](verkehr-einstieg.qmd)

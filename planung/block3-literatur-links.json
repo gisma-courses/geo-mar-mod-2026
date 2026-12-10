@@ -1,0 +1,92 @@
+[
+  {
+    "url": "https://ccl.northwestern.edu/netlogo/models/BraessParadox",
+    "status": 200,
+    "destination": "https://ccl.northwestern.edu/netlogo/models/BraessParadox",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://ccl.northwestern.edu/netlogo/models/Traffic2Lanes",
+    "status": 200,
+    "destination": "https://ccl.northwestern.edu/netlogo/models/Traffic2Lanes",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://ccl.northwestern.edu/netlogo/models/TrafficBasic",
+    "status": 200,
+    "destination": "https://ccl.northwestern.edu/netlogo/models/TrafficBasic",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://doi.org/10.1007/BF01737559",
+    "status": 200,
+    "destination": "https://link.springer.com/10.1007/BF01737559",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "url": "https://doi.org/10.1080/0022250X.1971.9989794",
+    "status": 403,
+    "destination": "https://www.tandfonline.com/doi/abs/10.1080/0022250X.1971.9989794",
+    "content_type": "text/html; charset=UTF-8"
+  },
+  {
+    "url": "https://doi.org/10.1287/trsc.1050.0127",
+    "status": 403,
+    "destination": "https://pubsonline.informs.org/doi/10.1287/trsc.1050.0127",
+    "content_type": "text/html; charset=UTF-8"
+  },
+  {
+    "url": "https://doi.org/10.1680/ipeds.1952.11259",
+    "status": 403,
+    "destination": "https://www.emerald.com/jpric/article/1/3/325-362/430692",
+    "content_type": "text/html; charset=UTF-8"
+  },
+  {
+    "url": "https://doi.org/10.2307/1884852",
+    "status": 403,
+    "destination": "https://academic.oup.com/qje/article-lookup/doi/10.2307/1884852",
+    "content_type": "text/html; charset=UTF-8"
+  },
+  {
+    "url": "https://eml.berkeley.edu/books/choice2.html",
+    "status": 200,
+    "destination": "https://eml.berkeley.edu/books/choice2.html",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://homepage.rub.de/Dietrich.Braess/Paradox-BNW.pdf",
+    "status": 200,
+    "destination": "https://homepage.rub.de/Dietrich.Braess/Paradox-BNW.pdf",
+    "content_type": "application/pdf"
+  },
+  {
+    "url": "https://mitpress.mit.edu/9780262061940/the-theory-of-learning-in-games/",
+    "status": 200,
+    "destination": "https://mitpress.mit.edu/9780262061940/the-theory-of-learning-in-games/",
+    "content_type": "text/html; charset=UTF-8"
+  },
+  {
+    "url": "https://netlogoweb.org/launch",
+    "status": 200,
+    "destination": "https://netlogoweb.org/launch",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "url": "https://ranger.uta.edu/~weems/NOTES6319/PAPERSONE/rosenthal1973.pdf",
+    "status": 200,
+    "destination": "https://ranger.uta.edu/~weems/NOTES6319/PAPERSONE/rosenthal1973.pdf",
+    "content_type": "application/pdf"
+  },
+  {
+    "url": "https://rim.ekom21.de/lahntal/sdnetrim/UGhVM0hpd2NXNFdFcExjZSZy0g7C98OukMu5O3CtDTnJPzliQvABntq2OAesnO3C/23_06_15_move35_endbericht.pdf",
+    "status": 200,
+    "destination": "https://rim.ekom21.de/lahntal/sdnetrim/UGhVM0hpd2NXNFdFcExjZSZy0g7C98OukMu5O3CtDTnJPzliQvABntq2OAesnO3C/23_06_15_move35_endbericht.pdf",
+    "content_type": "application/pdf; charset=UTF-8"
+  },
+  {
+    "url": "https://www.uni-marburg.de/de/aktuelles/news/2024/deine-stimme-zaehlt-am-sonntag-waehlen-gehen",
+    "status": 200,
+    "destination": "https://www.uni-marburg.de/de/aktuelles/news/2024/deine-stimme-zaehlt-am-sonntag-waehlen-gehen",
+    "content_type": "text/html;charset=utf-8"
+  }
+]

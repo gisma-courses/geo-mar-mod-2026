@@ -5,6 +5,11 @@ project:
     - "blocks/01-stadtklima/scripts/*.R"
     - "blocks/01-stadtklima/scripts/*.py"
     - "blocks/01-stadtklima/scripts/requirements-thermik.txt"
+    - "blocks/03-verkehr/scripts/verkehr-stufe1.nlogox"
+    - "blocks/03-verkehr/scripts/verkehr-stufe1.nls"
+    - "blocks/03-verkehr/models/verkehr.html"
+    - "blocks/03-verkehr/scripts/kartenband_move_35.pdf"
+    - "blocks/03-verkehr/images/*.drawio"
     - "data-local/marburg-*.zip"
     - "data-local/block-*.zip"
   render:
@@ -28,6 +33,9 @@ project:
     - "blocks/02-starkniederschlag/pages/starkregen-fallblatt.qmd"
     - "blocks/02-starkniederschlag/pages/starkregen-herstellung.qmd"
     - "blocks/02-starkniederschlag/pages/starkregen-abnahme.qmd"
+    - "blocks/03-verkehr/pages/verkehr-einstieg.qmd"
+    - "blocks/03-verkehr/pages/verkehr-modell.qmd"
+    - "blocks/03-verkehr/slides/verkehr-einstieg.qmd"
 
 lang: de
 
@@ -99,8 +107,14 @@ website:
                   text: "Daten beschaffen und vorbereiten"
                 - href: blocks/02-starkniederschlag/pages/itzi-setup.qmd
                   text: "Itzï und GRASS einrichten"
-        - href: index.qmd#verkehr
-          text: "3. Verkehr (NetLogo)"
+        - section: "3. Verkehr"
+          contents:
+            - href: blocks/03-verkehr/pages/verkehr-einstieg.qmd
+              text: "Teil 1: MoVe 35 und Mindesttheorie"
+            - href: blocks/03-verkehr/pages/verkehr-modell.qmd
+              text: "Teil 2: Straßenraum, Lernen und Zielprüfung"
+            - href: blocks/03-verkehr/slides/verkehr-einstieg.qmd
+              text: "Einführung als Folien"
 
 execute:
   freeze: auto

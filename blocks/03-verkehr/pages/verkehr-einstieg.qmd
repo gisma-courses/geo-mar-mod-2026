@@ -1,0 +1,167 @@
+---
+title: "Block 3 · Verkehr "
+aliases:
+  - /pages/verkehr-einstieg.html
+lang: de
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    include-in-header:
+      text: |
+        <style>main.content { min-width:0; } main.content table { display:block; overflow-x:auto; max-width:100%; } .verkehr-grafik { overflow-x:auto; max-width:100%; min-width:0; } .verkehr-grafik img { min-width:640px; width:100%; }</style>
+---
+
+## Warum MoVe 35?
+
+**MoVe 35 ist der Rahmen:** Wie kann Marburg Mobilität ermöglichen und zugleich knappen Straßenraum anders verteilen? Das betrifft Pendler, Busfahrgäste, Radfahrende und Menschen zu Fuß unterschiedlich. Die Frage ist nicht nur, ob Fahrzeuge schneller fahren: **Wer erreicht sein Ziel, wie viel Raum bleibt gebunden und wie erleben Menschen ihren Weg?**
+
+In Block 1 haben wir räumliche Muster untersucht, in Block 2 einen physikalischen Prozess simuliert. Jetzt kommen **Entscheidungen und Lernen** hinzu. Menschen verändern ihr Verhalten nach Erfahrungen; damit verändern sie die Bedingungen für die nächste Fahrt aller anderen.
+
+[**Einführung als Folien**](../slides/verkehr-einstieg.qmd) · [**Teil 2: das Modell in Stufen untersuchen**](verkehr-modell.qmd)
+
+## Vom Stau zur strategischen Wahl {#lernweg}
+
+Wir beginnen mit wenigen Regeln und ergänzen jeweils **eine neue Erklärungsebene**. MoVe 35 liefert dabei von Beginn an die Frage nach Erreichbarkeit und knappem Stadtraum; die ersten Beispiele isolieren Mechanismen, bevor wir Marburg untersuchen.
+
+::: {.verkehr-grafik}
+![](../images/lernweg.svg){fig-alt="Lernweg: reaktiver Stau in Traffic Basic, Spurwechsel als kurze Brücke, strategische Routenwahl bei Braess, danach Straßenraum und adaptives Lernen im Marburger Modell. Strategische Marburg-Erweiterung ist ein Ausblick."}
+:::
+
+| Schritt | Modell und Leitfrage | Was kommt hinzu? |
+|---|---|---|
+| **1 · Reagieren** | [Traffic Basic](https://ccl.northwestern.edu/netlogo/models/TrafficBasic): Woher kommt Stau ohne Unfall? | Abstand, Beschleunigen und Bremsen erzeugen gemeinsam Stauwellen. Noch keine Routen- oder Verkehrsmittelwahl. |
+| **2 · Ausweichen** | [Traffic 2 Lanes](https://ccl.northwestern.edu/netlogo/models/Traffic2Lanes): Hilft mein Spurwechsel auch dem Verkehr insgesamt? | Ungeduld und lokale Ausweichregeln. Kurzer Vergleich, kein zusätzliches großes Projekt. |
+| **3 · Strategisch wählen** | [Braess Paradox](https://ccl.northwestern.edu/netlogo/models/BraessParadox): Warum kann eine zusätzliche Verbindung allen schaden? | Auslastungsabhängige Kosten, gegenseitig abhängige Routenwahl, Gleichgewicht und Gesamtoptimum. |
+| **4 · Marburg untersuchen** | [Eigenes Stufenmodell](verkehr-modell.qmd): Wie wirken Raumaufteilung und persönliche Erfahrung zusammen? | Mehrere Verkehrsarten, Zielparkraum, Fußetappen, Modal Split und Lernen über Tage. |
+
+Die drei Bibliotheksseiten verlinken jeweils eine **NetLogo-Web-Version**. Das Braess-Netz ist ein Gedankenexperiment, keine Marburger Straßenkarte. Die Modelle werden nicht zu einem einzigen großen Programm zusammengebaut: Wir übertragen ihre Fragen und prüfen, welche Regeln für Marburg sinnvoll sind.
+
+## Was bedeutet „50 Prozent weniger Autos“?
+
+Zuerst müssen Bezugsgröße und Ausgangswert feststehen. Der **Modal Split** zählt hier **Personenwege nach Verkehrsmittel**, nicht Fahrzeuge auf einem Bild. In der Modellannahme sitzt genau eine Person in jedem Pkw.
+
+**Beispiel mit 100 gleichbleibenden Personenwegen:** Anfangs 40 Pkw-Wege, später 20. Das sind 50 % weniger Pkw-Wege. Der Pkw-Anteil sinkt von 40 % auf 20 %, also um **20 Prozentpunkte**. Ändert sich die Gesamtzahl der Wege oder die Pkw-Besetzung, sind Anteil und Fahrzeugzahl nicht mehr so einfach ineinander umzurechnen. Weniger Pkw-Wege bedeutet außerdem nicht automatisch weniger Fahrzeugkilometer.
+
+::: {.verkehr-grafik}
+![](../images/50-prozent.svg){fig-alt="Bei 100 gleichbleibenden Personenwegen sind 40 auf 20 Pkw-Wege eine Halbierung. Der Anteil sinkt um 20 Prozentpunkte. Mehr Zufriedenheit ist eine zusätzliche Frage."}
+:::
+
+Die Marburger Abstimmung 2024 bezog sich auf das Halbierungsziel für den Pkw-Verkehr, nicht auf das gesamte Konzept. Sie erklärt keine individuellen Verkehrsmittelentscheidungen. [Abstimmungsfrage](https://www.uni-marburg.de/de/aktuelles/news/2024/deine-stimme-zaehlt-am-sonntag-waehlen-gehen).
+
+::: {.verkehr-grafik}
+![](../images/modal-split.svg){fig-alt="Gleiche Personenanteile können sehr unterschiedliche Fahrzeuganteile bedeuten: 45 allein besetzte Pkw und ein Bus mit 45 Personen."}
+:::
+
+## Minimum Entscheidungstheorie: abwägen, erwarten, lernen
+
+**Diskrete Wahl:** Eine Person vergleicht verfügbare Alternativen anhand ihres erwarteten Nutzens. Zeit, Geld, Komfort und Verlässlichkeit können zu *generalisierten Kosten* zusammengeführt werden; ihre Gewichtung muss begründet werden. Nicht jede Alternative ist für jede Person verfügbar.
+
+**Begrenzte Rationalität:** Menschen kennen die tatsächlichen zukünftigen Reisezeiten nicht. Sie verwenden Erinnerungen, Erwartungen und Gewohnheiten. **Lernen** heißt: Eine Erfahrung verändert die Erwartung und möglicherweise die nächste Wahl. [Vertiefung: Kenneth Train](https://eml.berkeley.edu/books/choice2.html).
+
+::: {.verkehr-grafik}
+![](../images/entscheidung.svg){fig-alt="Erwartungen und individuelle Möglichkeiten bestimmen die Verkehrsmittelwahl; in der Lernstufe verändern Erfahrungen diese Erwartungen."}
+:::
+
+**Zufriedenheit braucht eine eigene Definition.** In unserem Lehrmodell hat jede Person einen Anspruch an die Reisezeit. Eine Fahrt innerhalb dieses Zeitbudgets erzeugt eine positive, eine längere Fahrt eine negative Erfahrung. In Anlehnung an die Schwellenlogik von Schelling bleiben Zufriedene überwiegend bei ihrer Wahl; Unzufriedene prüfen Alternativen. Das ist eine gesetzte Verhaltensregel, keine gemessene Emotion. Positive und negative Erfahrungen beeinflussen zusätzlich die Erinnerung an das benutzte Verkehrsmittel.
+
+## Ein Weg besteht aus mehreren Etappen
+
+**Pkw → Parkplatzsuche → Abstellen → zu Fuß → eigentliches Ziel.** Busfahrgäste und Radfahrende gehen nach dem Aussteigen oder Abstellen ebenfalls weiter. Der Modal Split ordnet den gesamten Personenweg einem Hauptverkehrsmittel zu; der zusätzliche Fußabschnitt ist kein zweiter Weg und darf nicht doppelt gezählt werden.
+
+::: {.verkehr-grafik}
+![](../images/wegeketten.svg){fig-alt="Pkw-, Bus- und Radwege enden nicht am Fahrzeug, sondern schließen einen Fußabschnitt zum eigentlichen Ziel ein."}
+:::
+
+## Minimum Verkehrstheorie: Menschen, Flüsse und Bestände
+
+Ein Bus kann viele Personen befördern, beansprucht aber selbst Fahrbahn. Eine Warteschlange wächst, wenn mehr Fahrzeuge zufließen als abfließen. **Ein schnellerer Zufluss löst keinen vollen Zielparkplatz.** Parkende Pkw binden auch nach der Fahrt Raum; Radabstellung und Fußwege haben andere Platzansprüche.
+
+**Individuell günstiges Verhalten muss nicht das günstigste Gesamtergebnis erzeugen.** Wenn viele gleichzeitig dieselbe Alternative wählen, verändert sich deren Reisezeit. Eine bessere Busfahrt kann Autofahrten ersetzen; eine überfüllte Bus-/Radspur kann aber neue Unzufriedenheit erzeugen. Genau diese Rückkopplung wollen wir beobachten.
+
+## Minimum Spieltheorie: meine Kosten hängen von anderen ab {#spieltheorie}
+
+Die Entscheidungstheorie fragt: **Welche Alternative wähle ich bei meinen Erwartungen?** Die Spieltheorie ergänzt: **Wie hängen diese Erwartungen und mein Ergebnis von den Entscheidungen anderer ab?** Die Beteiligten müssen dafür weder miteinander verhandeln noch die anderen vollständig durchschauen.
+
+Routenwahl lässt sich als **Überlastungsspiel** untersuchen: Mehrere Personen nutzen gemeinsame Verbindungen; deren Kosten hängen von der Nutzung ab. Für diese Frage ist dieses Spiel näher am Verkehrsproblem als ein vorgegebenes Zwei-Personen-Gefangenendilemma. [Rosenthal (1973), Beispiel 1](https://ranger.uta.edu/~weems/NOTES6319/PAPERSONE/rosenthal1973.pdf).
+
+| Begriff | Prüfbare Frage |
+|---|---|
+| **Beste Antwort** | Welche Wahl wäre für mich günstiger, wenn die anderen bei ihrer Wahl bleiben? |
+| **Nash-Gleichgewicht** | Kann sich noch jemand durch einen alleinigen Wechsel verbessern? Falls nein, liegt ein Gleichgewicht vor. |
+| **Wardrop-Nutzergleichgewicht** | Bei sehr vielen einzeln vernachlässigbar kleinen Verkehrsteilnehmenden: Gibt es eine günstigere Route als die benutzten? |
+| **Systemoptimum** | Welche Verteilung minimiert die Summe der Reisezeiten? Das ist ein festgelegtes Gesamtziel, noch keine vollständige soziale Bewertung. |
+
+Das Nutzergleichgewicht muss die Summe der Zeiten nicht minimieren. **Gleichgewicht bedeutet weder Zufriedenheit noch Gerechtigkeit.** Auch eine positive Modellstimmung beweist kein Gleichgewicht. [Wardrop (1952)](https://doi.org/10.1680/ipeds.1952.11259), [Braess, Nagurney und Wakolbinger (2005)](https://homepage.rub.de/Dietrich.Braess/Paradox-BNW.pdf).
+
+### Braess als kleines Rechenexperiment
+
+100 Personen fahren vom selben Start zum selben Ziel. Auf zwei Kanten beträgt die Reisezeit jeweils so viele **Modellzeiteinheiten wie dort Personen fahren**; zwei andere Kanten kosten konstant 120. Eine zusätzliche mittlere Verbindung kostet im Gedankenexperiment null.
+
+::: {.verkehr-grafik}
+![](../images/braess.svg){fig-alt="Gerichtetes Vier-Knoten-Netz: Start nach oben kostet x, oben zum Ziel 120, Start nach unten 120, unten zum Ziel y. Die optionale mittlere Verbindung führt von oben nach unten und kostet null. x und y sind die jeweiligen Personenzahlen."}
+:::
+
+**Ohne mittlere Verbindung:** Je 50 Personen wählen oben oder unten; jede Fahrt kostet `50 + 120 = 170`. **Mit Verbindung:** Fahren alle über oben → Mitte → unten, kostet jede Fahrt `100 + 100 = 200`. Ein einzelner Wechsel auf eine Außenroute kostet dann `100 + 120 = 220` und lohnt sich nicht. Trotz größerem Wahlangebot kann ein schlechteres Gleichgewicht entstehen. Die Zahlen sind ein eigenes normiertes Lehrbeispiel nach Braess, keine Messwerte.
+
+**Prüfauftrag:** Rechnen Sie einen einzelnen Wechsel nach und vergleichen Sie danach mittlere und gesamte Reisezeit. Eine reale Straßensperrung ist damit nicht begründet: Ob der Mechanismus greift, hängt von Netz, Nachfrage und Kosten ab. Im NetLogo-Beispiel werden Routen heuristisch gewählt; seine Zeitverläufe sind zusätzlich zur Gleichgewichtsrechnung zu untersuchen.
+
+## Warum Marburg ein anderes Netz braucht
+
+Das Lehrnetz verbindet einen westlichen Zulauf mit einem Talabschnitt und getrennten Zielräumen Kernstadt und Lahnberge. Querung, Anstieg und eigene Zielstellplätze begrenzen Austauschbarkeit und Ausweichmöglichkeiten. Die Zeichnung ist eine **topologische Abstraktion**, keine nachgebaute Karte.
+
+::: {.verkehr-grafik}
+![](../images/marburg-topologie.svg){fig-alt="Talraum mit getrennten Zielästen, knapper Lahnquerung und Anstieg statt eines Manhattan-Rasters."}
+:::
+
+Der **MoVe-35-Endbericht**, Abschnitt 5.3.1 (S. 35 f.) und C1.4 (S. 103 f.), begründet die Untersuchung von Erreichbarkeit und Busbevorrechtigung. Der [Kartenband](../scripts/kartenband_move_35.pdf#page=8) verortet Potenziale: C1.4 auf PDF-Seite 8, Fußachsen A1 auf Seite 2, Radnetz B1 auf Seite 5 und Parkraum D4 auf Seite 12. Vergleichen Sie reale Verbindungen mit dem Lehrnetz. Eine durchgängige Bus-/Radspur, eine synthetische Engstelle und unsere Steigungsregel sind **Lehrannahmen**, kein örtlicher Bauplan. [Endbericht Juni 2023](https://rim.ekom21.de/lahntal/sdnetrim/UGhVM0hpd2NXNFdFcExjZSZy0g7C98OukMu5O3CtDTnJPzliQvABntq2OAesnO3C/23_06_15_move35_endbericht.pdf).
+
+## Was meinen Verkehrsnetz, Querung und Maßstab?
+
+Ein **Verkehrsnetz** besteht aus Orten und Verbindungen – hier Gehwegen, Radwegen, Fahrbahnen, Haltestellen und Abstellorten. Ein Fußweg kann eine andere Verbindung nutzen als ein Pkw. Die **Fußgängerampel** regelt nur eine bestimmte Straßenquerung; sie ist kein vorgeschriebener Wartepunkt für alle Fußwege. Daneben kann ein unabhängiger Steg sinnvoll sein. Ein schmaler Gehweg kann seinerseits durch andere Gehende ausgelastet werden.
+
+Der Kartenband zeigt Stadtzusammenhänge. Unser Lehrmodell verdichtet ausgewählte Beziehungen zu einem Quartiersschema. **Die gezeichneten Abstände sind kein einheitlicher Kartenmaßstab.** Weglängen stehen als eigene Kantenwerte im Modell; ein Gehabschnitt repräsentiert als Lehrannahme fünf Meter. Die Modellzeit bleibt in Ticks. Daraus folgt noch keine gemessene Haustür-zu-Haustür-Zeit aus Michelbach.
+
+## Wie begreifen wir, was passiert?
+
+Wir brauchen einen erklärten Mechanismus, einen Ausgangsfall und einen Gegenvergleich. **Ein agentenbasiertes Modell** beschreibt dafür Zustände, Handlungsregeln und Interaktionen. Aus vielen einzelnen Regeln entsteht ein Verlauf, den wir mit Erwartungen vergleichen können.
+
+Unsere Leitfragen lauten:
+
+1. Was verändert die Straßenraummaßnahme bei **festen** Verkehrsmittelanteilen?
+2. Wie ändern persönliche Erfahrungen die Wahl am nächsten Tag?
+3. Werden gegenüber dem ersten Tag **50 % weniger Pkw-Wege** erreicht?
+4. Wächst dabei die Zahl positiver Erfahrungen – insgesamt und für welche Gruppen?
+
+Das Modell darf diese Ergebnisse nicht erzwingen. Es muss auch zeigen können: Das Ziel wird verfehlt, Zufriedenheit sinkt oder Gewinne und Verluste verteilen sich ungleich.
+
+## Drei Sitzungen: eine mögliche Gewichtung
+
+| Sitzung · je 90 Minuten | Inhalt und Ergebnis |
+|---|---|
+| **1 · Vom Anlass zur Regel** | MoVe 35 und Modal Split (20 Min.), Traffic Basic (20), kurzer Zwei-Spuren-Vergleich (10), Entscheidung und Anspruchsschwellen (20), gemeinsame Erklärungsskizze (20). |
+| **2 · Meine Wahl verändert deine Kosten** | Routenwahl zunächst selbst spielen (15), Braess rechnen (20), NetLogo-Braess mit/ohne Verbindung vergleichen (25), beste Antwort und Gesamtoptimum unterscheiden (15), Übertragungsgrenzen für Marburg (15). |
+| **3 · Marburg in Stufen** | Wegeketten und feste Anteile (15), Spurwidmung A/B isolieren (20), Lernen über mehrere Tage (30), Pkw-Ziel und Erfahrungen auswerten (15), strategische Erweiterung entwerfen (10). |
+
+Das ist eine Einführung mit vorbereiteten Modellen. Ein eigener Gleichgewichtslöser oder eine größere Programmieraufgabe braucht zusätzliche Zeit. Die [Aufträge in Teil 2](verkehr-modell.qmd#voruebungen) halten die einzelnen Vergleiche getrennt.
+
+## Literatur mit Leseauftrag {#literatur}
+
+**Kernlektüre:** MoVe 35 als Fallrahmen, Train für Wahlmodelle und Braess für strategisch voneinander abhängige Entscheidungen. Die weiteren Originalarbeiten ordnen die Begriffe ein; ihre mathematischen Beweise sind keine Voraussetzung für den Einstieg.
+
+| Quelle | Dafür verwenden | Zugang und Leseorientierung |
+|---|---|---|
+| **Planersocietät (2023): [MoVe 35 – Endbericht](https://rim.ekom21.de/lahntal/sdnetrim/UGhVM0hpd2NXNFdFcExjZSZy0g7C98OukMu5O3CtDTnJPzliQvABntq2OAesnO3C/23_06_15_move35_endbericht.pdf)** und [Kartenband](../scripts/kartenband_move_35.pdf#page=8) | Welche Erreichbarkeitsprobleme und Maßnahmen sind tatsächlich beschrieben? | Frei. Bericht 5.3.1, S. 35 f., und C1.4, S. 103 f.; Kartenband C1.4, PDF-Seite 8. |
+| **Train, K. E. (2009): [Discrete Choice Methods with Simulation, 2. Auflage](https://eml.berkeley.edu/books/choice2.html). Cambridge University Press.** | Nutzen, verfügbare Alternativen und probabilistische Verkehrsmittelwahl unterscheiden. | Freie Kapitel auf der Autorenseite. Kap. 2, insbesondere 2.1–2.3; Kap. 3 zum Logit-Modell als Vertiefung. Im Marburger Modell ist derzeit kein Logit geschätzt. |
+| **Braess, D., Nagurney, A. & Wakolbinger, T. (2005): [On a Paradox of Traffic Planning](https://homepage.rub.de/Dietrich.Braess/Paradox-BNW.pdf). Transportation Science 39(4), 446–450.** DOI: [10.1287/trsc.1050.0127](https://doi.org/10.1287/trsc.1050.0127). | Eigenes Interesse und Gesamtreisezeit auseinanderhalten. | Freies PDF auf Braess’ Universitätsseite; englische Übersetzung des Originals von 1968. Zuerst Einleitung und Vier-Knoten-Beispiel lesen. |
+| **Wardrop, J. G. (1952): [Some Theoretical Aspects of Road Traffic Research](https://doi.org/10.1680/ipeds.1952.11259). Proceedings of the Institution of Civil Engineers 1(3), 325–362.** | Nutzerverteilung und Minimierung der gesamten Reisezeit unterscheiden. | Verlagsseite; Volltext gegebenenfalls über die Bibliothek. Historische Grundlage der beiden Verkehrszuweisungsprinzipien. |
+| **Rosenthal, R. W. (1973): [A Class of Games Possessing Pure-Strategy Nash Equilibria](https://ranger.uta.edu/~weems/NOTES6319/PAPERSONE/rosenthal1973.pdf). International Journal of Game Theory 2, 65–67.** DOI: [10.1007/BF01737559](https://doi.org/10.1007/BF01737559). | Verkehr als Überlastungsspiel formulieren. | Freie Hochschulkopie. Beispiel 1 auf S. 65; Existenzsatz und Beweis optional. Der Satz gilt für die beschriebene Spielklasse, nicht automatisch für unser dynamisches Marburger Modell. |
+| **Simon, H. A. (1955): [A Behavioral Model of Rational Choice](https://doi.org/10.2307/1884852). Quarterly Journal of Economics 69(1), 99–118.** | Begrenztes Wissen und Anspruchsniveaus statt allwissender Optimierung begründen. | Verlagsnachweis; Volltext gegebenenfalls über die Bibliothek. Einleitung und Abschnitt II. |
+| **Fudenberg, D. & Levine, D. K. (1998): [The Theory of Learning in Games](https://mitpress.mit.edu/9780262061940/the-theory-of-learning-in-games/). MIT Press.** | Lernprozess und Gleichgewicht als verschiedene Aussagen behandeln. | Verlagsseite, Buch für die Vertiefung. Welche Information lernen Personen, wie passen sie sich an, und unter welchen Bedingungen stabilisiert sich das? |
+| **Schelling, T. C. (1971): [Dynamic Models of Segregation](https://doi.org/10.1080/0022250X.1971.9989794). Journal of Mathematical Sociology 1(2), 143–186.** | Zusammenhang individueller Schwellen und kollektiver Muster verstehen. | Verlagsnachweis. Hier methodische Analogie für Anspruchsschwellen; keine verkehrspsychologische Begründung unserer Affektwerte. |
+
+**Prüfstand 10.12.2026:** Verlinkte Modellbeschreibungen, freie Volltexte und Verlagsnachweise wurden aufgerufen und bibliografisch abgeglichen. Ein Verlagsnachweis bedeutet keinen freien Volltextzugang. Die Bibliotheksmodelle besitzen eigene Dokumentationen und Zitiervorgaben auf den oben verlinkten Modellseiten.
+
+Bearbeitbare Skizzen: [Lernweg](../images/lernweg.drawio) · [Braess-Netz](../images/braess.drawio).
+
+**Weiter zu [Teil 2: vom festen Verkehr zur lernenden Bevölkerung](verkehr-modell.qmd).**
