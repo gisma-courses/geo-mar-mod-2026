@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Block 3 · Teil 1: MoVe 35 verstehen – Marburg modellieren</title>
+<title>Block 3 · Verkehr – Marburg modellieren</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -29,7 +29,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../../">
-<link href="../../../blocks/03-verkehr/pages/verkehr-modell.html" rel="next">
+<link href="../../../blocks/03-verkehr/pages/verkehr-sitzung2.html" rel="next">
 <link href="../../../blocks/02-starkniederschlag/pages/itzi-setup.html" rel="prev">
 <script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -91,13 +91,13 @@ ul.task-list li input[type="checkbox"] {
 
 
 <link rel="stylesheet" href="../../../css/styles.css">
-<meta property="og:title" content="Block 3 · Teil 1: MoVe 35 verstehen – Marburg modellieren">
-<meta property="og:description" content="Motivation, Entscheidung und Verkehr – bevor wir ein Modell starten">
+<meta property="og:title" content="Block 3 · Verkehr – Marburg modellieren">
+<meta property="og:description" content="">
 <meta property="og:image" content="https://gisma-courses.github.io/geo-mar-mod-2026/blocks/03-verkehr/images/lernweg.svg">
 <meta property="og:site_name" content="Marburg modellieren">
 <meta property="og:image:alt" content="Lernweg: reaktiver Stau in Traffic Basic, Spurwechsel als kurze Brücke, strategische Routenwahl bei Braess, danach Straßenraum und adaptives Lernen im Marburger Modell. Strategische Marburg-Erweiterung ist ein Ausblick.">
-<meta name="twitter:title" content="Block 3 · Teil 1: MoVe 35 verstehen – Marburg modellieren">
-<meta name="twitter:description" content="Motivation, Entscheidung und Verkehr – bevor wir ein Modell starten">
+<meta name="twitter:title" content="Block 3 · Verkehr – Marburg modellieren">
+<meta name="twitter:description" content="">
 <meta name="twitter:image" content="https://gisma-courses.github.io/geo-mar-mod-2026/blocks/03-verkehr/images/lernweg.svg">
 <meta name="twitter:creator" content="@gisma">
 <meta name="twitter:image:alt" content="Lernweg: reaktiver Stau in Traffic Basic, Spurwechsel als kurze Brücke, strategische Routenwahl bei Braess, danach Straßenraum und adaptives Lernen im Marburger Modell. Strategische Marburg-Erweiterung ist ein Ausblick.">
@@ -276,7 +276,7 @@ ul.task-list li input[type="checkbox"] {
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-          <h1 class="quarto-secondary-nav-title">Block 3 · Teil 1: MoVe 35 verstehen</h1>
+          <h1 class="quarto-secondary-nav-title">Block 3 · Verkehr</h1>
         </a>     
     </div>
   </nav>
@@ -459,8 +459,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../../../blocks/03-verkehr/pages/verkehr-sitzung2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sitzung 2: Bustakt und Parkgebühr</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
   <a href="../../../blocks/03-verkehr/pages/verkehr-modell.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Teil 2: Straßenraum, Lernen und Zielprüfung</span></a>
+ <span class="menu-text">Modell 1: Straßenraum, Lernen und Zielprüfung</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -481,8 +487,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Inhalt</h2>
    
   <ul class="collapse">
-  <li><a href="#warum-dieser-block" id="toc-warum-dieser-block" class="nav-link active" data-scroll-target="#warum-dieser-block">Warum dieser Block?</a></li>
-  <li><a href="#lernweg" id="toc-lernweg" class="nav-link" data-scroll-target="#lernweg">Unser Lernweg: vom Stau zur strategischen Wahl</a></li>
+  <li><a href="#warum-move-35" id="toc-warum-move-35" class="nav-link active" data-scroll-target="#warum-move-35">Warum MoVe 35?</a></li>
+  <li><a href="#lernweg" id="toc-lernweg" class="nav-link" data-scroll-target="#lernweg">Vom Stau zur strategischen Wahl</a></li>
   <li><a href="#was-bedeutet-50-prozent-weniger-autos" id="toc-was-bedeutet-50-prozent-weniger-autos" class="nav-link" data-scroll-target="#was-bedeutet-50-prozent-weniger-autos">Was bedeutet „50 Prozent weniger Autos“?</a></li>
   <li><a href="#minimum-entscheidungstheorie-abwägen-erwarten-lernen" id="toc-minimum-entscheidungstheorie-abwägen-erwarten-lernen" class="nav-link" data-scroll-target="#minimum-entscheidungstheorie-abwägen-erwarten-lernen">Minimum Entscheidungstheorie: abwägen, erwarten, lernen</a></li>
   <li><a href="#ein-weg-besteht-aus-mehreren-etappen" id="toc-ein-weg-besteht-aus-mehreren-etappen" class="nav-link" data-scroll-target="#ein-weg-besteht-aus-mehreren-etappen">Ein Weg besteht aus mehreren Etappen</a></li>
@@ -502,8 +508,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title d-none d-lg-block">Block 3 · Teil 1: MoVe 35 verstehen</h1>
-<p class="subtitle lead">Motivation, Entscheidung und Verkehr – bevor wir ein Modell starten</p>
+<h1 class="title d-none d-lg-block">Block 3 · Verkehr</h1>
 </div>
 
 
@@ -520,14 +525,15 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="warum-dieser-block" class="level2">
-<h2 class="anchored" data-anchor-id="warum-dieser-block">Warum dieser Block?</h2>
+<section id="warum-move-35" class="level2">
+<h2 class="anchored" data-anchor-id="warum-move-35">Warum MoVe 35?</h2>
+<p><strong>Anschluss an diese Einführung:</strong> <a href="../../../blocks/03-verkehr/pages/verkehr-sitzung2.html">Sitzung 2: Bustakt und Parkgebühr</a> prüft, unter welchen Bedingungen Pkw-Wege im Marburger Lehrkorridor sinken und wie sich die Erreichbarkeit verändert.</p>
 <p><strong>MoVe 35 ist der Rahmen:</strong> Wie kann Marburg Mobilität ermöglichen und zugleich knappen Straßenraum anders verteilen? Das betrifft Pendler, Busfahrgäste, Radfahrende und Menschen zu Fuß unterschiedlich. Die Frage ist nicht nur, ob Fahrzeuge schneller fahren: <strong>Wer erreicht sein Ziel, wie viel Raum bleibt gebunden und wie erleben Menschen ihren Weg?</strong></p>
 <p>In Block 1 haben wir räumliche Muster untersucht, in Block 2 einen physikalischen Prozess simuliert. Jetzt kommen <strong>Entscheidungen und Lernen</strong> hinzu. Menschen verändern ihr Verhalten nach Erfahrungen; damit verändern sie die Bedingungen für die nächste Fahrt aller anderen.</p>
 <p><a href="../../../blocks/03-verkehr/slides/verkehr-einstieg.html"><strong>Einführung als Folien</strong></a> · <a href="../../../blocks/03-verkehr/pages/verkehr-modell.html"><strong>Teil 2: das Modell in Stufen untersuchen</strong></a></p>
 </section>
 <section id="lernweg" class="level2">
-<h2 class="anchored" data-anchor-id="lernweg">Unser Lernweg: vom Stau zur strategischen Wahl</h2>
+<h2 class="anchored" data-anchor-id="lernweg">Vom Stau zur strategischen Wahl</h2>
 <p>Wir beginnen mit wenigen Regeln und ergänzen jeweils <strong>eine neue Erklärungsebene</strong>. MoVe 35 liefert dabei von Beginn an die Frage nach Erreichbarkeit und knappem Stadtraum; die ersten Beispiele isolieren Mechanismen, bevor wir Marburg untersuchen.</p>
 <div class="verkehr-grafik">
 <p><img src="../images/lernweg.svg" class="img-fluid" alt="Lernweg: reaktiver Stau in Traffic Basic, Spurwechsel als kurze Brücke, strategische Routenwahl bei Braess, danach Straßenraum und adaptives Lernen im Marburger Modell. Strategische Marburg-Erweiterung ist ein Ausblick."></p>
@@ -1229,8 +1235,8 @@ ul.task-list li input[type="checkbox"] {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../../blocks/03-verkehr/pages/verkehr-modell.html" class="pagination-link" aria-label="Teil 2: Straßenraum, Lernen und Zielprüfung">
-        <span class="nav-page-text">Teil 2: Straßenraum, Lernen und Zielprüfung</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../../blocks/03-verkehr/pages/verkehr-sitzung2.html" class="pagination-link" aria-label="Sitzung 2: Bustakt und Parkgebühr">
+        <span class="nav-page-text">Sitzung 2: Bustakt und Parkgebühr</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -1,0 +1,290 @@
+;; Sitzung 2 · MoVe 35
+;; Modell 1: Fahrzeugzellen, Busbelegung, Parkraum und Fußetappen.
+;; Zwei frei einstellbare Vergleichsfälle im selben Korridor.
+globals [gruppen takt parkgebuehr buszugang wahl? aktiver-fall ergebnisse busfahrten
+  letzte-freigabe parkbelegung max-zulauf]
+breed [reisende reisender]
+breed [fahrzeuge fahrzeug]
+reisende-own [gruppe frei-ab ankunft-bis grundmodus modus bus-verfuegbar?
+  gewohnheit zustand fertig-ab ankunft-tick einstiegswartezeit]
+fahrzeuge-own [gruppe modus passagiere route front laenge]
+
+to startup
+  setup
+end
+
+to setup
+  lade-fall "A"
+end
+
+to lade-fall [ speicherplatz ]
+  let bisher ifelse-value (is-list? ergebnisse) [ergebnisse] [[]]
+  clear-all
+  set ergebnisse bisher
+  set aktiver-fall speicherplatz
+  set takt bustakt
+  set parkgebuehr gebuehr
+  set buszugang busalternative
+  set wahl? wahl-anpassen?
+  set gruppen [0 1 2]
+  set letzte-freigabe 94
+  set parkbelegung [[] [] []]
+  strasse-zeichnen
+  personen-anlegen
+  reset-ticks
+  ausgabe
+end
+
+to personen-anlegen
+  foreach gruppen [ g ->
+    foreach (range 40) [ i ->
+      create-reisende 1 [
+        hide-turtle
+        set gruppe g
+        set frei-ab 2 + 2 * i + 7 * g
+        set ankunft-bis 150 + 8 * g
+        set grundmodus ifelse-value (i mod 10 < 5) ["Pkw"]
+          [ifelse-value (i mod 10 < 9) ["Bus"] ["Rad"]]
+        ;; Von 20 ursprünglichen Pkw-Personen je Gruppe erhöht ein größerer
+        ;; Buszugang die Zahl mit Alternative, ohne Zugänge anderer zu entfernen.
+        let rang 4 * (i mod 10) + floor (i / 10)
+        set bus-verfuegbar? (grundmodus = "Bus" or
+          (grundmodus = "Pkw" and rang < 20 * buszugang / 100))
+        set gewohnheit 2 + 3 * ((i + 2 * g) mod 7)
+        set modus grundmodus
+        if wahl? and grundmodus = "Pkw" and bus-verfuegbar? [
+          let bus-kosten takt / 2 + fussdauer "Bus" g
+          let pkw-kosten 4 + fussdauer "Pkw" g + parkgebuehr
+          if bus-kosten + gewohnheit < pkw-kosten [ set modus "Bus" ]
+        ]
+        set zustand "geplant"
+        set ankunft-tick -1
+      ]
+    ]
+  ]
+end
+
+to go
+  if not any? reisende [ setup ]
+  if not any? reisende with [zustand != "angekommen"] [ stop ]
+  parkplaetze-freigeben
+  nachfrage-freigeben
+  if ticks mod takt = 0 [ bus-abfahren ]
+  fahrzeuge-bewegen
+  einfahren
+  set max-zulauf max (list max-zulauf count fahrzeuge with [front = -1])
+  ask reisende with [zustand = "zu-fuss" and fertig-ab <= ticks] [
+    set ankunft-tick ticks set zustand "angekommen" hide-turtle
+  ]
+  tick
+  ifelse not any? reisende with [zustand != "angekommen"] [
+    fall-speichern ausgabe
+  ] [
+    if ticks mod 10 = 0 [ ausgabe ]
+  ]
+end
+
+to nachfrage-freigeben
+  foreach sort reisende with [zustand = "geplant" and frei-ab <= ticks] [ p ->
+    ifelse [modus] of p = "Bus" [ask p [set zustand "wartet-bus"]] [
+      fahrzeug-anlegen ([gruppe] of p) ([modus] of p) (turtle-set p)
+    ]
+  ]
+end
+
+to bus-abfahren
+  foreach gruppen [ g ->
+    let wartende sort reisende with [gruppe = g and zustand = "wartet-bus"]
+    ;; Fester Fahrplan im Nachfragefenster, auch bei einer leeren Abfahrt.
+    if ticks <= letzte-freigabe or not empty? wartende [
+      let sitze 12
+      let einstieg sublist wartende 0 (min (list sitze length wartende))
+      let fahrgaeste turtle-set einstieg
+      ask fahrgaeste [set einstiegswartezeit ticks - frei-ab]
+      fahrzeug-anlegen g "Bus" fahrgaeste
+      set busfahrten busfahrten + 1
+    ]
+  ]
+end
+
+to fahrzeug-anlegen [ g m mitreisende ]
+  ask mitreisende [set zustand "im-fahrzeug"]
+  create-fahrzeuge 1 [ fahrzeug-starten g m mitreisende ]
+end
+
+to fahrzeug-starten [ g m mitreisende ]
+  set gruppe g set modus m set passagiere mitreisende
+  set route fahrtstrecke g
+  set front -1
+  set laenge ifelse-value (m = "Bus") [2] [1]
+  set shape "fahrzeug"
+  set color fahrfarbe m
+  set size ifelse-value (m = "Bus") [1.65] [0.85]
+  set heading ifelse-value (g = 2) [270] [90]
+  hide-turtle
+end
+
+to-report fahrtstrecke [ g ]
+  ;; 0 Außenorte → Innenstadt, 1 Außenorte → Lahnberge,
+  ;; 2 Tal → Pharma. Die Gegenrichtung hat eigene Fahrzellen.
+  if g = 2 [report map [ x -> patch x 18 ] (reverse (range 6 59))]
+  let stamm map [ x -> patch x 14 ] (range 5 44)
+  if g = 0 [report sentence stamm (map [ x -> patch x 14 ] (range 44 54))]
+  let querung map [ y -> patch 43 y ] (range 15 27)
+  report (sentence stamm querung (map [ x -> patch x 26 ] (range 44 60)))
+end
+
+to fahrzeuge-bewegen
+  let auf-strasse sort-by [[a b] ->
+    ifelse-value ([front] of a = [front] of b)
+      [[who] of a < [who] of b]
+      [[front] of a > [front] of b]]
+    fahrzeuge with [front >= 0]
+  foreach auf-strasse [ f ->
+    ask f [
+      ifelse front = length route - 1 [ ziel-erreichen ] [
+        let naechster item (front + 1) route
+        let rot? [pxcor] of naechster = 34 and ticks mod 16 >= 10
+        let bewegt-sich? modus != "Rad" or ticks mod 2 = 0
+        if bewegt-sich? and not rot? and fahrzellen-frei? (front + 1) [
+          face naechster move-to naechster set front front + 1
+        ]
+      ]
+    ]
+  ]
+end
+
+to einfahren
+  ;; Nach Richtung getrennte FIFO-Schlangen vor dem sichtbaren Netz.
+  foreach [false true] [ westwaerts? ->
+    let schlange sort fahrzeuge with [front = -1 and (gruppe = 2) = westwaerts?]
+    if not empty? schlange [
+      ask first schlange [
+        if fahrzellen-frei? (laenge - 1) [
+          set front laenge - 1 move-to item front route show-turtle
+        ]
+      ]
+    ]
+  ]
+end
+
+to-report fahrzellen-frei? [ neue-front ]
+  let platz sublist route (max (list 0 (neue-front - laenge + 1))) (neue-front + 1)
+  report not any? other fahrzeuge with [front >= 0 and not empty?
+    (filter [zelle -> member? zelle platz] (sublist route (max (list 0 (front - laenge + 1))) (front + 1)))]
+end
+
+to ziel-erreichen
+  if modus = "Pkw" [
+    let belegt item gruppe parkbelegung
+    ;; Volle Zielstellplätze halten den Pkw am Ende seines Straßenastes auf.
+    if length belegt >= 12 [ stop ]
+    set parkbelegung replace-item gruppe parkbelegung (lput (ticks + 36) belegt)
+  ]
+  let m modus
+  let start patch-here
+  ask passagiere [
+    set zustand "zu-fuss"
+    set fertig-ab ticks + fussdauer m gruppe + ifelse-value (m = "Pkw") [4] [0]
+    set shape "punkt" set color [119 78 151] set size 0.55
+    setxy ([pxcor] of start + 0.7 * ((who mod 3) - 1))
+      ([pycor] of start + ifelse-value (gruppe = 2) [2] [-2])
+    show-turtle
+  ]
+  die
+end
+
+to parkplaetze-freigeben
+  set parkbelegung map [termine -> filter [ablauf -> ablauf > ticks] termine] parkbelegung
+end
+
+to-report fussdauer [ m g ]
+  let basis ifelse-value (m = "Pkw") [7] [ifelse-value (m = "Bus") [4] [3]]
+  report basis + ifelse-value (g = 1) [3] [0]
+end
+
+to-report fahrfarbe [ m ]
+  if m = "Pkw" [ report [183 65 43] ]
+  if m = "Bus" [ report [17 100 155] ]
+  report [24 120 84]
+end
+
+to strasse-zeichnen
+  ask patches [set pcolor [248 249 250] set plabel "" set plabel-color [35 52 67]]
+  ask patches with [pxcor >= 17 and pxcor <= 34 and pycor >= 11 and pycor <= 21] [
+    set pcolor [229 232 234]
+  ]
+  foreach gruppen [g -> ask (patch-set fahrtstrecke g) [set pcolor [183 194 204]]]
+  ask patches with [pxcor = 34 and member? pycor [14 18]] [set pcolor [120 136 151]]
+  beschrifte 17 10 "Westliche Ortsteile"
+  beschrifte 18 24 "Pharmastandorte"
+  beschrifte 35 23 "Marbach / Ketzerbach"
+  beschrifte 36 16 "hin →"
+  beschrifte 32 19 "← Gegenverkehr"
+  beschrifte 61 10 "Innenstadt"
+  beschrifte 62 29 "Lahnberge · Uni / Klinik"
+  beschrifte 60 21 "Zulauf aus dem Tal"
+  beschrifte 44 8 "Talquerung und Aufstieg (Schema)"
+  beschrifte 39 5 "Pkw rot · Bus blau · Rad grün · letzte Fußetappe violett"
+end
+
+to beschrifte [ x y name ]
+  ask patch x y [set plabel name]
+end
+
+to fall-speichern
+  let pkw count reisende with [modus = "Pkw"]
+  let eingaben (list takt parkgebuehr buszugang wahl?)
+  let zeile (list aktiver-fall eingaben pkw (mittelzeit "Pkw") (mittelzeit "Bus")
+    (map [g -> count reisende with [gruppe = g and ankunft-tick <= ankunft-bis]] gruppen)
+    (precision (mean [einstiegswartezeit] of reisende with [modus = "Bus"]) 1))
+  set ergebnisse lput zeile (filter [eintrag -> first eintrag != aktiver-fall] ergebnisse)
+end
+
+to-report mittelzeit [ m ]
+  let gruppe-m reisende with [modus = m and zustand = "angekommen"]
+  if not any? gruppe-m [report "–"]
+  report precision (mean [ankunft-tick - frei-ab] of gruppe-m) 1
+end
+
+to ausgabe
+  clear-output
+  output-print (word "Geladen: " aktiver-fall " | " (einstellungen (list takt parkgebuehr buszugang wahl?)))
+  output-print (word "Ziel erreicht: " count reisende with [zustand = "angekommen"] " / 120"
+    " | Pkw-Wege: " count reisende with [modus = "Pkw"] " (Zielmarke 30)"
+    " | Warten: " count fahrzeuge with [front = -1] " Fzg. vor dem Netz, "
+    count reisende with [zustand = "wartet-bus"] " Personen an der Haltestelle")
+  output-print ""
+  output-print "Abgeschlossene Fälle"
+  foreach ["A" "B"] [ platz ->
+    let gespeichert filter [eintrag -> first eintrag = platz] ergebnisse
+    ifelse empty? gespeichert [ output-print (word platz " | ausstehend") ] [
+      let eintrag first gespeichert
+      output-print (word platz " | " einstellungen (item 1 eintrag))
+    ]
+  ]
+  if not empty? ergebnisse [
+    output-print ""
+    output-print "Fall | Pkw-Wege | Reisezeit Pkw / Bus | Buswartezeit | Pünktlich Stadt / Uni-Klinik / Pharma"
+    foreach (sort-by [[a b] -> first a < first b] ergebnisse) [ eintrag ->
+      let punkt item 5 eintrag
+      output-print (word first eintrag "    | " (spalte item 2 eintrag 8) " | "
+        (spalte (word item 3 eintrag " / " item 4 eintrag) 19) " | " (spalte item 6 eintrag 12) " | "
+        item 0 punkt " / " item 1 punkt " / " item 2 punkt "   (je 40)")
+    ]
+  ]
+  if not any? reisende with [zustand != "angekommen"] [
+    output-print (word "Fall " aktiver-fall ": " busfahrten " Busabfahrten | "
+      max-zulauf " Fahrzeuge maximal vor dem Netz")
+  ]
+end
+
+to-report einstellungen [ eingaben ]
+  report (word "Takt " item 0 eingaben " | Gebühr " item 1 eingaben " | Busalternative "
+    item 2 eingaben " % | Wahl " ifelse-value (item 3 eingaben) ["anpassbar"] ["fest"])
+end
+
+to-report spalte [ wert breite ]
+  let inhalt word wert ""
+  report word inhalt (substring "                        " 0 (max (list 0 (breite - length inhalt))))
+end

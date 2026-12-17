@@ -1,0 +1,154 @@
+---
+title: "Sitzung 2: Begründung, Umfang und Prüfstand"
+date: 2026-12-17
+---
+
+## Wiederaufnahme: aktueller Stand vom 17. Dezember
+
+**Die aktuelle Kursseite verwendet `verkehr-sitzung2`, nicht mehr
+`wege-satelliten`.** Die folgenden älteren Abschnitte dokumentieren den vorherigen
+Ansatz und sind keine Beschreibung des aktuellen Unterrichtsmodells.
+
+Die jüngste Umsetzung bietet drei Eingaben (Bustakt, Parkgebühr und Busalternative)
+und einen Schalter für anpassbare Verkehrsmittelwahl. A und B speichern selbst
+konstruierte Vergleichsfälle. Eingaben werden beim Laden eingefroren; erst ein
+abgeschlossener Lauf ersetzt das Ergebnis seines Speicherplatzes. Die Kursseite
+fordert ein eigenes Modellierungsargument aus Fragestellung, Vergleich, Erwartung,
+Beobachtung und Aussagegrenze.
+
+Aktuelle Dateien:
+
+- Kursseite: `blocks/03-verkehr/pages/verkehr-sitzung2.qmd`.
+- Modellcode: `blocks/03-verkehr/scripts/verkehr-sitzung2.nls`.
+- Desktopmodell: `blocks/03-verkehr/scripts/verkehr-sitzung2.nlogox`.
+- Offline-Webversion: `blocks/03-verkehr/models/verkehr-sitzung2.html`.
+- Generator: `python3 blocks/03-verkehr/scripts/sitzung2-bauen.py`.
+
+Bei der Unterbrechung waren Kursseite und Webmodell bereits aktualisiert, ihre
+Kopien unter `docs` aber noch älter. Die neu gerenderte Kursseite lag in
+`/tmp/marburg-sitzung2-render`. Auch die Startseite musste nach ihrer letzten
+Textänderung erneut gerendert werden. Der Suchindex enthielt überholte Abschnitte
+früherer Versionen derselben Seite. Bei der Wiederaufnahme wurden die drei
+betroffenen Seiten neu gerendert, die Ausgabekopien übernommen und die Sucheinträge
+dieser Seiten vollständig ersetzt. Die lokalen Dateiverweise der drei Seiten und
+die Abschnittsziele der Sitzung-2-Sucheinträge wurden geprüft; `git diff --check`
+war ohne Befund. Zum Rendern muss neben der temporären Projektkopie auch
+`XDG_CACHE_HOME=/tmp/marburg-sitzung2-cache` gesetzt sein, damit Quarto seinen
+Cache innerhalb der beschreibbaren Verzeichnisse anlegen kann.
+
+Die aktuelle Offline-Webversion wurde bei der Wiederaufnahme mit dem eingebetteten
+NetLogo-Web-Compiler und der Web-Engine unter Node geprüft: Referenz mit 60 Pkw,
+Maßnahmenfall mit 34 Pkw, eingefrorene Eingaben und zwei erhaltene A/B-Ergebnisse.
+Der bereits vorhandene Desktop-Prüflauf unter
+`/tmp/move35-sitzung2-test/own-cases.log` meldet ebenfalls PASS für Eingaben,
+Speicherplätze, den bekannten Maßnahmenfall, Grenzwerte und feste Wahl.
+Diese temporären Prüfhilfen sind keine dauerhaft im Repository abgelegte Tests.
+
+Keine Browser-, GUI- oder KDE-Prozesse starten. Die sichtbare Darstellung und
+Bedienung bleiben durch den Nutzer zu prüfen. Kein Commit und keine Veröffentlichung
+erfolgt im Rahmen dieser Wiederaufnahme.
+
+## Früherer Stand: gerichtetes Satellitennetz
+
+## Didaktische Entscheidung
+
+Die erste Sitzung hat stattgefunden; ihre Materialien bleiben erhalten. Modal Split
+und die Anteilsdiagramme waren unter Zeitdruck und mit dem undurchsichtigen bisherigen
+Modell keine tragfähige Voraussetzung für eine weitere große Simulation. Sitzung 2
+macht deshalb Modellbildung selbst zum Gegenstand: vorhersagen, beobachten, eine
+Netzannahme ändern, erneut vergleichen und den Realitätsbezug begründen.
+
+Aus Sitzung 1 werden MoVe 35, Agent/Zustand/Regel, verfügbare Alternativen sowie die
+Trennung von Annahme und Ergebnis unmittelbar gebraucht. Traffic Basic und Braess
+bleiben bekannte Mechanismenbeispiele, werden aber nicht erneut als Übungen verlangt.
+Modal Split, Zielquote, Zufriedenheit und Lernen bleiben Bestandteil des größeren
+Lehrvorhabens, ohne Zugangsvoraussetzung oder Berechnung in diesem ersten Schritt zu sein.
+
+Der Anschluss an den Gesamtkurs ist derselbe Arbeitsgang wie bei Stadtklima und
+Starkregen: Fragestellung, begründete Reduktion, überprüfbarer Vergleich, Aussagegrenze.
+Die neue Besonderheit ist die gerichtete und verbindlich geregelte Verbindung.
+
+## Abstraktion
+
+Die vom Nutzer bereitgestellte Konzeptskizze dient ausschließlich als Quelle für das
+Satellitenprinzip. Der Nutzer hat ausdrücklich klargestellt, dass Ortsteil- und
+Bahnpositionen darin falsch liegen. Die Skizze wird deshalb nicht als geografische
+Grundlage oder Bestandskarte übernommen. A/B im neuen Modell sind generische
+Anschlussbezeichnungen und haben nichts mit den alten A/B-Spurwidmungsfällen zu tun.
+
+Das Modell enthält elf Orte und vierzehn gerichtete Verbindungen. Zwei Fahrtrichtungen
+der B3 besitzen jeweils getrennte Ein- und Ausfahrten. Ein Quartiersziel kann über
+unterschiedliche Verbindungen erreicht und verlassen werden. Kreuzungen ohne Punkt
+verbinden die Kanten nicht. NetLogo-Koordinaten dienen allein der Darstellung.
+
+Erhalten wird die für die Frage ausreichende Struktur; es wird kein vollständiger
+Marburger Istzustand behauptet. Es werden keine Ortslagen, Straßenlängen, Verkehrszahlen
+oder aktuellen temporären Verkehrsführungen erfunden. Der Anspruch auf eine reale
+Bestandsrekonstruktion bleibt ein weiterer, ausdrücklich datenbedürftiger Arbeitsschritt.
+Ein Abruf öffentlicher OSM-Daten wurde zur Orientierung untersucht, ist aber keine
+Datenquelle des bewusst synthetischen Modells.
+
+## Handhabbarkeit und Tätigkeit der Studierenden
+
+Drei Tasten, eine Netzansicht, ein Textfeld. Keine Slider, Schalter, Monitore oder Plots.
+Je Klick wird eine gerichtete Kante durchlaufen. Der sichtbare Verlauf und die Textfolge
+sind dieselbe Modellbewegung. Der Agent benutzt einen vom Netz berechneten Weg;
+der Rückweg wird unabhängig vom Hinweg gesucht.
+
+Der Quellcode beginnt mit dem Netzaufbau. Der gestützte Eingriff aktiviert genau eine
+als kontrafaktisch gekennzeichnete Auffahrt. Die Studierenden prüfen Vorhersage und
+Ergebnis und stellen danach die Baseline wieder her. Sie müssen die Hilfsverfahren
+zur Wegsuche und Zeichnung dafür nicht beherrschen. Die Aufgabe bleibt offen für eine
+begründete eigene Verbindung, ohne zusätzliche Bedienelemente vorzusehen.
+
+Die Breitensuche wählt einen Weg mit möglichst wenigen Modellabschnitten. Dieser
+Algorithmus ist eine weitere Annahme: Keine Aussage über schnellste oder kürzeste
+reale Fahrten. Im Baseline-Versuch ist der jeweilige Weg zum gewählten Ziel eindeutig.
+Mit einer Zusatzverbindung wird eine alternative Netzannahme sichtbar.
+
+## Erwartete Beobachtung
+
+Hinweg: von-nord → abfahrt-a → quartier-nord → ziel.
+
+Rückweg: ziel → quartier-sued → auffahrt-a → nach-nord.
+
+Mit der zusätzlichen Test-Auffahrt:
+ziel → quartier-nord → nach-nord.
+
+Der Versuch zeigt eine veränderte Wegeführung. Zusätzliche Fahrten, zusätzliche
+Fahrzeugkilometer, Stau, Lärm und Luftbelastung folgen daraus ohne weitere Daten und
+Modellannahmen nicht. Der Begriff „induzierter Verkehr“ aus der Konzeptskizze wird
+deshalb nicht als bereits nachgewiesene Nachfragesteigerung ausgegeben.
+
+## Dateien und Herstellung
+
+- Kursseite: `blocks/03-verkehr/pages/verkehr-sitzung2.qmd`.
+- Code: `blocks/03-verkehr/scripts/wege-satelliten.nls`.
+- NetLogo-Modell: gleichnamige `.nlogox`.
+- Offline-Webversion: `blocks/03-verkehr/models/wege-satelliten.html`.
+- Generator: `python3 blocks/03-verkehr/scripts/wege-bauen.py`.
+- Fachliche Kernprüfung: `bash blocks/03-verkehr/tests/wege-pruefen.sh '/home/creu/apps/NetLogo 7.0.0/NetLogo 7.0.0'`.
+
+Die Webversion verwendet die bereits lokal vorhandene NetLogo-Web-Laufzeit mit deren
+Lizenzhinweisen. Das eingebettete Modell wird vollständig durch das neue XML ersetzt.
+Der Download bleibt eigenständig; Netz und Laufzeit benötigen keine Serververbindung.
+In der eingebetteten Ansicht sind Editorpanels ausgeblendet. Im eigenen Tab ist der
+NetLogo-Code für die Aufgabe zugänglich. Die Kursseite skaliert das Modell auf ihre
+Inhaltsbreite; der eigene Tab bleibt die größere Arbeitsfläche.
+
+## Prüfstand und Nutzerpräferenz
+
+Die fachliche Kernprüfung hat 22 Bedingungen in echtem NetLogo 7 geprüft: gerichtete
+Hin-/Rückwege, ein Agent, genau eine Kante je Schritt, Ankunft, fehlende Verbindung,
+keine erfundene B3-Wende, Zusatzverbindung und Zurücksetzen. Danach wurden Beschriftungen,
+Startausrichtung und Web-Einbettung angepasst; weitere Laufzeittests sind offen.
+
+Nach dem ausdrücklichen Nutzerhinweis werden keine weiteren GUI-, Browser- oder
+KDE-Prozesse gestartet. Der interaktive Browser-/Desktop-Test wird dem Nutzer überlassen.
+Die vorher versuchte Browserprüfung konnte Chrome in der Sandbox nicht starten;
+sie liefert keinen Nachweis einer geprüften Webdarstellung.
+
+Quarto scheitert im eingeschränkten Arbeitsverzeichnis am virtuellen `.codex`-Eintrag.
+Die Seiten werden deshalb in einer temporären Kopie unter `/tmp/marburg-sitzung2-render`
+gerendert und die erzeugten Dateien anschließend nach `docs` übernommen. Dafür ist kein
+GUI-Prozess erforderlich. Es erfolgt kein Commit und keine Veröffentlichung.

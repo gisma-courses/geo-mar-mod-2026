@@ -1,0 +1,226 @@
+;; Sitzung 2, Schritt 1: ein Agent in einem gerichteten Lehrnetz.
+;; Das Schema erhält Anschlussrichtungen, nicht die Geografie Marburgs.
+globals [ weg position-im-weg fahrt status hinfarbe rueckfarbe ]
+breed [ orte ort ]
+breed [ fahrende fahrender ]
+breed [ texte text-agent ]
+directed-link-breed [ strassen strasse ]
+orte-own [ kennung ]
+strassen-own [ bezeichnung testverbindung? hin-benutzt? rueck-benutzt? ]
+
+;; HIER MODELLIEREN: Eine Straße erlaubt nur die angegebene Richtung.
+;; Zwei Richtungen brauchen zwei Einträge. Namen sind eindeutige Kennungen.
+to netz-bauen
+  neuer-ort "von-nord"      65 64
+  neuer-ort "abfahrt-a"     65 50
+  neuer-ort "auffahrt-b"    65 39
+  neuer-ort "nach-sued"     65  7
+  neuer-ort "von-sued"      80  7
+  neuer-ort "abfahrt-b"     80 21
+  neuer-ort "auffahrt-a"    80 32
+  neuer-ort "nach-nord"     80 64
+  neuer-ort "quartier-nord" 39 50
+  neuer-ort "quartier-sued" 39 21
+  neuer-ort "ziel"          14 36
+
+  ;; B3: getrennte Richtungen, keine Wende zwischen den Fahrbahnen.
+  verbinde "von-nord"   "abfahrt-a"  "B3 nach Süden"
+  verbinde "abfahrt-a"  "auffahrt-b" "B3 nach Süden"
+  verbinde "auffahrt-b" "nach-sued"  "B3 nach Süden"
+  verbinde "von-sued"  "abfahrt-b"  "B3 nach Norden"
+  verbinde "abfahrt-b" "auffahrt-a" "B3 nach Norden"
+  verbinde "auffahrt-a" "nach-nord" "B3 nach Norden"
+
+  ;; Satellitenprinzip: Ab- und Auffahrten liegen versetzt.
+  verbinde "abfahrt-a"     "quartier-nord" "Abfahrt A ins Quartier"
+  verbinde "quartier-nord" "auffahrt-b"    "Auffahrt B nach Süden"
+  verbinde "abfahrt-b"     "quartier-sued" "Abfahrt B ins Quartier"
+  verbinde "quartier-sued" "auffahrt-a"    "Auffahrt A nach Norden"
+
+  ;; Quartierswege: je eine Verbindung pro Fahrtrichtung.
+  verbinde "quartier-nord" "ziel" "Nördlicher Quartiersweg"
+  verbinde "ziel" "quartier-nord" "Nördlicher Quartiersweg"
+  verbinde "quartier-sued" "ziel" "Südlicher Quartiersweg"
+  verbinde "ziel" "quartier-sued" "Südlicher Quartiersweg"
+
+  ;; EXPERIMENT: Entferne nur die beiden Semikolons der nächsten Zeile.
+  ;; Eine zusätzlich ANGENOMMENE Auffahrt; sie gehört nicht zum Ausgangsnetz.
+  ;; teststrasse "quartier-nord" "nach-nord" "Zusätzliche Test-Auffahrt"
+end
+
+;; Der Agent hat Ort, Ziel, Weg und Fortschritt. Die Regel ist:
+;; Folge der nächsten erlaubten Straße; am Ziel endet die Fahrt.
+to startup
+  setup
+end
+
+to setup
+  clear-all
+  set hinfarbe [17 109 137]
+  set rueckfarbe [190 77 38]
+  ask patches [ set pcolor [249 250 251] ]
+  netz-bauen
+  beschriften
+  set fahrt "Hinweg"
+  fahrt-beginnen "von-nord" "ziel"
+end
+
+to hinweg
+  setup
+end
+
+to rueckweg
+  if not any? orte [ setup ]
+  ask fahrende [ die ]
+  ask strassen [ set rueck-benutzt? false ]
+  set fahrt "Rückweg"
+  fahrt-beginnen "ziel" "nach-nord"
+end
+
+to fahrt-beginnen [ start zielname ]
+  set weg finde-weg start zielname
+  set position-im-weg 0
+  reset-ticks
+  ifelse empty? weg [
+    set status "Kein erlaubter Weg. Prüfe Richtung und Verbindungen im Code."
+  ] [
+    create-fahrende 1 [
+      set shape "fahrpfeil" set size 2.4
+      set color ifelse-value (fahrt = "Hinweg") [hinfarbe] [rueckfarbe]
+      move-to ort-mit start
+      if length weg > 1 [face ort-mit (item 1 weg)]
+    ]
+    set status "Bereit. Vermute den Weg, dann klicke Ein Abschnitt."
+  ]
+  darstellung
+end
+
+to go
+  if empty? weg [ stop ]
+  if position-im-weg >= length weg - 1 [ stop ]
+  let a ort-mit (item position-im-weg weg)
+  let b ort-mit (item (position-im-weg + 1) weg)
+  let verbindung [out-strasse-to b] of a
+  if verbindung = nobody [
+    set status "Weg unterbrochen: Die benötigte gerichtete Straße fehlt."
+    darstellung
+    stop
+  ]
+  ask fahrende [ face b move-to b ]
+  ask verbindung [
+    ifelse fahrt = "Hinweg" [set hin-benutzt? true] [set rueck-benutzt? true]
+  ]
+  set position-im-weg position-im-weg + 1
+  tick
+  set status [bezeichnung] of verbindung
+  if position-im-weg = length weg - 1 [ set status word status " | Ziel erreicht." ]
+  darstellung
+end
+
+;; Hilfsverfahren: Breitensuche findet einen Weg mit wenigen Netzabschnitten.
+;; Abschnitte haben keine einheitliche Länge; dies ist keine Reisezeitoptimierung.
+to-report finde-weg [ start zielname ]
+  let offen (list (list start))
+  let besucht (list start)
+  while [not empty? offen] [
+    let kandidat first offen
+    set offen but-first offen
+    let aktuell last kandidat
+    if aktuell = zielname [ report kandidat ]
+    let nachbarn sort [kennung] of ([out-strasse-neighbors] of ort-mit aktuell)
+    foreach nachbarn [ n ->
+      if not member? n besucht [
+        set besucht lput n besucht
+        set offen lput (lput n kandidat) offen
+      ]
+    ]
+  ]
+  report []
+end
+
+to neuer-ort [ name x y ]
+  if any? orte with [kennung = name] [error (word "Doppelter Ort: " name)]
+  create-orte 1 [
+    set kennung name setxy x y
+    set shape "circle" set size 1.15 set color [50 65 78]
+  ]
+end
+
+to-report ort-mit [ name ]
+  let gefunden one-of orte with [kennung = name]
+  if gefunden = nobody [error (word "Unbekannter Ort: " name)]
+  report gefunden
+end
+
+to verbinde [ von nach name ]
+  let b ort-mit nach
+  ask ort-mit von [
+    if out-strasse-to b = nobody [
+      create-strasse-to b [
+        set bezeichnung name set testverbindung? false
+        set hin-benutzt? false set rueck-benutzt? false
+        set color [181 190 198] set thickness 0.3
+      ]
+    ]
+  ]
+end
+
+to teststrasse [ von nach name ]
+  verbinde von nach name
+  ask [out-strasse-to (ort-mit nach)] of ort-mit von [ set testverbindung? true ]
+end
+
+to darstellung
+  ask strassen [
+    set color ifelse-value testverbindung? [[141 71 151]] [[181 190 198]]
+    set thickness ifelse-value testverbindung? [0.45] [0.3]
+    if hin-benutzt? [set color hinfarbe set thickness 0.65]
+    if rueck-benutzt? [set color rueckfarbe set thickness 0.65]
+  ]
+  clear-output
+  output-print (word fahrt " | " status)
+  if not empty? weg [
+    output-print (word "Besucht: " (pfadtext (sublist weg 0 (position-im-weg + 1))))
+  ]
+  if any? strassen with [testverbindung?] [
+    output-print "TESTNETZ: Die violette Zusatzverbindung ist eine Modellannahme."
+  ]
+end
+
+to-report pfadtext [ namen ]
+  if empty? namen [report ""]
+  let s first namen
+  foreach but-first namen [ n -> set s (word s " → " n) ]
+  report s
+end
+
+to text-an [ x y inhalt farbe ]
+  create-texte 1 [
+    setxy x y set shape "circle" set size 0
+    set label inhalt set label-color farbe
+  ]
+end
+
+to beschriften
+  let dunkel [40 55 68]
+  text-an 47 67 "Abstraktes Lehrnetz · Satellitenprinzip" dunkel
+  text-an 72 67 "von-nord" dunkel
+  text-an 92 67 "nach-nord" dunkel
+  text-an 71 4 "nach-sued" dunkel
+  text-an 92 4 "von-sued" dunkel
+  text-an 69 60 "↓ Süden" dunkel
+  text-an 89 60 "Norden ↑" dunkel
+  text-an 23 37 "ZIEL" dunkel
+  text-an 24 33 "im Quartier" dunkel
+  text-an 52 54 "Quartiersknoten Nord" dunkel
+  text-an 52 17 "Quartiersknoten Süd" dunkel
+  text-an 61 48 "Abfahrt A" dunkel
+  text-an 61 37 "Auffahrt B" dunkel
+  text-an 97 20 "Abfahrt B" dunkel
+  text-an 97 31 "Auffahrt A" dunkel
+  text-an 75 13 "B3" dunkel
+  text-an 49 9 "Blau: Hinweg" hinfarbe
+  text-an 49 6 "Orange: Rückweg" rueckfarbe
+  text-an 49 3 "Grau: übriges Netz" [115 125 135]
+  text-an 54 63 "Kreuzung nur am Punkt · Zeichnung ohne Maßstab" [115 125 135]
+end

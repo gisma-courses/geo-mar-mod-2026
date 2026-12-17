@@ -8,6 +8,12 @@ project:
     - "blocks/03-verkehr/scripts/verkehr-stufe1.nlogox"
     - "blocks/03-verkehr/scripts/verkehr-stufe1.nls"
     - "blocks/03-verkehr/models/verkehr.html"
+    - "blocks/03-verkehr/scripts/wege-satelliten.nlogox"
+    - "blocks/03-verkehr/scripts/wege-satelliten.nls"
+    - "blocks/03-verkehr/models/wege-satelliten.html"
+    - "blocks/03-verkehr/models/verkehr-sitzung2.html"
+    - "blocks/03-verkehr/scripts/verkehr-sitzung2.nlogox"
+    - "blocks/03-verkehr/scripts/verkehr-sitzung2.nls"
     - "blocks/03-verkehr/scripts/kartenband_move_35.pdf"
     - "blocks/03-verkehr/images/*.drawio"
     - "data-local/marburg-*.zip"
@@ -35,6 +41,7 @@ project:
     - "blocks/02-starkniederschlag/pages/starkregen-abnahme.qmd"
     - "blocks/03-verkehr/pages/verkehr-einstieg.qmd"
     - "blocks/03-verkehr/pages/verkehr-modell.qmd"
+    - "blocks/03-verkehr/pages/verkehr-sitzung2.qmd"
     - "blocks/03-verkehr/slides/verkehr-einstieg.qmd"
 
 lang: de
@@ -111,8 +118,10 @@ website:
           contents:
             - href: blocks/03-verkehr/pages/verkehr-einstieg.qmd
               text: "Teil 1: MoVe 35 und Mindesttheorie"
+            - href: blocks/03-verkehr/pages/verkehr-sitzung2.qmd
+              text: "Sitzung 2: Bustakt und Parkgebühr"
             - href: blocks/03-verkehr/pages/verkehr-modell.qmd
-              text: "Teil 2: Straßenraum, Lernen und Zielprüfung"
+              text: "Modell 1: Straßenraum, Lernen und Zielprüfung"
             - href: blocks/03-verkehr/slides/verkehr-einstieg.qmd
               text: "Einführung als Folien"
 

@@ -1,0 +1,86 @@
+---
+title: "Verkehr: Unter welchen Bedingungen sinkt die Pkw-Nachfrage?"
+subtitle: "Sitzung 2 · MoVe 35 am Beispiel Marbach–Lahntal"
+lang: de
+page-layout: full
+format:
+  html:
+    toc: true
+    toc-depth: 2
+---
+
+## Zwei Modelle, unterschiedliche Aussagen
+
+In [Sitzung 1](verkehr-einstieg.qmd) haben wir ein Modell gesehen, das mit Talraum, Abzweigen, Verkehrsmitteln und Parken an Marburg erinnert. In der laufenden Simulation war schwer zu erkennen, welche Regel für eine bestimmte Anzeige verantwortlich ist. Wählen Sie aus [Modell 1](verkehr-modell.qmd) eine Beobachtung, die Sie erklären möchten. Welche Annahmen müssten Sie kennen, um aus der Beobachtung einen Befund zu machen?
+
+Das Modell für Sitzung 2 legt ausgewählte Zusammenhänge aus Modell 1 offen und passt den Straßenraum und die Wegebeziehungen an den Marburger Fall an. **MoVe 35 liefert die Untersuchungsfrage: Unter welchen Bedingungen lassen sich Pkw-Wege im betrachteten Korridor halbieren und wichtige Ziele weiterhin gut erreichen?** Der Endbericht unterscheidet die Anforderungen der Lahnberge und der Behringwerke und behandelt Busbevorrechtigung in den Abschnitten 5.3.1, 5.3.2 und C1.4. [MoVe 35: Endbericht 2023](https://rim.ekom21.de/lahntal/sdnetrim/UGhVM0hpd2NXNFdFcExjZSZy0g7C98OukMu5O3CtDTnJPzliQvABntq2OAesnO3C/23_06_15_move35_endbericht.pdf).
+
+Wie bei Stadtklima und Starkregen prüfen wir, welche Vereinfachung für eine Aussage ausreicht. Aus Sitzung 1 brauchen wir dafür die Begriffe **lokale Fahrzeugregeln**, **verfügbare Alternativen** und **Personenwege**. Im Verkehrsmodell können Sie außerdem zwischen vorgegebenem Verhalten und einer einfachen Reaktion auf Angebot und Gebühren unterscheiden.
+
+## Was aus Modell 1 in den Marburger Lehrfall eingeht
+
+Wir übernehmen die **vollständige Wegekette**: Warten, Fahren, gegebenenfalls Parken und der letzte Fußweg. Auch Busse benötigen Straßenraum. Im engen Abschnitt Marbach–Ketzerbach gilt **eine Spur je Richtung**. Der Bus teilt sie mit Pkw und Rad. Die alte Versuchsanordnung mit zwei gleichgerichteten Spuren passt hier nicht.
+
+| Wegegruppe | Im Netz dargestellt |
+|---|---|
+| Westliche Ortsteile → Innenstadt | Fahrt durch den engen Korridor ins Tal |
+| Westliche Ortsteile → Uni/Klinikum | Derselbe westliche Zulauf, anschließend Talquerung und Aufstieg |
+| Tal → Pharmastandorte | Gegenverkehr durch den engen Korridor |
+
+Die Talquerung und der Aufstieg sind zu einem Ast zusammengefasst. Lahn, Bahn und B3 erklären, weshalb Querverbindungen begrenzt sind. Einzelne B3-Anschlüsse und Nord-/Südalternativen werden in diesem Versuch nicht unterschieden. Der schmale Gehwegbereich ist Hintergrund des Falles. Die violetten Markierungen am Ziel stehen für Personen in der letzten Fußetappe, deren Dauer in die Reisezeit eingeht.
+
+**Die Bezugsgröße sind 120 modellierte Hinwege.** Pro Zielgruppe sind zunächst 20 Pkw-, 16 Bus- und vier Radwege vorgegeben. Damit sind **60 Pkw-Wege die Ausgangsbasis und 30 die Prüfmarke**. Eine Person pro Pkw ist eine Lehrannahme. Nachfrage, Stellplätze und Ankunftsfristen sind für alle Fälle gleich. Die Zeitwerte bleiben Modell-Ticks.
+
+## Einen eigenen Vergleich konstruieren
+
+**Formulieren Sie eine überprüfbare Aussage zu MoVe 35.** Entscheiden Sie, welche Eigenschaft aus Modell 1 Sie dazu brauchen, welche Details Sie weglassen können und woran Sie ein Ergebnis erkennen würden. Wählen Sie dann Ihre Eingaben. Sie können einen einzelnen Einfluss prüfen oder zwei Maßnahmen zu einem Paket zusammenfassen. Für die Wirkung eines Pakets halten Sie Vergleichsläufe mit den Einzelmaßnahmen fest.
+
+| Einstellung | Was sich damit im Modell ändert |
+|---|---|
+| **Bustakt** | Abfahrtsintervall in Modell-Ticks. Ein kleinerer Wert bedeutet häufigere Abfahrten und mehr Busse im Straßenraum. |
+| **Parkgebühr** | Verbindliche Kostenpunkte für jeden Pkw-Weg. Null bedeutet gebührenfrei. Die Höhe wird bei anpassbarer Wahl im Kostenvergleich berücksichtigt. |
+| **Busalternative** | Anteil der ursprünglich Pkw-Fahrenden **je Zielgruppe**, die einen brauchbaren Busanschluss haben. Bei 60 % sind das 12 der 20 Pkw-Fahrenden pro Gruppe, insgesamt 36. |
+| **Wahl anpassbar?** | Bei ausgeschaltetem Schalter bleiben die Verkehrsmittel fest vorgegeben. Bei eingeschaltetem Schalter können ursprüngliche Pkw-Fahrende mit Busalternative wechseln. Das Modell vergleicht erwartete Wartezeit, Fußweg, Gewohnheit und Parkgebühr. |
+
+**A und B sind Speicherplätze für Ihre eigenen Fälle.** Stellen Sie Ihre Referenz ein, klicken Sie **A laden** und danach **Start / Stopp**. Nach **120 / 120** ist das Ergebnis gespeichert. Stellen Sie Ihren Gegenfall ein, klicken Sie **B laden** und starten Sie erneut. Die Eingaben werden jeweils beim Laden übernommen. Die Tabelle zeigt die tatsächlich verwendeten Einstellungen. Ein neuer vollständiger Lauf ersetzt das Ergebnis seines Speicherplatzes. Halten Sie weitere Läufe in Ihren Notizen fest.
+
+[**NetLogo Web in einem eigenen Tab öffnen**](../models/verkehr-sitzung2.html) · [**NetLogo-Datei herunterladen**](../scripts/verkehr-sitzung2.nlogox) · [Quellcode ansehen](../scripts/verkehr-sitzung2.nls)
+
+<div style="position:relative; width:100%; max-width:900px; overflow:hidden; height:870px;">
+<iframe id="sitzung2-modell" src="../models/verkehr-sitzung2.html" title="MoVe 35: Bustakt, Parkgebühr und Erreichbarkeit" width="900" height="870" loading="lazy" style="width:900px; max-width:none; transform-origin:top left; border:1px solid #9aafbd; border-radius:6px; background:white;"></iframe>
+</div>
+
+<script>
+(() => {
+  const frame = document.getElementById('sitzung2-modell');
+  const wrapper = frame.parentElement;
+  const fit = () => {
+    const scale = Math.min(1, wrapper.clientWidth / 900);
+    frame.style.transform = `scale(${scale})`;
+    wrapper.style.height = `${Math.ceil(870 * scale)}px`;
+  };
+  new ResizeObserver(fit).observe(wrapper);
+  fit();
+})();
+</script>
+
+| Anzeige | So lesen Sie den Vergleich |
+|---|---|
+| **Pkw-Wege** | Zahl gewählter Pkw-Wege. Als Prüfmarke dienen 30 Wege gegenüber 60 in der Ausgangslage. |
+| **Reisezeit Pkw / Bus** | Mittlere Ticks von der Freigabe bis zur Zielankunft, einschließlich Warten, Parken und Fußetappe, soweit sie zum jeweiligen Weg gehören. |
+| **Buswartezeit** | Mittlere Ticks bis zum Einstieg. Danach zählt auch das Warten des Busses im Zulauf oder auf der Straße zur vollständigen Reisezeit. |
+| **Pünktlich Stadt / Uni-Klinik / Pharma** | Wie viele der jeweils 40 Personen ihre gesetzte Ankunftsfrist erreichen. Hier zählen alle Verkehrsmittel. |
+
+## Den Befund zur nächsten Frage machen
+
+Begründen Sie anhand Ihrer beiden Läufe, welche Änderung für das Ergebnis verantwortlich sein könnte. Sind Pkw-Wege und Erreichbarkeit in dieselbe Richtung gegangen? Welcher Befund würde Ihre Empfehlung ändern? Wählen Sie aus dieser Unsicherheit Ihren nächsten Vergleich. Prüfen Sie beispielsweise, ob eine Wirkung an der Höhe der Maßnahme liegt oder daran, wie viele Menschen überhaupt eine Alternative haben.
+
+**Abgabe ist ein kurzes Modellierungsargument.** Nennen Sie Ihre Fragestellung, die Einstellungen beider Fälle, ihre erwartete und beobachtete Wirkung und eine für die Übertragung auf Marburg fehlende Information. Aussagekräftig ist auch ein Gegenbefund, der zeigt, warum eine Maßnahme in Ihrem Fall wenig bewirkt oder wem sie schadet.
+
+::: {.callout-note collapse="true" title="Startwerte und ein Beispiel für reproduzierbare Eingaben"}
+Die Startwerte sind 24 Ticks Bustakt, 0 Kostenpunkte Parkgebühr, 60 % Busalternative und feste Wahl. Für eine erste Prüfung des Modells können Sie bei sonst gleichen Eingaben 12 Ticks als Gegenfall setzen. Die Pkw-Zahl bleibt in beiden Fällen bei 60, die Buswartezeit und die vollständige Busreisezeit können sich unterschiedlich entwickeln. Daraus lässt sich eine eigene Anschlussfrage ableiten.
+
+Ein Beispiel für einen Maßnahmenfall sind 12 Ticks Bustakt, 16 Kostenpunkte und 60 % Busalternative bei anpassbarer Wahl. Im Lehrlauf ergeben sich damit 34 Pkw-Wege. Verwenden Sie diese Werte, wenn Sie einen Befund reproduzieren möchten.
+:::
+
+Zurück zu [Sitzung 1](verkehr-einstieg.qmd) oder zur [Kursübersicht](../../../index.qmd#verkehr).

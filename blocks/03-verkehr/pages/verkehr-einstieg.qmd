@@ -14,6 +14,8 @@ format:
 
 ## Warum MoVe 35?
 
+**Anschluss an diese Einführung:** [Sitzung 2: Bustakt und Parkgebühr](verkehr-sitzung2.qmd) prüft, unter welchen Bedingungen Pkw-Wege im Marburger Lehrkorridor sinken und wie sich die Erreichbarkeit verändert.
+
 **MoVe 35 ist der Rahmen:** Wie kann Marburg Mobilität ermöglichen und zugleich knappen Straßenraum anders verteilen? Das betrifft Pendler, Busfahrgäste, Radfahrende und Menschen zu Fuß unterschiedlich. Die Frage ist nicht nur, ob Fahrzeuge schneller fahren: **Wer erreicht sein Ziel, wie viel Raum bleibt gebunden und wie erleben Menschen ihren Weg?**
 
 In Block 1 haben wir räumliche Muster untersucht, in Block 2 einen physikalischen Prozess simuliert. Jetzt kommen **Entscheidungen und Lernen** hinzu. Menschen verändern ihr Verhalten nach Erfahrungen; damit verändern sie die Bedingungen für die nächste Fahrt aller anderen.

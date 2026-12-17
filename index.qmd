@@ -42,6 +42,8 @@ Der Vergleich von Luftbild und LST ist zunächst **eine datenbasierte Analyse un
 
 **MoVe 35 bildet den Rahmen:** [Verkehr – Entscheidung und Straßenraum](blocks/03-verkehr/pages/verkehr-einstieg.qmd) oder die [Einführung als Folien](blocks/03-verkehr/slides/verkehr-einstieg.qmd). Der Lernweg führt vom selbst entstehenden Stau über Spurwechsel und das Braess-Paradoxon zum Marburger Stufenmodell. Entscheidungstheorie und Spieltheorie erklären unterschiedliche Seiten der Wahl; [Literatur mit Leseaufträgen](blocks/03-verkehr/pages/verkehr-einstieg.qmd#literatur) begleitet die Versuche. Das eigene Lehrnetz verbindet Talraum, knappe Querung und getrennte Ziele Kernstadt/Lahnberge. Teil 2 untersucht feste Anteile, Straßenraumänderung und persönliches Lernen. Vollständige Wegeketten mit Parkplatzsuche und Fußetappen, 50 % weniger Pkw-Wege und positive wie negative Erfahrungen stehen im Mittelpunkt. Eine explizit strategische Marburg-Regel ist als weiterer Ausbau skizziert.
 
+**Aktuelle Fortsetzung von Block 3:** [Sitzung 2: Bustakt und Parkgebühr](blocks/03-verkehr/pages/verkehr-sitzung2.qmd). Die Studierenden konstruieren eigene Fälle mit Bustakt, Parkgebühr und verfügbarer Busalternative und beurteilen Pkw-Zahl und Erreichbarkeit gemeinsam.
+
 ## Gemeinsamer Arbeitsgang
 
 Unabhängig vom Thema arbeiten wir mit denselben Leitfragen: **Welche Frage soll beantwortet werden? Was ist die Zielgröße? Welche Daten und Regeln gehen in das Modell ein? Welcher Vergleich kann eine Annahme prüfen? Wo endet die Aussagekraft des Ergebnisses?**
